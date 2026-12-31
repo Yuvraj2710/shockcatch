@@ -1,0 +1,6 @@
+# The core package is a library, so its resolved versions stay local.
+# validation/Manifest.toml is committed: it pins what produced the results.
+/Manifest*.toml
+/test/Manifest*.toml
+
+.DS_Store
