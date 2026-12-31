@@ -9,4 +9,21 @@ juliaup add 1.13
 julia +1.13 --project=validation -e 'using Pkg; Pkg.instantiate()'
 ```
 
-There are no scripts yet.
+The scripts that measure write to `results/`:
+
+- `burgers_convergence.jl`: errors against the exact solution before the shock forms
+- `burgers_time_step.jl`: the largest stable time step
+- `burgers_unstabilised.jl`: runs past the shock without shock capturing
+
+The scripts that present read from `results/` and are run afterwards:
+
+- `tables.jl`: tables and single numbers in the text of `docs/`
+- `figures.jl`: figures in `docs/figures/`
+
+For example:
+
+```
+julia +1.13 -t auto --project=validation validation/burgers_convergence.jl
+```
+
+Commit a change to the solver or a script before measuring with it. Otherwise the result is marked as produced with uncommitted changes, and the tests reject it.
