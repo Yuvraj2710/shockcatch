@@ -1,0 +1,71 @@
+[environment]
+blas = ["libopenblas64_.0.3.30.dylib"]
+julia = "1.13.5"
+logical_cores = 8
+memory_GiB = 16
+processor = "Apple M3"
+system = "arm64-apple-darwin27.2.0"
+threads_used = 3
+
+    [environment.packages]
+    CairoMakie = "0.15.17"
+    Dates = "1.11.0"
+    LinearAlgebra = "1.13.0"
+    Pkg = "1.13.0"
+    Printf = "1.11.0"
+    SHA = "1.0.0"
+    ShockCatch = "0.1.0"
+    TOML = "1.0.3"
+
+[provenance]
+date = "2027-01-01"
+manifest_hash = "0553b276f26629dac7cd9533cc3ddfd9ed69cfc7"
+random_seed = "none, the run uses no random numbers"
+script = "validation/burgers_time_step.jl"
+script_hash = "47a85ed6164a87a5596188e73a0f26b838c8daa2"
+src_hash = "e3e4a7b5d5d518b5322c0cc72835fcce2139a000"
+uncommitted_changes = false
+
+[[series]]
+burgers_limit = [1.2732395447351628, 1.2732395447351628]
+elements = [128, 256]
+linear_limit = 1.062466874718666
+p = 1
+[[series]]
+burgers_limit = [0.5092958178940651, 0.4968739686771367]
+elements = [128, 256]
+linear_limit = 0.44906411319971085
+p = 2
+[[series]]
+burgers_limit = [0.2938245103234991, 0.28294212105225836]
+elements = [128, 256]
+linear_limit = 0.2542823851108551
+p = 3
+[[series]]
+burgers_limit = [0.19842694203664873, 0.18862808070150558]
+elements = [128, 256]
+linear_limit = 0.1675829365849495
+p = 4
+[[series]]
+burgers_limit = [0.14414032581907504, 0.13551108236649181]
+elements = [128, 256]
+linear_limit = 0.12030117958784103
+p = 5
+[[series]]
+burgers_limit = [0.10991996069656082, 0.10254278212632183]
+elements = [128, 256]
+linear_limit = 0.09129562973976135
+p = 6
+[[series]]
+burgers_limit = [0.08632132506679069, 0.08084060601493097]
+elements = [128, 256]
+linear_limit = 0.072054922580719
+p = 7
+
+[settings]
+amplitude = 1.0
+definition = "largest wave speed times step over element size"
+mean = 2.0
+stable_if_max_error_below = 1.0
+time_in_shock_times = 0.5
+volume_form = "weak"
