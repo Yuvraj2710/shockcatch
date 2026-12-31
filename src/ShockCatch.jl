@@ -6,4 +6,6 @@ module ShockCatch
 
 using LinearAlgebra
 
+include("basis.jl")
+
 end
