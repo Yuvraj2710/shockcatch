@@ -1,0 +1,98 @@
+"Volume terms in weak form, with the flux interpolated at the nodes."
+struct WeakForm end
+
+"Volume terms in strong form, with the flux derivative built from a symmetric two-point flux."
+struct FluxDifferencing{F}
+    two_point_flux::F
+end
+
+"""
+    DGSEM(equation, p, elements; domain, volume_form, numerical_flux)
+
+Nodal discontinuous Galerkin discretisation of degree `p` on a uniform periodic mesh. Solutions are
+matrices `u[node, element]`. The nodes double as quadrature points, which makes the mass matrix
+diagonal but integrates products only up to degree 2p - 1 exactly.
+"""
+struct DGSEM{E,V,F}
+    equation::E
+    basis::LobattoBasis
+    elements::Int
+    domain::Tuple{Float64,Float64}
+    volume_form::V
+    numerical_flux::F
+    weak_derivative::Matrix{Float64}
+    face_flux::Vector{Float64}
+end
+
+function DGSEM(equation, p, elements; domain = (0.0, 2pi), volume_form = WeakForm(),
+               numerical_flux = local_lax_friedrichs)
+    basis = LobattoBasis(p)
+    w, D = basis.weights, basis.derivative
+    weak_derivative = [w[j] * D[j, i] / w[i] for i in eachindex(w), j in eachindex(w)]
+    return DGSEM(equation, basis, elements, Float64.(domain), volume_form, numerical_flux,
+                 weak_derivative, zeros(elements))
+end
+
+element_size(dg::DGSEM) = (dg.domain[2] - dg.domain[1]) / dg.elements
+
+"Physical coordinates of the reference points `s` in every element."
+function coordinates(dg::DGSEM, s = dg.basis.nodes)
+    h = element_size(dg)
+    return [dg.domain[1] + h * (e - 1 + (1 + si) / 2) for si in s, e in 1:dg.elements]
+end
+
+"""
+    rhs!(du, u, dg)
+
+Time derivative of the nodal values.
+"""
+function rhs!(du, u, dg::DGSEM)
+    (; equation, elements, face_flux, numerical_flux) = dg
+    last_node = size(u, 1)
+    # face_flux[e] is the flux through the left face of element e.
+    @inbounds for e in 1:elements
+        neighbour = e == 1 ? elements : e - 1
+        face_flux[e] = numerical_flux(equation, u[last_node, neighbour], u[1, e])
+    end
+    scale = 2 / element_size(dg)
+    first_weight, last_weight = dg.basis.weights[1], dg.basis.weights[end]
+    @inbounds for e in 1:elements
+        left = face_flux[e]
+        right = face_flux[e == elements ? 1 : e + 1]
+        left_jump, right_jump = volume_terms!(du, u, e, left, right, dg, dg.volume_form)
+        du[1, e] += left_jump / first_weight
+        du[last_node, e] -= right_jump / last_weight
+        for i in axes(u, 1)
+            du[i, e] *= scale
+        end
+    end
+    return du
+end
+
+# Both forms fill du[:, e] and return what the face terms have to add: the numerical flux itself in
+# the weak form, its difference to the interior flux in the strong form.
+@inline function volume_terms!(du, u, e, left, right, dg, ::WeakForm)
+    K = dg.weak_derivative
+    @inbounds for i in axes(u, 1)
+        du[i, e] = 0
+    end
+    @inbounds for j in axes(u, 1)
+        f = flux(dg.equation, u[j, e])
+        for i in axes(u, 1)
+            du[i, e] += K[i, j] * f
+        end
+    end
+    return left, right
+end
+
+@inline function volume_terms!(du, u, e, left, right, dg, form::FluxDifferencing)
+    D = dg.basis.derivative
+    @inbounds for i in axes(u, 1)
+        total = 0.0
+        for j in axes(u, 1)
+            total += D[i, j] * form.two_point_flux(dg.equation, u[i, e], u[j, e])
+        end
+        du[i, e] = -2 * total
+    end
+    return left - flux(dg.equation, u[1, e]), right - flux(dg.equation, u[end, e])
+end
