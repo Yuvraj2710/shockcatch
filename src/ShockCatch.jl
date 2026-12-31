@@ -1,0 +1,9 @@
+"""
+Nodal discontinuous Galerkin solver for one-dimensional hyperbolic conservation laws, built to
+compare shock-capturing methods on one discretisation.
+"""
+module ShockCatch
+
+using LinearAlgebra
+
+end
