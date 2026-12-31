@@ -2,12 +2,15 @@
 integral(u, dg::DGSEM) = element_size(dg) / 2 * sum(dg.basis.weights' * u)
 
 """
-    max_error(u, dg, exact)
+    max_error(u, dg, exact; region)
 
-Largest difference between the numerical solution and `exact(x)`. It is taken on a fine set of
-points in each element, because the error at the nodes alone can be smaller than between them.
+Largest difference between the numerical solution and `exact(x)`, over the points with `region(x)`.
+It is taken on a fine set of points in each element, because the error at the nodes alone can be
+smaller than between them.
 """
-function max_error(u, dg::DGSEM, exact; points = 6 * length(dg.basis.nodes) + 1)
+function max_error(u, dg::DGSEM, exact; region = Returns(true), points = 6 * length(dg.basis.nodes) + 1)
     s = range(-1, 1, points)
-    return maximum(abs, interpolation_matrix(dg.basis, s) * u - exact.(coordinates(dg, s)))
+    x = coordinates(dg, s)
+    difference = interpolation_matrix(dg.basis, s) * u - exact.(x)
+    return maximum(abs, difference[region.(x)])
 end
