@@ -10,5 +10,7 @@ include("basis.jl")
 include("equations.jl")
 include("dgsem.jl")
 include("analysis.jl")
+include("stability.jl")
+include("time_integration.jl")
 
 end

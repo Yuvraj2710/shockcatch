@@ -5,4 +5,5 @@ using ShockCatch
     include("project_file.jl")
     include("basis.jl")
     include("operator.jl")
+    include("time_integration.jl")
 end
