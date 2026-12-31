@@ -12,5 +12,6 @@ include("dgsem.jl")
 include("analysis.jl")
 include("stability.jl")
 include("time_integration.jl")
+include("sine_wave.jl")
 
 end

@@ -6,4 +6,5 @@ using ShockCatch
     include("basis.jl")
     include("operator.jl")
     include("time_integration.jl")
+    include("sine_wave.jl")
 end
