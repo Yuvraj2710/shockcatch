@@ -1,0 +1,7 @@
+["burgers_convergence.png"]
+results = "burgers_convergence.toml"
+sha256 = "7f998495edc7c442107028b91b6f7953f5dcf2794fd71786552e77f5000577d3"
+
+["burgers_unstabilised.png"]
+results = "burgers_profiles.toml"
+sha256 = "6dea001e0c4d442319bb6b74cf4bb70a957ea2f3d79023bdc9804de55f403ebc"
