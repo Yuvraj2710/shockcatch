@@ -7,5 +7,8 @@ module ShockCatch
 using LinearAlgebra
 
 include("basis.jl")
+include("equations.jl")
+include("dgsem.jl")
+include("analysis.jl")
 
 end
