@@ -174,7 +174,7 @@ function shock_capturing_parts(root)
         "capturing cost" => markdown_table(["p"; "none, ns per step and unknown"; [METHOD_NAMES[m] for m in METHODS[2:end]]], cost_rows),
         "timing noise" => at_most(100noise) * "%",
         "timing processor" => TOML.parsefile(joinpath(root, "results", "burgers_cost.toml"))["environment"]["processor"],
-        "viscosity overshoot" => percent(maximum(r.overshoot for r in of("viscosity") if r.p > 1 && !(r in unseen))),
+        "viscosity overshoot" => percent(maximum(r.overshoot for r in of("viscosity") if r.p > 1 && !r.blown && !(r in unseen))),
         "figure blow-up" => two_digits(find(0.3, "none", 4)["blow_up_time"][findfirst(==(32), elements)]),
         "limiter on 33 elements" => percent(maximum(r.overshoot for r in of("limiter") if r.mean == 0 && r.n == 33 && r.p in (5, 7))),
         "capturing drift" => at_most(maximum(r.drift for r in runs if !r.blown)),

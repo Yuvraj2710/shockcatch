@@ -22,6 +22,7 @@ end
         text = replace(read(joinpath(root, document), String), "\r\n" => "\n")
         @test occursin("<!-- generated: ", text)
         @test Tables.fill_in(text, parts) == text
+        @test !occursin("NaN", text)
     end
 
     figures = joinpath(root, "docs", "figures")
