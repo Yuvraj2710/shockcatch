@@ -10,5 +10,6 @@ using ShockCatch
     include("sine_pair.jl")
     include("analysis.jl")
     include("burgers.jl")
+    include("shock_capturing.jl")
     include("results.jl")
 end

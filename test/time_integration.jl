@@ -16,6 +16,16 @@ using ShockCatch: Advection, DGSEM, LobattoBasis, SSPRK3, advance!, advection_sp
     @test log2(final_error(160) / final_error(320)) ≈ 3 atol = 0.02
 end
 
+@testset "Every stage is limited" begin
+    # Without the limit the stages would reach 1, 0.5 and 1.
+    seen = Float64[]
+    f!(du, u) = (append!(seen, u); du .= 1)
+    limit!(u) = u .= min.(u, 0.3)
+    u = step!([0.0], SSPRK3([0.0]), f!, 1.0, limit!)
+    @test seen == [0, 0.3, 0.3]
+    @test u == [0.3]
+end
+
 @testset "Stable step, p = $p" for p in 1:7
     basis = LobattoBasis(p)
     limit = stable_step(basis)
