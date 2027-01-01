@@ -1,4 +1,4 @@
-include("plane.jl")
+isdefined(@__MODULE__, :calm_field) || include("plane.jl")
 using ShockCatch: DGSEM2D, Prescribed, Vortex, advance_adaptively!, coordinates, density, exact_solution, hllc, interpolate,
                   local_lax_friedrichs, primitive_solution
 
