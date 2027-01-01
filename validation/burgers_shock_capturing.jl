@@ -3,7 +3,7 @@
 
 include("record.jl")
 include("shock_measures.jl")
-using ShockCatch: SineWave, affected_width, integral, l1_error, max_error, overshoot
+using ShockCatch: SineWave, affected_width, integral, l1_error, max_error, modal_matrix, overshoot
 
 const CHOSEN = TOML.parsefile(joinpath(ROOT, "results", "burgers_tuning.toml"))["settings"]["chosen"]
 const METHODS = ["none", "limiter", "viscosity", "blending"]
@@ -110,6 +110,33 @@ write_result(@__FILE__, "burgers_shock_capturing_order.toml",
 stress = [[(mean, 1.0, name, 4, [32]) for mean in (2.0, 5.0, 10.0, 20.0, 50.0) for name in METHODS];
           [(2 * amplitude, amplitude, name, 4, [32]) for amplitude in (0.01, 0.1, 10.0) for name in METHODS]]
 write_result(@__FILE__, "burgers_shock_capturing_stress.toml", merge(COMMON, definitions), map_threads(past_shock_series, stress))
+
+# The shock of sin(x) rests at pi. On 33 elements that is the centre of an element, where the
+# solution is odd, so every other Legendre mode vanishes. A shifted mesh has no such symmetry.
+
+function symmetry_series((name, p, shift))
+    wave, n, times = SineWave(0, 1), 33, [1.1, 3.0]
+    samples, exact = reference(wave, p, n, times; shift)
+    shares, overshoots = Float64[], Float64[]
+    outcome = visit(wave, method(name), p, n, times; shift) do i, u, dg
+        push!(overshoots, overshoot(samples(u), extrema(exact[i])...))
+        i == 1 || return
+        x = coordinates(dg)
+        element = findfirst(e -> x[1, e] < pi < x[end, e], 1:n)
+        energies = (modal_matrix(dg.basis) * u[:, element]) .^ 2
+        append!(shares, log10.(energies[end-1:end] ./ sum(energies)))
+    end
+    return Dict("method" => name, "p" => p, "shift" => shift, "blow_up_time" => outcome.blow_up_time,
+                "share_second_highest" => shares[1], "share_highest" => shares[2],
+                "overshoot" => length(overshoots) == 2 ? maximum(overshoots) : NaN)
+end
+write_result(@__FILE__, "burgers_shock_capturing_symmetry.toml",
+             merge(COMMON, Dict("mean" => 0.0, "amplitude" => 1.0, "elements" => 33, "times_in_shock_times" => [1.1, 3.0],
+                                "shift" => "of the mesh, in elements",
+                                "share_highest" => "log10 of the share of the highest Legendre mode in the energy of the element with the shock, at the first time",
+                                "share_second_highest" => "the same for the second highest mode",
+                                "overshoot" => definitions["overshoot"])),
+             map_threads(symmetry_series, [(name, p, shift) for name in METHODS for shift in (0.0, 0.25) for p in 2:7]))
 
 # One state in full for the figure
 
