@@ -31,7 +31,7 @@ function time_cases(setup, cases, repetitions)
         u, dg, duration = setup(case)
         elapsed, steps[i] = timed_run(u, dg, duration)
         all(state -> all(isfinite, state), u) || error("the timed run of $case failed")
-        unknowns[i] = length(u) * length(eltype(u))
+        unknowns[i] = length(u) * length(first(u))
         # The first round includes compilation.
         repetition > 0 && push!(seconds[i], elapsed)
     end
