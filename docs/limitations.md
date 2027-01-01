@@ -1,6 +1,17 @@
 # Limitations
 
-This page lists what the study does not show. It grows with the study.
+This page lists what the study does not show.
+
+## The main points
+
+- **The ranking belongs to these implementations.** There is one variant of each method, one set of parameters per equation, and the weak volume form throughout. Another sensor, limiter or volume form could change the order.
+- **There are few cases.** Three shocked problems in one dimension and one in two, all with an ideal gas on uniform meshes.
+- **Two cases have no exact solution.** Shu-Osher and the double Mach reflection are measured against finer runs of this same code. An error shared by all runs would not show.
+- **Two parts have no independent check.** The slope limiter and the sensor of the viscosity do not exist in Trixi.jl. They are checked by the tests of this repository only.
+- **The parameters were not chosen for strong shocks.** They come from one-dimensional problems with much weaker shocks than the double Mach reflection. That the viscosity fails there says something about these parameters as well as about the method.
+- **Costs are those of this code.** Run times depend on the implementation and were measured on one type of processor.
+
+The sections below give the details for each part of the study.
 
 ## Burgers' equation without shock capturing
 
