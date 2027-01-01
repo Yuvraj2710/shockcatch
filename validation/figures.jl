@@ -97,5 +97,68 @@ function unstabilised_figure()
     return draw(figure, "burgers_unstabilised.png", source)
 end
 
-sources = Dict([convergence_figure(), unstabilised_figure()])
+function shock_capturing_figure()
+    source = "burgers_shock_capturing_profiles.toml"
+    file = TOML.parsefile(joinpath(ROOT, "results", source))
+    series, time = file["series"], file["settings"]["time_in_shock_times"]
+    methods = [("none", "No shock capturing"), ("limiter", "Slope limiter"), ("viscosity", "Artificial viscosity"), ("blending", "Subcell blending")]
+    p, n = series[1]["p"], series[1]["elements"]
+    dg = DGSEM(Burgers(), p, n)
+    fine = range(-1, 1, 41)
+    to_fine, x, h = interpolation_matrix(dg.basis, fine), coordinates(dg, fine), 2pi / n
+    figure = Figure(size = (1080, 860))
+    # A gap between the elements shows the jumps instead of joining them with a line.
+    broken(M) = vec([M; fill(NaN, 1, n)])
+
+    function panel(row, column, mean, name; kind)
+        s = only(s for s in series if (s["mean"], s["method"]) == (mean, name))
+        wave = SineWave(mean, 1)
+        shock = pi + mean * time
+        # Distance to the shock in elements, on the periodic mesh.
+        distance = (mod.(x .- shock .+ pi, 2pi) .- pi) ./ h
+        # Elements that straddle the far end of the domain would draw a line across the panel.
+        for e in 1:n
+            maximum(distance[:, e]) - minimum(distance[:, e]) > 2 && (distance[:, e] .= NaN)
+        end
+        title = row == 1 ? last(methods[column]) : ""
+        axis = kind == :solution ?
+            Axis(figure[row, column]; title, ylabel = column == 1 ? "u, $(mean == 2 ? "2" : "0.3") + sin x" : "", yticklabelsvisible = column == 1) :
+            Axis(figure[row, column]; yscale = log10, yticks = LogTicks(-8:2:0), xticks = -10:5:10, xlabel = "distance from the shock in elements",
+                 ylabel = column == 1 ? "error, 2 + sin x" : "", yticklabelsvisible = column == 1)
+        vlines!(axis, -15:15; color = GRID, linewidth = 1)
+        if isempty(s["profile"])
+            text!(axis, 0, mean; text = @sprintf("blew up at %.2f\nshock times", s["blow_up_time"]), align = (:center, :center), color = MUTED)
+        else
+            u = to_fine * reshape(s["profile"], p + 1, n)
+            if kind == :solution
+                lines!(axis, broken(distance), broken(u); color = NUMERICAL, linewidth = 2, label = "numerical")
+            else
+                error = max.(abs.(u .- exact_solution.(Ref(wave), x, time)), 1e-9)
+                lines!(axis, broken(distance), broken(error); color = NUMERICAL, linewidth = 1.5)
+            end
+        end
+        if kind == :solution
+            offsets = [range(-4, -1e-6, 200); range(1e-6, 4, 200)]
+            lines!(axis, offsets, exact_solution.(Ref(wave), shock .+ h .* offsets, time); color = INK, linewidth = 1.2, label = "exact")
+            xlims!(axis, -4, 4)
+            ylims!(axis, mean - 1.6, mean + 1.6)
+        else
+            xlims!(axis, -15, 15)
+            ylims!(axis, 1e-9, 3)
+        end
+        axis.xgridvisible = false
+        return axis
+    end
+    for (column, (name, _)) in enumerate(methods)
+        top = panel(1, column, 2.0, name; kind = :solution)
+        panel(2, column, 0.3, name; kind = :solution)
+        panel(3, column, 2.0, name; kind = :error)
+        column == 1 && axislegend(top; position = :rt, framevisible = false)
+    end
+    Label(figure[0, 1:4], "Burgers' equation at $time shock times, p = $p, $n elements. Vertical lines are one element apart";
+          halign = :left, color = MUTED)
+    return draw(figure, "burgers_shock_capturing.png", source)
+end
+
+sources = Dict([convergence_figure(), unstabilised_figure(), shock_capturing_figure()])
 open(io -> TOML.print(io, sources; sorted = true), joinpath(FIGURES, "sources.toml"), "w")
