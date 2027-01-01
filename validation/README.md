@@ -14,6 +14,9 @@ The scripts that measure write to `results/`:
 - `burgers_convergence.jl`: errors against the exact solution before the shock forms
 - `burgers_time_step.jl`: the largest stable time step
 - `burgers_unstabilised.jl`: runs past the shock without shock capturing
+- `burgers_tuning.jl`: parameters of the shock-capturing methods, chosen on initial states of their own
+- `burgers_shock_capturing.jl`: comparison of the methods with these parameters
+- `burgers_cost.jl`: run times, measured on a GitHub runner by the workflow `timings.yml`, whose artifact is then committed
 
 The scripts that present read from `results/` and are run afterwards:
 
