@@ -1,6 +1,8 @@
 using Random
-using ShockCatch: DGSEM, Euler, PositivityLimiter, SSPRK3, advance_adaptively!, conservative, coordinates, density,
-                  element_size, hllc, integral, is_admissible, limit!, local_lax_friedrichs, max_error, max_speed, pressure, rhs!
+using ShockCatch: DGSEM, Euler, ModalViscosity, NoCapturing, NoPositivity, PositivityLimiter, SSPRK3, SlopeLimiter,
+                  SubcellBlending, advance_adaptively!, conservative, coordinates, density,
+                  element_size, hllc, integral, is_admissible, limit!, local_lax_friedrichs, max_error, max_speed, pressure, rhs!,
+                  step_limit
 using StaticArrays
 
 const IDEAL = Euler()
@@ -73,4 +75,14 @@ end
     u[2, 4] = conservative(IDEAL, 1.0, 0.0, -0.1)
     run = advance_adaptively!(u, dg, 1.0; fraction = 0.5)
     @test run.inadmissible && !run.blew_up && run.time == 0 && run.steps == 0
+end
+
+@testset "Half the step limit satisfies the theorem, p = $p" for p in 1:6
+    for capturing in (NoCapturing(), SlopeLimiter(1.0), ModalViscosity(0.5, -2, 0.5), SubcellBlending(0.5))
+        dg(positivity) = DGSEM(IDEAL, p, 20; capturing, positivity)
+        u = [conservative(IDEAL, 1 + 0.5sin(x), 1.0, 1.0) for x in coordinates(dg(NoPositivity()))]
+        speed = maximum(state -> max_speed(IDEAL, state), u)
+        plain, limited = step_limit(dg(NoPositivity()))(u), step_limit(dg(PositivityLimiter()))(u)
+        @test limited ≈ min(plain, dg(NoPositivity()).basis.weights[1] * 2pi / 20 / speed)
+    end
 end

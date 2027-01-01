@@ -143,3 +143,40 @@ end
     evaluate()
     @test (@allocated evaluate()) == 0
 end
+
+@testset "The limiter treats each characteristic variable on its own, p = $p" for p in 2:5
+    m = conservative(GAS, 1.0, 0.4, 0.8)
+    _, back = characteristics(GAS, m)
+    left_wave, right_wave = back[:, 1], back[:, 3]
+    dg = DGSEM(GAS, p, 3; capturing = SlopeLimiter(0.0))
+    x = dg.basis.nodes
+    # The means differ along the first eigenvector only. The first variable passes the criterion, with a
+    # curved profile that a limited element would lose. The third oscillates and has to be removed.
+    kept(s) = 0.03s + 0.01 * (3s^2 - 1) / 2
+    u = hcat(fill(m - 0.1left_wave, p + 1), [m + kept(s) * left_wave + 0.05s * right_wave for s in x], fill(m + 0.1left_wave, p + 1))
+    limit!(u, dg)
+    @test u[:, 2] ≈ [m + kept(s) * left_wave for s in x] rtol = 1e-12
+end
+
+@testset "The limiter sees the states beyond fixed ends" begin
+    line(x) = conservative(GAS, 2 - 0.1x, 0.3, 1.0)
+    h = 2pi / 6
+    dg = DGSEM(GAS, 3, 6; capturing = SlopeLimiter(0.0), boundary = FixedStates(line(-h / 2), line(2pi + h / 2)))
+    u = line.(coordinates(dg))
+    @test limit!(copy(u), dg) ≈ u rtol = 1e-13
+    turned = DGSEM(GAS, 3, 6; capturing = SlopeLimiter(0.0), boundary = FixedStates(line(2pi + h / 2), line(-h / 2)))
+    @test !(limit!(copy(u), turned) ≈ u)
+end
+
+@testset "Variables of the sensors" begin
+    rough(x) = x < 3 ? 1.0 : 2.0
+    acts(method, state) = (dg = DGSEM(GAS, 4, 9; capturing = method); u = state.(coordinates(dg));
+                           !(rhs!(similar(u), u, dg) ≈ rhs!(similar(u), u, DGSEM(GAS, 4, 9))))
+    viscosity, blending = ModalViscosity(0.5, -2, 0.5), SubcellBlending(0.5)
+    density_jump(x) = conservative(GAS, rough(x), 0.0, 1.0)
+    pressure_jump(x) = conservative(GAS, 1.0, 0.0, rough(x))
+    velocity_jump(x) = conservative(GAS, 1.0, rough(x), 1.0)
+    opposite_jumps(x) = conservative(GAS, rough(x), 0.0, 1 / rough(x))
+    @test [acts(viscosity, s) for s in (density_jump, pressure_jump, velocity_jump, opposite_jumps)] == [true, false, false, true]
+    @test [acts(blending, s) for s in (density_jump, pressure_jump, velocity_jump, opposite_jumps)] == [true, true, false, false]
+end
