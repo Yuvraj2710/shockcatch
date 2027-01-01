@@ -1,0 +1,33 @@
+name: Timings
+
+# Run times are measured here and not on a desktop, where other programs disturb them. The result is
+# an artifact, which is then committed to results/ by hand.
+on:
+  push:
+    paths:
+      - validation/burgers_cost.jl
+      - .github/workflows/timings.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  timings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # The environment also holds the plotting packages, which this script does not load.
+      JULIA_PKG_PRECOMPILE_AUTO: 0
+    steps:
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
+        with:
+          # The version that wrote validation/Manifest.toml.
+          version: '1.13.5'
+      - run: julia --project=validation -e 'using Pkg; Pkg.instantiate()'
+      - run: julia --project=validation validation/burgers_cost.jl
+      - uses: actions/upload-artifact@v7
+        with:
+          name: burgers_cost
+          path: results/burgers_cost.toml
