@@ -5,7 +5,7 @@ logical_cores = 8
 memory_GiB = 16
 processor = "Apple M3"
 system = "arm64-apple-darwin27.2.0"
-threads_used = 3
+threads_used = 8
 
     [environment.packages]
     CairoMakie = "0.15.17"
@@ -23,7 +23,7 @@ manifest_hash = "0553b276f26629dac7cd9533cc3ddfd9ed69cfc7"
 random_seed = "none, the run uses no random numbers"
 script = "validation/burgers_unstabilised.jl"
 script_hash = "a9e58c8e526aeb24bd082dd48cc1a16d0b12aa82"
-src_hash = "e3e4a7b5d5d518b5322c0cc72835fcce2139a000"
+src_hash = "b417463434f9cd72d7730aa8958a963b8888c8b2"
 uncommitted_changes = false
 
 [[series]]

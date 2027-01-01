@@ -23,7 +23,7 @@ manifest_hash = "0553b276f26629dac7cd9533cc3ddfd9ed69cfc7"
 random_seed = "none, the run uses no random numbers"
 script = "validation/burgers_shock_capturing.jl"
 script_hash = "7377ca11dde86b78dc86835462241055c97f4d1f"
-src_hash = "373555578a215974a0ad5f1203c328c7e760da9f"
+src_hash = "b417463434f9cd72d7730aa8958a963b8888c8b2"
 uncommitted_changes = false
 
 [[series]]
