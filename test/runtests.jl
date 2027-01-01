@@ -18,4 +18,5 @@ using ShockCatch
     include("shock_capturing2d.jl")
     include("vortex.jl")
     include("results.jl")
+    include("documents.jl")
 end
