@@ -1,0 +1,467 @@
+[environment]
+blas = ["libopenblas64_.0.3.30.dylib"]
+julia = "1.13.5"
+logical_cores = 8
+memory_GiB = 16
+processor = "Apple M3"
+system = "arm64-apple-darwin27.2.0"
+threads_used = 8
+
+    [environment.packages]
+    CairoMakie = "0.15.17"
+    Dates = "1.11.0"
+    LinearAlgebra = "1.13.0"
+    Pkg = "1.13.0"
+    Printf = "1.11.0"
+    SHA = "1.0.0"
+    ShockCatch = "0.1.0"
+    TOML = "1.0.3"
+
+[provenance]
+date = "2027-01-01"
+manifest_hash = "0553b276f26629dac7cd9533cc3ddfd9ed69cfc7"
+random_seed = "none, the run uses no random numbers"
+script = "validation/burgers_shock_capturing.jl"
+script_hash = "7377ca11dde86b78dc86835462241055c97f4d1f"
+src_hash = "373555578a215974a0ad5f1203c328c7e760da9f"
+uncommitted_changes = false
+
+[[series]]
+amplitude = 1.0
+blow_up_time = [+inf]
+disturbed_width = [2.3324999999999996]
+elements = [32]
+l1_error = [0.06290051234561245]
+mean = 2.0
+method = "none"
+overshoot = [0.32857697033188416]
+p = 4
+relative_drift = [3.1098756885421053e-15]
+shock_width = [0.9175000000000004]
+steps = [579]
+[[series]]
+amplitude = 1.0
+blow_up_time = [+inf]
+disturbed_width = [2.2725]
+elements = [32]
+l1_error = [0.13190324558077776]
+mean = 2.0
+method = "limiter"
+overshoot = [0.010534362119226492]
+p = 4
+relative_drift = [1.9790118017995217e-15]
+shock_width = [1.2075000000000002]
+steps = [537]
+[[series]]
+amplitude = 1.0
+blow_up_time = [+inf]
+disturbed_width = [1.5900000000000005]
+elements = [32]
+l1_error = [0.10140412833379656]
+mean = 2.0
+method = "viscosity"
+overshoot = [0.001458768739600129]
+p = 4
+relative_drift = [2.8271597168564595e-15]
+shock_width = [0.8824999999999996]
+steps = [944]
+[[series]]
+amplitude = 1.0
+blow_up_time = [+inf]
+disturbed_width = [1.4875]
+elements = [32]
+l1_error = [0.06459818178673865]
+mean = 2.0
+method = "blending"
+overshoot = [0.02279613535041374]
+p = 4
+relative_drift = [2.8271597168564595e-15]
+shock_width = [0.5375000000000008]
+steps = [713]
+[[series]]
+amplitude = 1.0
+blow_up_time = [+inf]
+disturbed_width = [2.6300000000000012]
+elements = [32]
+l1_error = [0.07046243530986596]
+mean = 5.0
+method = "none"
+overshoot = [0.31520191716916585]
+p = 4
+relative_drift = [7.124442486478278e-15]
+shock_width = [1.0424999999999995]
+steps = [1121]
+[[series]]
+amplitude = 1.0
+blow_up_time = [+inf]
+disturbed_width = [3.0324999999999998]
+elements = [32]
+l1_error = [0.16429280844615174]
+mean = 5.0
+method = "limiter"
+overshoot = [0.013605376473733161]
+p = 4
+relative_drift = [4.297282769621818e-15]
+shock_width = [1.5074999999999983]
+steps = [1082]
+[[series]]
+amplitude = 1.0
+blow_up_time = [+inf]
+disturbed_width = [1.6150000000000002]
+elements = [32]
+l1_error = [0.0951315511335215]
+mean = 5.0
+method = "viscosity"
+overshoot = [0.003672063771026424]
+p = 4
+relative_drift = [6.898269709129761e-15]
+shock_width = [0.8150000000000003]
+steps = [1534]
+[[series]]
+amplitude = 1.0
+blow_up_time = [+inf]
+disturbed_width = [2.0625000000000018]
+elements = [32]
+l1_error = [0.05779500690729816]
+mean = 5.0
+method = "blending"
+overshoot = [0.11782441097569962]
+p = 4
+relative_drift = [6.898269709129761e-15]
+shock_width = [0.437499999999999]
+steps = [1446]
+[[series]]
+amplitude = 1.0
+blow_up_time = [+inf]
+disturbed_width = [3.27]
+elements = [32]
+l1_error = [0.08029109512632591]
+mean = 10.0
+method = "none"
+overshoot = [0.19215970859697937]
+p = 4
+relative_drift = [1.54928352483734e-14]
+shock_width = [1.0074999999999992]
+steps = [2028]
+[[series]]
+amplitude = 1.0
+blow_up_time = [+inf]
+disturbed_width = [3.5099999999999993]
+elements = [32]
+l1_error = [0.18834741239189523]
+mean = 10.0
+method = "limiter"
+overshoot = [0.023873016899181348]
+p = 4
+relative_drift = [1.0743206924054548e-14]
+shock_width = [1.7499999999999984]
+steps = [1994]
+[[series]]
+amplitude = 1.0
+blow_up_time = [+inf]
+disturbed_width = [1.8550000000000018]
+elements = [32]
+l1_error = [0.07767306653985058]
+mean = 10.0
+method = "viscosity"
+overshoot = [0.0261194395268806]
+p = 4
+relative_drift = [1.54928352483734e-14]
+shock_width = [0.6449999999999967]
+steps = [2280]
+[[series]]
+amplitude = 1.0
+blow_up_time = [+inf]
+disturbed_width = [3.2200000000000033]
+elements = [32]
+l1_error = [0.07694381729726192]
+mean = 10.0
+method = "blending"
+overshoot = [0.18607762582238185]
+p = 4
+relative_drift = [1.5832094414396177e-14]
+shock_width = [0.9249999999999973]
+steps = [2661]
+[[series]]
+amplitude = 1.0
+blow_up_time = [+inf]
+disturbed_width = [3.8425000000000025]
+elements = [32]
+l1_error = [0.09344024907869865]
+mean = 20.0
+method = "none"
+overshoot = [0.19076992051111197]
+p = 4
+relative_drift = [2.9515547443981435e-14]
+shock_width = [1.1824999999999957]
+steps = [3850]
+[[series]]
+amplitude = 1.0
+blow_up_time = [+inf]
+disturbed_width = [3.9050000000000025]
+elements = [32]
+l1_error = [0.21521455631773667]
+mean = 20.0
+method = "limiter"
+overshoot = [0.031655023934212885]
+p = 4
+relative_drift = [2.1147154682086317e-14]
+shock_width = [1.9449999999999974]
+steps = [3816]
+[[series]]
+amplitude = 1.0
+blow_up_time = [+inf]
+disturbed_width = [3.460000000000001]
+elements = [32]
+l1_error = [0.07688238929176561]
+mean = 20.0
+method = "viscosity"
+overshoot = [0.1328798889652392]
+p = 4
+relative_drift = [2.9628633832655694e-14]
+shock_width = [0.5874999999999971]
+steps = [3887]
+[[series]]
+amplitude = 1.0
+blow_up_time = [+inf]
+disturbed_width = [3.9825000000000035]
+elements = [32]
+l1_error = [0.09497529811276184]
+mean = 20.0
+method = "blending"
+overshoot = [0.19474965461015717]
+p = 4
+relative_drift = [2.9854806610004214e-14]
+shock_width = [1.1874999999999913]
+steps = [5058]
+[[series]]
+amplitude = 1.0
+blow_up_time = [+inf]
+disturbed_width = [4.777499999999991]
+elements = [32]
+l1_error = [0.11136125368250022]
+mean = 50.0
+method = "none"
+overshoot = [0.18143885987506758]
+p = 4
+relative_drift = [1.013254042521355e-13]
+shock_width = [1.3200000000000174]
+steps = [9322]
+[[series]]
+amplitude = 1.0
+blow_up_time = [+inf]
+disturbed_width = [5.352500000000004]
+elements = [32]
+l1_error = [0.255209334584842]
+mean = 50.0
+method = "limiter"
+overshoot = [0.04651228302695198]
+p = 4
+relative_drift = [8.811691405498212e-14]
+shock_width = [2.3724999999999974]
+steps = [9287]
+[[series]]
+amplitude = 1.0
+blow_up_time = [+inf]
+disturbed_width = [4.777499999999991]
+elements = [32]
+l1_error = [0.11136125368247092]
+mean = 50.0
+method = "viscosity"
+overshoot = [0.1814388598750604]
+p = 4
+relative_drift = [1.0096352780837788e-13]
+shock_width = [1.3200000000000174]
+steps = [9322]
+[[series]]
+amplitude = 1.0
+blow_up_time = [+inf]
+disturbed_width = [4.844999999999978]
+elements = [32]
+l1_error = [0.11588012424952754]
+mean = 50.0
+method = "blending"
+overshoot = [0.19233863288414998]
+p = 4
+relative_drift = [1.0150634247401432e-13]
+shock_width = [1.6125000000000174]
+steps = [12246]
+[[series]]
+amplitude = 0.01
+blow_up_time = [+inf]
+disturbed_width = [2.3324999999999996]
+elements = [32]
+l1_error = [0.0006290051234561339]
+mean = 0.02
+method = "none"
+overshoot = [0.3285769703318636]
+p = 4
+relative_drift = [3.313077793191163e-15]
+shock_width = [0.9175000000000004]
+steps = [579]
+[[series]]
+amplitude = 0.01
+blow_up_time = [+inf]
+disturbed_width = [2.3324999999999996]
+elements = [32]
+l1_error = [0.0006290051234561339]
+mean = 0.02
+method = "limiter"
+overshoot = [0.3285769703318636]
+p = 4
+relative_drift = [3.313077793191163e-15]
+shock_width = [0.9175000000000004]
+steps = [579]
+[[series]]
+amplitude = 0.01
+blow_up_time = [+inf]
+disturbed_width = [1.5900000000000005]
+elements = [32]
+l1_error = [0.0010140412716977438]
+mean = 0.02
+method = "viscosity"
+overshoot = [0.0014587687396124041]
+p = 4
+relative_drift = [3.092205940311752e-15]
+shock_width = [0.8824999999999996]
+steps = [944]
+[[series]]
+amplitude = 0.01
+blow_up_time = [+inf]
+disturbed_width = [1.4875]
+elements = [32]
+l1_error = [0.000645981817867374]
+mean = 0.02
+method = "blending"
+overshoot = [0.02279613535041531]
+p = 4
+relative_drift = [3.092205940311752e-15]
+shock_width = [0.5375000000000008]
+steps = [713]
+[[series]]
+amplitude = 0.1
+blow_up_time = [+inf]
+disturbed_width = [2.3324999999999996]
+elements = [32]
+l1_error = [0.00629005123456121]
+mean = 0.2
+method = "none"
+overshoot = [0.3285769703318762]
+p = 4
+relative_drift = [3.533949646070574e-15]
+shock_width = [0.9175000000000004]
+steps = [579]
+[[series]]
+amplitude = 0.1
+blow_up_time = [+inf]
+disturbed_width = [2.2700000000000005]
+elements = [32]
+l1_error = [0.008501170780814183]
+mean = 0.2
+method = "limiter"
+overshoot = [0.26732117516509624]
+p = 4
+relative_drift = [3.887344610677631e-15]
+shock_width = [0.8875000000000011]
+steps = [551]
+[[series]]
+amplitude = 0.1
+blow_up_time = [+inf]
+disturbed_width = [1.5900000000000005]
+elements = [32]
+l1_error = [0.010140412468096662]
+mean = 0.2
+method = "viscosity"
+overshoot = [0.0014587687396405411]
+p = 4
+relative_drift = [3.1805546814635168e-15]
+shock_width = [0.8824999999999996]
+steps = [944]
+[[series]]
+amplitude = 0.1
+blow_up_time = [+inf]
+disturbed_width = [1.4875]
+elements = [32]
+l1_error = [0.006459818178673499]
+mean = 0.2
+method = "blending"
+overshoot = [0.022796135350417464]
+p = 4
+relative_drift = [2.8271597168564595e-15]
+shock_width = [0.5375000000000008]
+steps = [713]
+[[series]]
+amplitude = 10.0
+blow_up_time = [+inf]
+disturbed_width = [2.3324999999999996]
+elements = [32]
+l1_error = [0.6290051234561386]
+mean = 20.0
+method = "none"
+overshoot = [0.32857697033189504]
+p = 4
+relative_drift = [3.618764437576269e-15]
+shock_width = [0.9175000000000004]
+steps = [579]
+[[series]]
+amplitude = 10.0
+blow_up_time = [+inf]
+disturbed_width = [4.467500000000002]
+elements = [32]
+l1_error = [1.484851564623499]
+mean = 20.0
+method = "limiter"
+overshoot = [0.0]
+p = 4
+relative_drift = [2.261727773485168e-16]
+shock_width = [1.2850000000000004]
+steps = [533]
+[[series]]
+amplitude = 10.0
+blow_up_time = [+inf]
+disturbed_width = [1.5900000000000005]
+elements = [32]
+l1_error = [1.0140412670559584]
+mean = 20.0
+method = "viscosity"
+overshoot = [0.0014587687396192249]
+p = 4
+relative_drift = [4.184196380947561e-15]
+shock_width = [0.8824999999999996]
+steps = [944]
+[[series]]
+amplitude = 10.0
+blow_up_time = [+inf]
+disturbed_width = [1.4875]
+elements = [32]
+l1_error = [0.6459818178673928]
+mean = 20.0
+method = "blending"
+overshoot = [0.022796135350415615]
+p = 4
+relative_drift = [3.618764437576269e-15]
+shock_width = [0.5375000000000008]
+steps = [713]
+
+[settings]
+blow_up_time = "in shock times, inf if the run reached the end"
+disturbed_width = "the same for 1 percent of the jump"
+fraction_of_limit = 0.5
+growth_limit = 100.0
+l1_error = "integral of |u - exact|, mean over the times"
+overshoot = "largest excess over the range of the exact solution at the same time, as a fraction of that range, largest over the times, 50 points per element"
+relative_drift = "change of the integral of u over the initial integral of |u|"
+shock_width = "distance in elements between the outermost points with an error above 10 percent of the jump, mean over the times"
+times_in_shock_times = [1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 2.75, 3.0]
+volume_form = "weak"
+
+    [settings.parameters.blending]
+    largest_share = 0.6
+
+    [settings.parameters.limiter]
+    tvb_constant = 3.0
+
+    [settings.parameters.viscosity]
+    half_width = 0.25
+    offset = -3.0
+    strength = 0.5
