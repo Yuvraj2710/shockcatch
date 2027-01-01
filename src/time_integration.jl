@@ -52,17 +52,18 @@ function advance!(u, dg, duration; steps)
 end
 
 """
-    advance_adaptively!(u, dg, duration; fraction, growth_limit, observe)
+    advance_adaptively!(u, dg, duration; fraction, growth_limit, smallest_step, observe)
 
 Advance the solution with the step recomputed from the current solution, as `fraction` of the linear
 stability limit. The run stops early once max|u| exceeds `growth_limit` times its initial
 value or stops being finite, or once a node of any stage has no admissible state, such as a negative
-pressure. `observe(u, t)` is called after every step.
+pressure. It also stops once the step falls below `smallest_step` times the first one, because a run
+whose step collapses would never end. `observe(u, t)` is called after every step.
 
-Returns the time reached, the number of steps, whether the run blew up and whether it ended with a
-state that is not admissible.
+Returns the time reached, the number of steps, whether the run blew up, whether it ended with a state
+that is not admissible and whether its step collapsed.
 """
-function advance_adaptively!(u, dg, duration; fraction, growth_limit = 100, observe = Returns(nothing))
+function advance_adaptively!(u, dg, duration; fraction, growth_limit = 100, smallest_step = 0, observe = Returns(nothing))
     method = SSPRK3(u)
     f!(du, v, t) = rhs!(du, v, dg, t)
     limiter!(v, t) = limit!(v, dg, t)
@@ -71,20 +72,22 @@ function advance_adaptively!(u, dg, duration; fraction, growth_limit = 100, obse
     bound = growth_limit * magnitude(u)
     limiter!(u, 0.0)
     # The slope limiter itself can leave a state without a positive pressure.
-    accept(u) || return (; time = 0.0, steps = 0, blew_up = false, inadmissible = true)
+    accept(u) || return (; time = 0.0, steps = 0, blew_up = false, inadmissible = true, collapsed = false)
     t, steps = 0.0, 0
+    first_step = fraction * limit(u)
     while t < duration
         remaining = duration - t
         dt = fraction * limit(u)
+        dt < smallest_step * first_step && return (; time = t, steps, blew_up = false, inadmissible = false, collapsed = true)
         step!(u, method, f!, t, min(dt, remaining), limiter!, accept) ||
-            return (; time = t, steps, blew_up = false, inadmissible = true)
+            return (; time = t, steps, blew_up = false, inadmissible = true, collapsed = false)
         t = dt < remaining ? t + dt : float(duration)
         steps += 1
         # Written so that NaN counts as blow-up.
-        magnitude(u) <= bound || return (; time = t, steps, blew_up = true, inadmissible = false)
+        magnitude(u) <= bound || return (; time = t, steps, blew_up = true, inadmissible = false, collapsed = false)
         observe(u, t)
     end
-    return (; time = t, steps, blew_up = false, inadmissible = false)
+    return (; time = t, steps, blew_up = false, inadmissible = false, collapsed = false)
 end
 
 # Largest absolute value of any component.
