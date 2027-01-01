@@ -8,6 +8,7 @@ using ShockCatch
     include("time_integration.jl")
     include("sine_wave.jl")
     include("sine_pair.jl")
+    include("analysis.jl")
     include("burgers.jl")
     include("results.jl")
 end
