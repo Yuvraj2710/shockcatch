@@ -97,13 +97,14 @@ end
 # Artificial viscosity
 
 function element_viscosity!(viscosity, u, dg::DGSEM2D, method::ModalViscosity)
+    viscosity_of = viscosity_from_energy(method, size(u, 1) - 1, dg.size)
     for e in CartesianIndices(viscosity)
         below, second, highest = sense!(dg.work.sensed, u, dg, method, e)
         speed = 0.0
         @inbounds for j in axes(u, 2), i in axes(u, 1)
             speed = max(speed, max_speed_any_direction(dg.equation, u[i, j, e]))
         end
-        viscosity[e] = viscosity_from_energy(method, size(u, 1) - 1, highest, below + second + highest, speed, dg.size)
+        viscosity[e] = viscosity_of(highest, below + second + highest, speed)
     end
     return viscosity
 end
@@ -173,8 +174,9 @@ end
 
 function blending_shares!(dg::DGSEM2D, u, method::SubcellBlending)
     (; sensed, share, smoothed) = dg.work
+    share_of = share_from_energy(method, size(u, 1))
     for e in CartesianIndices(share)
-        share[e] = share_from_energy(method, size(u, 1), sense!(sensed, u, dg, method, e)...)
+        share[e] = share_of(sense!(sensed, u, dg, method, e)...)
     end
     for e in CartesianIndices(share)
         smoothed[e] = max(share[e], half_of_neighbours(share, dg, e, Val(1)), half_of_neighbours(share, dg, e, Val(2)))
