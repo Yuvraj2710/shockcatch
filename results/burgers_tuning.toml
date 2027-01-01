@@ -28,13 +28,13 @@ uncommitted_changes = false
 
 [[series]]
 admissible = false
-blown_up = 9
+blown_up = 10
 error_after_shock = +inf
 error_before_shock = +inf
 largest_overshoot = +inf
 method = "none"
 score = +inf
-steps = 7693
+steps = 5836
 
     [series.parameters]
 [[series]]
@@ -1169,7 +1169,7 @@ error_before_shock = +inf
 largest_overshoot = +inf
 method = "viscosity"
 score = +inf
-steps = 6191
+steps = 6171
 
     [series.parameters]
     half_width = 0.25
@@ -1183,7 +1183,7 @@ error_before_shock = +inf
 largest_overshoot = +inf
 method = "viscosity"
 score = +inf
-steps = 6253
+steps = 6239
 
     [series.parameters]
     half_width = 0.25
@@ -1197,7 +1197,7 @@ error_before_shock = +inf
 largest_overshoot = +inf
 method = "viscosity"
 score = +inf
-steps = 6110
+steps = 6102
 
     [series.parameters]
     half_width = 0.25
@@ -1211,7 +1211,7 @@ error_before_shock = +inf
 largest_overshoot = +inf
 method = "viscosity"
 score = +inf
-steps = 6181
+steps = 6175
 
     [series.parameters]
     half_width = 0.25
@@ -1239,7 +1239,7 @@ error_before_shock = +inf
 largest_overshoot = +inf
 method = "viscosity"
 score = +inf
-steps = 6369
+steps = 6358
 
     [series.parameters]
     half_width = 0.25
@@ -2247,7 +2247,7 @@ error_before_shock = +inf
 largest_overshoot = +inf
 method = "viscosity"
 score = +inf
-steps = 6113
+steps = 6112
 
     [series.parameters]
     half_width = 0.5
