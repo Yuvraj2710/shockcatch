@@ -6,11 +6,15 @@ Pkg = "44cfe95a-1eb2-52ea-b672-e2afdf69b78f"
 Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
 SHA = "ea8e919c-243c-51af-8825-aaa63cd721ce"
 ShockCatch = "31957a7c-110f-4ff8-a7a9-12ff7009ba90"
+StaticArrays = "90137ffa-7385-5640-81b9-e52037218182"
 TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
+Trixi = "a7f1ee26-1774-49b1-8366-f1abc58fbfcb"
 
 [sources]
 ShockCatch = {path = ".."}
 
 [compat]
 CairoMakie = "0.15"
+StaticArrays = "1.9"
+Trixi = "0.18"
 julia = "1.13"
