@@ -7,13 +7,13 @@ struct FluxDifferencing{F}
 end
 
 """
-    DGSEM(equation, p, elements; domain, volume_form, numerical_flux)
+    DGSEM(equation, p, elements; domain, volume_form, numerical_flux, capturing)
 
 Nodal discontinuous Galerkin discretisation of degree `p` on a uniform periodic mesh. Solutions are
 matrices `u[node, element]`. The nodes double as quadrature points, which makes the mass matrix
 diagonal but integrates products only up to degree 2p - 1 exactly.
 """
-struct DGSEM{E,V,F}
+struct DGSEM{E,V,F,C,W}
     equation::E
     basis::LobattoBasis
     elements::Int
@@ -22,15 +22,17 @@ struct DGSEM{E,V,F}
     numerical_flux::F
     weak_derivative::Matrix{Float64}
     face_flux::Vector{Float64}
+    capturing::C
+    work::W
 end
 
 function DGSEM(equation, p, elements; domain = (0.0, 2pi), volume_form = WeakForm(),
-               numerical_flux = local_lax_friedrichs)
+               numerical_flux = local_lax_friedrichs, capturing = NoCapturing())
     basis = LobattoBasis(p)
     w, D = basis.weights, basis.derivative
     weak_derivative = [w[j] * D[j, i] / w[i] for i in eachindex(w), j in eachindex(w)]
     return DGSEM(equation, basis, elements, Float64.(domain), volume_form, numerical_flux,
-                 weak_derivative, zeros(elements))
+                 weak_derivative, zeros(elements), capturing, workspace(capturing, basis, elements))
 end
 
 element_size(dg::DGSEM) = (dg.domain[2] - dg.domain[1]) / dg.elements
@@ -44,9 +46,14 @@ end
 """
     rhs!(du, u, dg)
 
-Time derivative of the nodal values.
+Time derivative of the nodal values, including what the shock-capturing method adds to it.
 """
 function rhs!(du, u, dg::DGSEM)
+    plain_rhs!(du, u, dg)
+    return capture!(du, u, dg, dg.capturing)
+end
+
+function plain_rhs!(du, u, dg::DGSEM)
     (; equation, elements, face_flux, numerical_flux) = dg
     last_node = size(u, 1)
     # face_flux[e] is the flux through the left face of element e.

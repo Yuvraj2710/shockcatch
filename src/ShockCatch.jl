@@ -8,6 +8,7 @@ using LinearAlgebra
 
 include("basis.jl")
 include("equations.jl")
+include("shock_capturing.jl")
 include("dgsem.jl")
 include("analysis.jl")
 include("stability.jl")

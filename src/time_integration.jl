@@ -11,20 +11,24 @@ end
 SSPRK3(u) = SSPRK3(similar(u), similar(u))
 
 """
-    step!(u, method, f!, dt)
+    step!(u, method, f!, dt, limit! = identity)
 
-Advance `u` by one step of size `dt` for u' = f(u), where `f!(du, u)` fills `du`.
+Advance `u` by one step of size `dt` for u' = f(u), where `f!(du, u)` fills `du`. `limit!` is applied
+to the result of every stage.
 """
-function step!(u, method::SSPRK3, f!, dt)
+function step!(u, method::SSPRK3, f!, dt, limit! = identity)
     (; stage, rate) = method
     f!(rate, u)
     @. stage = u + dt * rate
+    limit!(stage)
     f!(rate, stage)
     @. stage = u + (stage + dt * rate - u) / 4
+    limit!(stage)
     f!(rate, stage)
     # Written as an increment because the usual weights 1/3 and 2/3 do not add up to one in floating
     # point, which would shift the mean of u in the same direction at every step.
     @. u = u + 2 * (stage + dt * rate - u) / 3
+    limit!(u)
     return u
 end
 
@@ -36,8 +40,10 @@ Advance the solution by `duration` in a given number of equal steps.
 function advance!(u, dg::DGSEM, duration; steps)
     method = SSPRK3(u)
     f!(du, v) = rhs!(du, v, dg)
+    limiter!(v) = limit!(v, dg)
+    limiter!(u)
     for _ in 1:steps
-        step!(u, method, f!, duration / steps)
+        step!(u, method, f!, duration / steps, limiter!)
     end
     return u
 end
@@ -45,8 +51,8 @@ end
 """
     advance_adaptively!(u, dg, duration; fraction, growth_limit, observe)
 
-Advance the solution with the step recomputed from the current largest wave speed, as `fraction` of
-the linear stability limit. The run stops early once max|u| exceeds `growth_limit` times its initial
+Advance the solution with the step recomputed from the current solution, as `fraction` of the linear
+stability limit. The run stops early once max|u| exceeds `growth_limit` times its initial
 value or stops being finite. `observe(u, t)` is called after every step.
 
 Returns the time reached, the number of steps and whether the run blew up.
@@ -54,13 +60,15 @@ Returns the time reached, the number of steps and whether the run blew up.
 function advance_adaptively!(u, dg::DGSEM, duration; fraction, growth_limit = 100, observe = Returns(nothing))
     method = SSPRK3(u)
     f!(du, v) = rhs!(du, v, dg)
-    reference_step = fraction * stable_step(dg.basis) * element_size(dg)
+    limiter!(v) = limit!(v, dg)
+    limit = step_limit(dg)
     bound = growth_limit * maximum(abs, u)
+    limiter!(u)
     t, steps = 0.0, 0
     while t < duration
         remaining = duration - t
-        dt = reference_step / maximum(v -> max_speed(dg.equation, v), u)
-        step!(u, method, f!, min(dt, remaining))
+        dt = fraction * limit(u)
+        step!(u, method, f!, min(dt, remaining), limiter!)
         t = dt < remaining ? t + dt : float(duration)
         steps += 1
         # Written so that NaN counts as blow-up.
