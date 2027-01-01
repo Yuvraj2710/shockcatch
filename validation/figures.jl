@@ -7,6 +7,8 @@ using ShockCatch: DGSEM, Burgers, SineWave, coordinates, exact_solution, interpo
 using TOML
 
 const ROOT = dirname(@__DIR__)
+include("shock_measures.jl")
+include("euler_cases.jl")
 const FIGURES = joinpath(ROOT, "docs", "figures")
 const INK, MUTED, GRID = colorant"#191919", colorant"#666666", colorant"#e4e4e4"
 # One hue from light to dark, since the degree is an ordered quantity.
@@ -160,5 +162,37 @@ function shock_capturing_figure()
     return draw(figure, "burgers_shock_capturing.png", source)
 end
 
-sources = Dict([convergence_figure(), unstabilised_figure(), shock_capturing_figure()])
+function euler_figure()
+    source = "euler_profiles.toml"
+    series = results(source)
+    reference = TOML.parsefile(joinpath(ROOT, "results", "shu_osher_reference.toml"))["settings"]["density"]
+    methods = [("none", "No shock capturing"), ("limiter", "Slope limiter"), ("viscosity", "Artificial viscosity"), ("blending", "Subcell blending")]
+    # Row, case, part of the domain that is shown, limits of the density
+    rows = [("Sod", SOD, (0.2, 0.95), (0.05, 1.1)), ("Lax", LAX, (0.15, 0.85), (0.1, 1.6)),
+            ("Shu-Osher", with_reference(SHU_OSHER, reference), (-3.2, 3.0), (0.5, 5.2)), ("Shu-Osher, detail", with_reference(SHU_OSHER, reference), (0.4, 2.5), (2.9, 4.9))]
+    figure = Figure(size = (1080, 1040))
+    for (row, (label, case, (left, right), limits)) in enumerate(rows), (column, (name, title)) in enumerate(methods)
+        s = only(s for s in series if (s["case"], s["method"]) == (case.name, name))
+        p, n = s["p"], s["elements"]
+        dg = DGSEM(GAS, p, n; case.domain, case.boundary)
+        fine = range(-1, 1, 21)
+        x, values = coordinates(dg, fine), interpolation_matrix(dg.basis, fine) * reshape(s["profile"], p + 1, n)
+        axis = Axis(figure[row, column]; title = row == 1 ? title : "", ylabel = column == 1 ? "density, $label" : "",
+                    xlabel = row == length(rows) ? "x" : "", xticks = WilkinsonTicks(4), yticklabelsvisible = column == 1)
+        exact_x = range(left, right, 1500)
+        lines!(axis, exact_x, case.exact.(exact_x, case.end_time); color = INK, linewidth = 1.2, label = "exact or reference")
+        # A gap between the elements shows the jumps instead of joining them with a line.
+        broken(M) = vec([M; fill(NaN, 1, n)])
+        lines!(axis, broken(x), broken(values); color = NUMERICAL, linewidth = 1.8, label = "numerical")
+        xlims!(axis, left, right)
+        ylims!(axis, limits...)
+        row == 1 && column == 1 && axislegend(axis; position = :rt, framevisible = false)
+    end
+    elements(name) = only(unique(s["elements"] for s in series if s["case"] == name))
+    Label(figure[0, 1:4], "Density at the end time, p = $(series[1]["p"]), HLLC flux, positivity limiter on. $(elements("Sod")) elements for Sod and Lax, $(elements("Shu-Osher")) for Shu-Osher";
+          halign = :left, color = MUTED)
+    return draw(figure, "euler_shock_capturing.png", source)
+end
+
+sources = Dict([convergence_figure(), unstabilised_figure(), shock_capturing_figure(), euler_figure()])
 open(io -> TOML.print(io, sources; sorted = true), joinpath(FIGURES, "sources.toml"), "w")

@@ -16,7 +16,12 @@ The scripts that measure write to `results/`:
 - `burgers_unstabilised.jl`: runs past the shock without shock capturing
 - `burgers_tuning.jl`: parameters of the shock-capturing methods, chosen on initial states of their own
 - `burgers_shock_capturing.jl`: comparison of the methods with these parameters
-- `burgers_cost.jl`: run times, measured on a GitHub runner by the workflow `timings.yml`, whose artifact is then committed
+- `euler_tuning.jl`: the same choice for the Euler equations, on problems of its own
+- `euler_convergence.jl`: errors for a smooth density wave
+- `euler_reference.jl`: very fine run that serves as the reference for Shu-Osher
+- `euler_comparison.jl`: comparison of the methods on the Euler equations, after the two scripts above
+- `trixi_comparison.jl`: cross-check against Trixi.jl, the only place where it is used
+- `burgers_cost.jl` and `euler_cost.jl`: run times, measured on a GitHub runner by the workflow `timings.yml`, whose artifact is then committed
 
 The scripts that present read from `results/` and are run afterwards:
 

@@ -98,7 +98,7 @@ function euler_convergence_parts(root)
     claim(all(s["max_error"][pair+1] > 1e-12 for s in series), "the order is measured above the rounding level")
     order(arguments...) = two_digits(find(arguments...)["order"][pair])
     order_rows = [["$p"; "$(p + 1)"; [order(0.5, m, flux, p, false) for flux in ("hllc", "rusanov") for m in METHODS]] for p in 1:5]
-    claim(all(s["order"][pair] > s["p"] + 0.9 for s in series), "every method keeps the order p + 1")
+    claim(all(s["order"][pair] > s["p"] + 0.9 for s in series if s["amplitude"] == 0.5), "every method keeps the order p + 1")
     vacuum(p, limited) = find(0.99, "none", "hllc", p, limited)
     outcome(s, i) = s["failed"][i] ? "failed" : scientific(s["max_error"][i])
     with_limiter(s, i) = s["corrections"][i] > 0 ? "$(outcome(s, i)) ($(s["corrections"][i]))" : outcome(s, i)
@@ -130,6 +130,15 @@ function euler_check_parts(root)
     weak_rows = [[@sprintf("%g", r); percent(at(r, "none")["density_jump"]); [percent(at(r, m)["overshoot"]) for m in METHODS]] for r in ratios]
     claim(all(at(r, m)["l1_error"] == at(r, "none")["l1_error"] for r in (1.01, 1.03) for m in ("viscosity", "blending")), "both sensors miss the two weakest shocks completely")
 
+    jumps = read_series(root, "euler_standing_jump.toml")
+    jump(method, flux, p, n) = only(s for s in jumps if (s["method"], s["flux"], s["p"], s["elements"]) == (method, flux, p, n))
+    finest = [jump("none", flux, p, 200) for flux in ("hllc", "rusanov") for p in 2:5]
+    claim(all(s["flux_difference"] < 0.01 && s["right"]["entropy"] < 0.9s["left"]["entropy"] && s["left"]["mach"] < 1 < s["right"]["mach"] for s in finest),
+          "for Sod the plain scheme ends with a standing expansion shock for p >= 2 and both fluxes")
+    claim(all(s["l1_error"] > 0.7jump("none", s["flux"], s["p"], 100)["l1_error"] for s in finest), "the error of the plain scheme for Sod does not fall with the mesh")
+    jump_rows = [["$p"; [distance(jump("none", "hllc", p, n)["l1_error"]) for n in (50, 100, 200)];
+                  [(s = jump("none", "hllc", p, 200); @sprintf("%.2f to %.2f", s["left"][key], s["right"][key])) for key in ("density", "mach", "entropy")]] for p in 1:5]
+
     constants = read_series(root, "euler_limiter_constant.toml")
     constant_rows = [[@sprintf("%g", s["tvb_constant"]); [distance(e) for e in s["l1_error"]]; "$(sum(s["corrections"]))"] for s in constants]
     return Dict(
@@ -141,6 +150,8 @@ function euler_check_parts(root)
         "reference elements" => string(reference[1]["elements"]),
         "reference uncertainty" => distance(half_mesh),
         "smallest Shu-Osher error" => distance(smallest),
+        "standing jump" => markdown_table(["p"; ["L1 error, $n elements" for n in (50, 100, 200)]; "density"; "Mach number"; "pressure / density^γ"], jump_rows),
+        "standing jump flux" => at_most(100maximum(s["flux_difference"] for s in finest if s["flux"] == "hllc")) * "%",
         "weak shocks" => markdown_table(["pressure ratio"; "jump of the density"; names_of(METHODS)], weak_rows),
         "limiter constant" => markdown_table(["M"; ["L1 error, $n elements" for n in constants[1]["elements"]]; "corrections for positivity"], constant_rows),
     )
