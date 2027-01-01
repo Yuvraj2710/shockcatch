@@ -8,7 +8,7 @@
 #   arXiv:2307.06471, example 4.9.
 
 using ShockCatch: DGSEM, Euler, FixedStates, NoPositivity, Periodic, PositivityLimiter, RiemannProblem, Samples,
-                  advance_adaptively!, conservative, coordinates, density, element_size, exact_solution, hllc,
+                  advance!, advance_adaptively!, conservative, coordinates, density, element_size, exact_solution, hllc,
                   interpolation_matrix, l1_error, local_lax_friedrichs, overshoot
 
 const GAS = Euler()
