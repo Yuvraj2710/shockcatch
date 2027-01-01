@@ -1,5 +1,5 @@
 using Random
-using ShockCatch: Advection, DGSEM, LobattoBasis, SSPRK3, advance!, advection_spectrum, amplification,
+using ShockCatch: Advection, Burgers, DGSEM, LobattoBasis, SSPRK3, advance!, advance_adaptively!, advection_spectrum, amplification,
                   stable_step, step!
 
 @testset "SSP-RK3 order" begin
@@ -46,6 +46,16 @@ end
     end
     calls[] = 0
     @test step!([0.0], SSPRK3([0.0]), f!, 0.0, 1.0, (u, t) -> u, reject_at(4))
+end
+
+@testset "A run with a collapsing step ends" begin
+    # One value is made ten times larger after every step, so that its wave speed shrinks the step.
+    dg = DGSEM(Burgers(), 2, 8)
+    grow(u, t) = u[2, 3] *= 10
+    run = advance_adaptively!(fill(1.0, 3, 8), dg, 1.0; fraction = 0.1, growth_limit = Inf, smallest_step = 1e-3, observe = grow)
+    @test run.collapsed && !run.blew_up && !run.inadmissible
+    @test 2 <= run.steps <= 4 && 0 < run.time < 1
+    @test !advance_adaptively!(fill(1.0, 3, 8), dg, 1.0; fraction = 0.1, smallest_step = 1e-3).collapsed
 end
 
 @testset "Stable step, p = $p" for p in 1:7
