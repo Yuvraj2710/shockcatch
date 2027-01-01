@@ -47,6 +47,9 @@ end
 
 max_speed(equation::Euler, u) = abs(velocity(u)) + sound_speed(equation, u)
 
+max_speed_any_direction(equation::Euler{2}, u) = sqrt(momentum_squared(u)) / density(u) + sound_speed(equation, u)
+speed_sum(equation::Euler{2}, u) = (abs(u[2]) + abs(u[3])) / density(u) + 2 * sound_speed(equation, u)
+
 """
     turn(Val(direction), u)
 
