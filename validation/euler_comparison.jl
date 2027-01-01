@@ -4,7 +4,7 @@
 include("record.jl")
 include("shock_measures.jl")
 include("euler_cases.jl")
-using ShockCatch: velocity_change
+using ShockCatch: flux, pressure, sound_speed, velocity, velocity_change
 
 const CHOSEN = TOML.parsefile(joinpath(ROOT, "results", "euler_tuning.toml"))["settings"]["chosen"]
 const METHODS = ["none", "limiter", "viscosity", "blending"]
@@ -89,3 +89,23 @@ end
 write_result(@__FILE__, "euler_limiter_constant.toml",
              merge(COMMON, definitions, Dict("case" => SHU_OSHER.name, "p" => 3, "flux" => "hllc", "positivity_limiter" => true)),
              map_threads(constant_series, [0.0, 2.0, 5.0, 10.0, 20.0, 50.0, 100.0, 200.0, 500.0]))
+
+# For Sod the plain scheme settles on a jump at the position of the initial one. These are the means of
+# an element on either side of it, close enough to lie before the next wave.
+
+function standing_jump_series((name, flux_name, p, n))
+    run = run_case(SOD, method(name), p, n, references[(SOD.name, p, n)]; flux = FLUXES[flux_name], positivity = PositivityLimiter())
+    weights = DGSEM(GAS, p, n).basis.weights
+    mean_at(x) = (e = ceil(Int, x * n); sum(weights[i] * run.u[i, e] for i in eachindex(weights)) / 2)
+    left, right = mean_at(0.475), mean_at(0.535)
+    through = flux(GAS, left)
+    side(u) = Dict("density" => density(u), "velocity" => velocity(u), "pressure" => pressure(GAS, u),
+                   "mach" => velocity(u) / sound_speed(GAS, u), "entropy" => pressure(GAS, u) / density(u)^GAS.gamma)
+    return Dict("method" => name, "flux" => flux_name, "p" => p, "elements" => n, "l1_error" => run.error, "left" => side(left), "right" => side(right),
+                "flux_difference" => maximum(abs, flux(GAS, right) - through) / maximum(abs, through))
+end
+write_result(@__FILE__, "euler_standing_jump.toml",
+             merge(COMMON, Dict("case" => SOD.name, "positivity_limiter" => true, "positions" => [0.475, 0.535],
+                                "entropy" => "pressure over density^gamma, constant along the path of the gas except in a shock, where it grows",
+                                "flux_difference" => "largest component of the difference of the fluxes on both sides, over the largest component on the left")),
+             map_threads(standing_jump_series, [(name, flux_name, p, n) for name in ("none", "blending") for flux_name in ("hllc", "rusanov") for p in 1:5 for n in (50, 100, 200)]))
