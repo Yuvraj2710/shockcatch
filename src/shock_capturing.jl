@@ -132,17 +132,22 @@ function capture!(du, u, dg, method::ModalViscosity)
     (; viscosity, gradient) = dg.work
     element_viscosity!(viscosity, u, dg, method)
     all(iszero, viscosity) && return du
+    elements = dg.elements
+    viscous(e) = viscosity[e] > 0
+    # The viscous flux of an element also acts on both neighbours. All others can be skipped.
+    affected(e) = viscous(e) || viscous(e == 1 ? elements : e - 1) || viscous(e == elements ? 1 : e + 1)
     fill!(gradient, 0)
-    add_derivative!(gradient, u, dg)
+    add_derivative!(gradient, u, dg, viscous)
     for e in axes(u, 2), i in axes(u, 1)
         gradient[i, e] *= viscosity[e]
     end
-    return add_derivative!(du, gradient, dg)
+    return add_derivative!(du, gradient, dg, affected)
 end
 
-# Adds the derivative of v with the mean of both sides as the value at a face. Applied twice this is
-# the first method of Bassi and Rebay. It treats left and right alike and never adds energy.
-function add_derivative!(dv, v, dg)
+# Adds the derivative of v in the selected elements, with the mean of both sides as the value at a
+# face. Applied twice this is the first method of Bassi and Rebay. It treats left and right alike and
+# never adds energy.
+function add_derivative!(dv, v, dg, selected = Returns(true))
     D, weights, faces = dg.basis.derivative, dg.basis.weights, dg.work.faces
     elements, last_node = size(v, 2), size(v, 1)
     scale = 2 / element_size(dg)
@@ -150,6 +155,7 @@ function add_derivative!(dv, v, dg)
         faces[e] = (v[last_node, e == 1 ? elements : e - 1] + v[1, e]) / 2
     end
     @inbounds for e in 1:elements
+        selected(e) || continue
         for j in axes(v, 1), i in axes(v, 1)
             dv[i, e] += scale * D[i, j] * v[j, e]
         end

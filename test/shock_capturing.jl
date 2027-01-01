@@ -162,6 +162,22 @@ end
         @test log2(second_derivative_error(32) / second_derivative_error(64)) > p - 1.2
     end
 
+    @testset "One viscous element, p = $p" for p in 2:5
+        # The scheme skips elements without viscosity. That must not change the derivative of ε u_x.
+        dg = DGSEM(Burgers(), p, 8; capturing = ModalViscosity(1, -2, 1))
+        plain = DGSEM(Burgers(), p, 8)
+        for rough in (1, 4, 8)
+            u = 2 .+ 0.01 .* sin.(coordinates(dg))
+            u[:, rough] .+= randn(Xoshiro(11), p + 1)
+            viscosity = element_viscosity!(zeros(8), u, dg, dg.capturing)
+            @test findall(>(0), viscosity) == [rough]
+            gradient = add_derivative!(zeros(p + 1, 8), u, dg)
+            expected = add_derivative!(zeros(p + 1, 8), gradient .* viscosity', dg)
+            @test derivative(u, dg) - derivative(u, plain) ≈ expected rtol = 1e-10
+            @test count(>(1e-10), vec(maximum(abs, expected; dims = 1))) == 3
+        end
+    end
+
     @testset "Never adds energy, p = $p" for p in 1:6
         rng = Xoshiro(4)
         dg = DGSEM(Burgers(), p, 10; capturing = ModalViscosity(1, -2, 1))
