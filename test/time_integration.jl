@@ -21,9 +21,23 @@ end
     seen = Float64[]
     f!(du, u) = (append!(seen, u); du .= 1)
     limit!(u) = u .= min.(u, 0.3)
-    u = step!([0.0], SSPRK3([0.0]), f!, 1.0, limit!)
+    u = [0.0]
+    @test step!(u, SSPRK3(u), f!, 1.0, limit!)
     @test seen == [0, 0.3, 0.3]
     @test u == [0.3]
+end
+
+@testset "A rejected stage ends the step" begin
+    f!(du, u) = du .= 1
+    calls = Ref(0)
+    reject_at(n) = u -> (calls[] += 1; calls[] < n)
+    for n in 1:3
+        calls[] = 0
+        @test !step!([0.0], SSPRK3([0.0]), f!, 1.0, identity, reject_at(n))
+        @test calls[] == n
+    end
+    calls[] = 0
+    @test step!([0.0], SSPRK3([0.0]), f!, 1.0, identity, reject_at(4))
 end
 
 @testset "Stable step, p = $p" for p in 1:7

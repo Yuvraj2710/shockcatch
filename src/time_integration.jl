@@ -11,25 +11,28 @@ end
 SSPRK3(u) = SSPRK3(similar(u), similar(u))
 
 """
-    step!(u, method, f!, dt, limit! = identity)
+    step!(u, method, f!, dt, limit! = identity, accept = Returns(true))
 
 Advance `u` by one step of size `dt` for u' = f(u), where `f!(du, u)` fills `du`. `limit!` is applied
-to the result of every stage.
+to the result of every stage. If `accept` rejects such a result, the step is abandoned and the
+return value is false.
 """
-function step!(u, method::SSPRK3, f!, dt, limit! = identity)
+function step!(u, method::SSPRK3, f!, dt, limit! = identity, accept = Returns(true))
     (; stage, rate) = method
     f!(rate, u)
     @. stage = u + dt * rate
     limit!(stage)
+    accept(stage) || return false
     f!(rate, stage)
     @. stage = u + (stage + dt * rate - u) / 4
     limit!(stage)
+    accept(stage) || return false
     f!(rate, stage)
     # Written as an increment because the usual weights 1/3 and 2/3 do not add up to one in floating
     # point, which would shift the mean of u in the same direction at every step.
     @. u = u + 2 * (stage + dt * rate - u) / 3
     limit!(u)
-    return u
+    return accept(u)
 end
 
 """
@@ -53,27 +56,34 @@ end
 
 Advance the solution with the step recomputed from the current solution, as `fraction` of the linear
 stability limit. The run stops early once max|u| exceeds `growth_limit` times its initial
-value or stops being finite. `observe(u, t)` is called after every step.
+value or stops being finite, or once a node of any stage has no admissible state, such as a negative
+pressure. `observe(u, t)` is called after every step.
 
-Returns the time reached, the number of steps and whether the run blew up.
+Returns the time reached, the number of steps, whether the run blew up and whether it ended with a
+state that is not admissible.
 """
 function advance_adaptively!(u, dg::DGSEM, duration; fraction, growth_limit = 100, observe = Returns(nothing))
     method = SSPRK3(u)
     f!(du, v) = rhs!(du, v, dg)
     limiter!(v) = limit!(v, dg)
     limit = step_limit(dg)
-    bound = growth_limit * maximum(abs, u)
+    accept(v) = all(state -> is_admissible(dg.equation, state), v)
+    bound = growth_limit * magnitude(u)
     limiter!(u)
     t, steps = 0.0, 0
     while t < duration
         remaining = duration - t
         dt = fraction * limit(u)
-        step!(u, method, f!, min(dt, remaining), limiter!)
+        step!(u, method, f!, min(dt, remaining), limiter!, accept) ||
+            return (; time = t, steps, blew_up = false, inadmissible = true)
         t = dt < remaining ? t + dt : float(duration)
         steps += 1
         # Written so that NaN counts as blow-up.
-        maximum(abs, u) <= bound || return (; time = t, steps, blew_up = true)
+        magnitude(u) <= bound || return (; time = t, steps, blew_up = true, inadmissible = false)
         observe(u, t)
     end
-    return (; time = t, steps, blew_up = false)
+    return (; time = t, steps, blew_up = false, inadmissible = false)
 end
+
+# Largest absolute value of any component.
+magnitude(u) = maximum(state -> maximum(abs, state), u)
