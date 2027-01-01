@@ -14,5 +14,8 @@ using ShockCatch
     include("euler.jl")
     include("riemann.jl")
     include("positivity.jl")
+    include("euler2d.jl")
+    include("shock_capturing2d.jl")
+    include("vortex.jl")
     include("results.jl")
 end

@@ -65,8 +65,11 @@ end
     step_limit(dg)
 
 Function that returns an estimate of the largest stable step for a solution `u` of `dg`.
+
+In two dimensions each eigenvalue is the sum of one for each direction. The limits of one dimension hold
+for the sum of both wave speeds, and for twice the viscosity.
 """
-step_limit(dg::DGSEM) = positive_step_limit(dg, step_limit(dg, dg.capturing), dg.positivity)
+step_limit(dg) = positive_step_limit(dg, step_limit(dg, dg.capturing), dg.positivity)
 
 positive_step_limit(dg, limit, ::NoPositivity) = limit
 
@@ -76,7 +79,9 @@ function positive_step_limit(dg, limit, ::PositivityLimiter)
     return u -> min(limit(u), bound / largest_speed(u, dg))
 end
 
-largest_speed(u, dg) = maximum(v -> max_speed(dg.equation, v), u)
+directions(dg) = 1
+directions(dg::DGSEM2D) = 2
+largest_speed(u, dg) = maximum(v -> speed_sum(dg.equation, v), u)
 
 function step_limit(dg, ::NoCapturing)
     limit = stable_step(dg.basis) * element_size(dg)
@@ -104,6 +109,6 @@ function step_limit(dg, method::ModalViscosity)
     viscosity = zeros(dg.elements)
     return function (u)
         element_viscosity!(viscosity, u, dg, method)
-        return 1 / (largest_speed(u, dg) / advective + maximum(viscosity) / viscous)
+        return 1 / (largest_speed(u, dg) / advective + directions(dg) * maximum(viscosity) / viscous)
     end
 end
