@@ -6,8 +6,9 @@
 using Printf
 using TOML
 
-const DOCUMENTS = ["README.md", "docs/burgers.md", "docs/limitations.md"]
+const DOCUMENTS = ["README.md", "docs/burgers.md", "docs/shock_capturing.md", "docs/limitations.md"]
 
+read_settings(root, name) = TOML.parsefile(joinpath(root, "results", name))["settings"]
 read_series(root, name) = TOML.parsefile(joinpath(root, "results", name))["series"]
 
 state_name(mean) = mean == 0 ? "sin x" : @sprintf("%g + sin x", mean)
@@ -99,7 +100,156 @@ function unstabilised_parts(root)
     )
 end
 
-generated_parts(root) = merge(convergence_parts(root), time_step_parts(root), unstabilised_parts(root))
+const METHODS = ["none", "limiter", "viscosity", "blending"]
+const METHOD_NAMES = Dict("none" => "none", "limiter" => "slope limiter", "viscosity" => "artificial viscosity", "blending" => "subcell blending")
+
+two_digits(x) = @sprintf("%.2f", x)
+tenth_percent(x) = @sprintf("%.1f%%", 100x)
+geometric_mean(x) = exp(sum(log, x) / length(x))
+
+# Stops the build if the data no longer supports a sentence in the text.
+claim(holds, sentence) = holds || error("the results contradict the text: $sentence")
+
+function shock_capturing_parts(root)
+    series = read_series(root, "burgers_shock_capturing.toml")
+    header = ["p"; [METHOD_NAMES[m] for m in METHODS]]
+    find(mean, method, p) = only(s for s in series if (s["mean"], s["method"], s["p"]) == (mean, method, p))
+    means, degrees, elements = (2.0, 0.0, 0.3), 1:7, series[1]["elements"]
+    runs = [(; mean, method, p, n, blown = isfinite(s["blow_up_time"][i]), overshoot = s["overshoot"][i],
+               error = s["l1_error"][i], width = s["shock_width"][i], drift = s["relative_drift"][i])
+            for mean in means for method in METHODS for p in degrees for s in (find(mean, method, p),) for (i, n) in enumerate(elements)]
+    of(method) = filter(r -> r.method == method, runs)
+    blown(method) = filter(r -> r.blown, of(method))
+    worst(selection) = any(r -> r.blown, selection) ? "blow-up" : percent(maximum(r.overshoot for r in selection))
+
+    claim(isempty(blown("limiter")) && isempty(blown("blending")), "limiter and blending never blow up")
+    claim([(r.mean, r.p, r.n) for r in blown("viscosity")] == [(0.0, 4, 33), (0.0, 6, 33)], "viscosity blows up for sin x on 33 elements with p = 4 and 6")
+    earlier = [(s["mean"], s["p"], n) for s in read_series(root, "burgers_unstabilised.toml")
+               if s["volume_form"] == "weak" && s["fraction_of_limit"] == 0.5 for (n, t) in zip(s["elements"], s["blow_up_time"]) if isfinite(t)]
+    claim(Set(earlier) == Set((r.mean, r.p, r.n) for r in blown("none")), "the runs without shock capturing are those of the earlier page")
+
+    plain = Dict((r.mean, r.p, r.n) => r.error for r in of("none") if !r.blown)
+    worse(m) = count(r -> haskey(plain, (r.mean, r.p, r.n)) && !(r.error < plain[(r.mean, r.p, r.n)]), of(m))
+    # An odd solution around the centre of the element with the shock, see failure_parts.
+    unseen = filter(r -> r.mean == 0 && r.n == 33 && iseven(r.p), of("viscosity"))
+    claim(length(unseen) == 3 && count(r -> r.blown, unseen) == 2, "the viscosity misses the shock in three runs, and two of them blow up")
+    claim(all(worse(m) > length(plain) / 2 for m in ("limiter", "viscosity")) && worse("blending") < length(plain) / 2,
+          "the plain scheme usually has a smaller error than the limiter and the viscosity, but not than the blending")
+
+    blow_up_rows = [[METHOD_NAMES[m]; ["$(count(r -> r.blown && r.mean == mean, of(m))) of $(count(r -> r.mean == mean, of(m)))" for mean in means]] for m in METHODS]
+    overshoot_rows = [["$p"; [worst(filter(r -> r.p == p, of(m))) for m in METHODS]] for p in degrees]
+    mesh_rows = [["$n"; [worst(filter(r -> r.n == n && r.p > 1, of(m))) for m in METHODS]] for n in sort(elements)]
+    fine(r) = r.mean == 2 && r.n >= 32
+    width_rows = [["$p"; [spread([r.width for r in of(m) if fine(r) && r.p == p], two_digits) for m in METHODS]] for p in degrees]
+    error_at(m, p, n) = only(r.error for r in of(m) if r.mean == 2 && r.p == p && r.n == n)
+    error_rows = [["$p"; [@sprintf("%.3f", error_at(m, p, 64)) for m in METHODS]] for p in degrees]
+    limited = [error_at("limiter", p, 64) for p in 2:7]
+    claim(maximum(limited) / minimum(limited) < 1.03, "the error of the limiter does not depend on the degree")
+
+    cost = read_series(root, "burgers_cost.toml")
+    timing(m, p) = only(s for s in cost if (s["method"], s["p"]) == (m, p))
+    per_step(m, p) = timing(m, p)["nanoseconds_per_step_and_dof"] / timing("none", p)["nanoseconds_per_step_and_dof"]
+    step_ratio(m, p) = timing(m, p)["steps"] / timing("none", p)["steps"]
+    cost_rows = [["$p"; @sprintf("%.0f", timing("none", p)["nanoseconds_per_step_and_dof"]);
+                  [@sprintf("%.1f × %.2f = %.1f", per_step(m, p), step_ratio(m, p), per_step(m, p) * step_ratio(m, p)) for m in METHODS[2:end]]] for p in degrees]
+    noise = maximum(s["median_seconds"] / s["fastest_seconds"] for s in cost) - 1
+
+    p = 4
+    summary_rows = [[METHOD_NAMES[m], "$(length(blown(m))) of $(length(of(m)))",
+                     percent(maximum(r.overshoot for r in of(m) if !r.blown && r.p > 1 && r.n >= 32)),
+                     spread([r.width for r in of(m) if fine(r) && r.p == p], two_digits),
+                     two_digits(geometric_mean([error_at(m, p, n) / error_at("none", p, n) for n in elements])),
+                     @sprintf("%.1f", per_step(m, p) * step_ratio(m, p))] for m in METHODS]
+    return Dict(
+        "capturing summary" => markdown_table(["method", "runs that blew up", "largest overshoot", "shock width in elements", "L1 error", "run time"], summary_rows),
+        "capturing blow-ups" => markdown_table(["method"; [state_name(m) for m in means]], blow_up_rows),
+        "capturing overshoot" => markdown_table(header, overshoot_rows),
+        "capturing overshoot by mesh" => markdown_table(["elements"; header[2:end]], mesh_rows),
+        "capturing width" => markdown_table(header, width_rows),
+        "capturing error" => markdown_table(header, error_rows),
+        "plain finished" => "$(length(plain)) of the $(length(of("none")))",
+        "limiter worse than none" => "$(worse("limiter"))",
+        "viscosity worse than none" => "$(worse("viscosity"))",
+        "blending worse than none" => "$(worse("blending"))",
+        "capturing cost" => markdown_table(["p"; "none, ns per step and unknown"; [METHOD_NAMES[m] for m in METHODS[2:end]]], cost_rows),
+        "timing noise" => at_most(100noise) * "%",
+        "timing processor" => TOML.parsefile(joinpath(root, "results", "burgers_cost.toml"))["environment"]["processor"],
+        "viscosity overshoot" => percent(maximum(r.overshoot for r in of("viscosity") if r.p > 1 && !(r in unseen))),
+        "figure blow-up" => two_digits(find(0.3, "none", 4)["blow_up_time"][findfirst(==(32), elements)]),
+        "limiter on 33 elements" => percent(maximum(r.overshoot for r in of("limiter") if r.mean == 0 && r.n == 33 && r.p in (5, 7))),
+        "capturing drift" => at_most(maximum(r.drift for r in runs if !r.blown)),
+    )
+end
+
+function order_parts(root)
+    series = read_series(root, "burgers_shock_capturing_order.toml")
+    find(m, p) = only(s for s in series if (s["method"], s["p"]) == (m, p))
+    header = ["p"; "p + 1"; [METHOD_NAMES[m] for m in METHODS]]
+    last_orders(field, degrees) = markdown_table(header, [["$p"; "$(p + 1)"; [two_digits(last(find(m, p)[field])) for m in METHODS]] for p in degrees])
+    on(n) = findfirst(==(n), series[1]["elements"])
+    ratio(m, p, n) = find(m, p)["error_before"][on(n)] / find("none", p)["error_before"][on(n)]
+    coarse = [["$(METHOD_NAMES[m]), p = $p"; [@sprintf("%.1f", ratio(m, p, n)) for n in (16, 32, 64, 128)]] for m in METHODS[2:end] for p in 1:2]
+    claim(all(ratio(m, p, n) < 1.05 for m in METHODS for p in 3:5 for n in (16, 32, 64, 128)), "from p = 3 on no method adds more than 5% to the error before the shock")
+    after = [find(m, 4)["error_after"] for m in METHODS]
+    return Dict(
+        "order before" => last_orders("order_before", 1:5),
+        "order after" => last_orders("order_after", 1:4),
+        "coarse error ratio" => markdown_table(["method"; ["$n elements" for n in (16, 32, 64, 128)]], coarse),
+        "away error p5" => at_most(maximum(last(find(m, 5)["error_after"]) for m in METHODS)),
+        "away error coarse" => spread([e[on(32)] for e in after], x -> @sprintf("%.0e", x)),
+        "away error finer" => spread([e[on(64)] for e in after], x -> @sprintf("%.0e", x)),
+    )
+end
+
+function failure_parts(root)
+    symmetry = read_series(root, "burgers_shock_capturing_symmetry.toml")
+    find(m, p, shift) = only(s for s in symmetry if (s["method"], s["p"], s["shift"]) == (m, p, shift))
+    outcome(s) = isfinite(s["blow_up_time"]) ? "blow-up at $(two_digits(s["blow_up_time"]))" : tenth_percent(s["overshoot"])
+    symmetry_rows = [["$p"; @sprintf("%.0f", find("viscosity", p, 0.0)["share_highest"]);
+                      [outcome(find(m, p, shift)) for (m, shift) in (("none", 0.0), ("viscosity", 0.0), ("viscosity", 0.25), ("blending", 0.0))]] for p in 2:7]
+    claim(all(find("viscosity", p, 0.0)["share_highest"] < -25 for p in (2, 4, 6)), "the highest mode vanishes for even p")
+    claim(all(isinf(find("viscosity", p, 0.25)["blow_up_time"]) && find("viscosity", p, 0.25)["overshoot"] < 0.005 for p in 2:7), "a shifted mesh cures the viscosity")
+
+    stress = read_series(root, "burgers_shock_capturing_stress.toml")
+    pick(m, mean, amplitude) = only(s for s in stress if (s["method"], s["mean"], s["amplitude"]) == (m, mean, amplitude))
+    cells(mean, amplitude) = [tenth_percent(only(pick(m, mean, amplitude)["overshoot"])) for m in METHODS]
+    claim(all(isinf(only(s["blow_up_time"])) for s in stress), "no stress run blows up")
+    claim(all(isapprox(pick("viscosity", 50.0, 1.0)[key], pick("none", 50.0, 1.0)[key]; rtol = 1e-3) for key in ("overshoot", "l1_error", "steps")),
+          "for 50 + sin x the viscosity changes nothing")
+    claim(pick("limiter", 0.02, 0.01)["overshoot"] == pick("none", 0.02, 0.01)["overshoot"], "the limiter never acts at amplitude 0.01")
+    return Dict(
+        "symmetric case" => markdown_table(["p", "log10 share of the highest mode", "none", "artificial viscosity", "artificial viscosity, shifted mesh", "subcell blending"], symmetry_rows),
+        "large mean" => markdown_table(["state"; [METHOD_NAMES[m] for m in METHODS]], [[state_name(mean); cells(mean, 1.0)] for mean in (2.0, 5.0, 10.0, 20.0, 50.0)]),
+        "amplitude" => markdown_table(["amplitude"; [METHOD_NAMES[m] for m in METHODS]], [[@sprintf("%g", a); cells(2a, a)] for a in (0.01, 0.1, 1.0, 10.0)]),
+    )
+end
+
+function tuning_parts(root)
+    settings, series = read_settings(root, "burgers_tuning.toml"), read_series(root, "burgers_tuning.toml")
+    chosen = settings["chosen"]
+    of(m) = filter(s -> s["method"] == m, series)
+    at(m; changes...) = only(s for s in of(m) if s["parameters"] == merge(chosen[m], Dict(String(k) => v for (k, v) in changes)))
+    claim(chosen["viscosity"]["half_width"] == minimum(s["parameters"]["half_width"] for s in of("viscosity")), "the half width is the smallest one scanned")
+    claim(!at("blending"; largest_share = 0.5)["admissible"], "the published bound of 0.5 is not admissible")
+    factor(x) = x == 1 ? "" : @sprintf("%g ", x)
+    state(s) = @sprintf("%g + %ssin x + %ssin(2x%s)", s["mean"], factor(s["first"]), factor(s["second"]), s["phase"] == 0 ? "" : @sprintf(" + %g", s["phase"]))
+    number(m, key) = @sprintf("%g", chosen[m][key])
+    return Dict(
+        "chosen M" => number("limiter", "tvb_constant"),
+        "chosen strength" => number("viscosity", "strength"), "chosen offset" => number("viscosity", "offset"), "chosen half width" => number("viscosity", "half_width"),
+        "chosen share" => number("blending", "largest_share"),
+        "tuning states" => join([state(s) for s in settings["states"]], ", ", " and "),
+        "tuning candidates" => join(["$(length(of(m))) for the $(METHOD_NAMES[m])" for m in METHODS[2:end]], ", "),
+        "tuning runs" => string(settings["runs_per_candidate"]),
+        "tuning overshoot" => percent(settings["allowed_overshoot"]),
+        "tuning blow-ups" => string(only(of("none"))["blown_up"]),
+        "wider half width" => at_most(100 * (at("viscosity"; half_width = 0.5)["score"] / at("viscosity")["score"] - 1)) * "%",
+        "published share overshoot" => @sprintf("%.2f%%", 100at("blending"; largest_share = 0.5)["largest_overshoot"]),
+    )
+end
+
+generated_parts(root) = merge(convergence_parts(root), time_step_parts(root), unstabilised_parts(root),
+                              shock_capturing_parts(root), order_parts(root), failure_parts(root), tuning_parts(root))
 
 function fill_in(text, parts)
     return replace(text, r"<!-- generated: (.*?) -->.*?<!-- end -->"s => function (match)
