@@ -1,0 +1,436 @@
+[environment]
+blas = ["libopenblas64_.0.3.30.dylib"]
+julia = "1.13.5"
+logical_cores = 8
+memory_GiB = 16
+processor = "Apple M3"
+system = "arm64-apple-darwin27.2.0"
+threads_used = 8
+
+    [environment.packages]
+    CairoMakie = "0.15.17"
+    Dates = "1.11.0"
+    LinearAlgebra = "1.13.0"
+    Pkg = "1.13.0"
+    Printf = "1.11.0"
+    SHA = "1.0.0"
+    ShockCatch = "0.1.0"
+    TOML = "1.0.3"
+
+[provenance]
+date = "2027-01-01"
+manifest_hash = "0553b276f26629dac7cd9533cc3ddfd9ed69cfc7"
+random_seed = "none, the run uses no random numbers"
+script = "validation/burgers_shock_capturing.jl"
+script_hash = "7377ca11dde86b78dc86835462241055c97f4d1f"
+src_hash = "373555578a215974a0ad5f1203c328c7e760da9f"
+uncommitted_changes = false
+
+[[series]]
+blow_up_time = +inf
+method = "none"
+overshoot = 0.33916049327910813
+p = 2
+share_highest = -29.87467775408841
+share_second_highest = 0.0
+shift = 0.0
+[[series]]
+blow_up_time = +inf
+method = "none"
+overshoot = 0.11953768683369899
+p = 3
+share_highest = -1.4877549762931837
+share_second_highest = -28.85563278264603
+shift = 0.0
+[[series]]
+blow_up_time = 1.1964237485136198
+method = "none"
+overshoot = nan
+p = 4
+share_highest = -29.444428658074262
+share_second_highest = -0.3612546301167933
+shift = 0.0
+[[series]]
+blow_up_time = +inf
+method = "none"
+overshoot = 0.13080620915432906
+p = 5
+share_highest = -1.8865020336584346
+share_second_highest = -28.572070655848453
+shift = 0.0
+[[series]]
+blow_up_time = 1.2726402053119925
+method = "none"
+overshoot = nan
+p = 6
+share_highest = -30.20573083660771
+share_second_highest = -0.7668528789703616
+shift = 0.0
+[[series]]
+blow_up_time = +inf
+method = "none"
+overshoot = 0.13439599473861094
+p = 7
+share_highest = -2.132648561003845
+share_second_highest = -28.022481549800844
+shift = 0.0
+[[series]]
+blow_up_time = +inf
+method = "none"
+overshoot = 0.17240857920570474
+p = 2
+share_highest = -1.4297428351171588
+share_second_highest = -0.20141745041136144
+shift = 0.25
+[[series]]
+blow_up_time = 1.4514361808292544
+method = "none"
+overshoot = nan
+p = 3
+share_highest = -2.23772222914236
+share_second_highest = -0.5874245895676072
+shift = 0.25
+[[series]]
+blow_up_time = +inf
+method = "none"
+overshoot = 9.829779299126907
+p = 4
+share_highest = -1.6716829094633598
+share_second_highest = -1.9569798717428453
+shift = 0.25
+[[series]]
+blow_up_time = 1.4081910667503763
+method = "none"
+overshoot = nan
+p = 5
+share_highest = -2.22582710352653
+share_second_highest = -1.210100557921159
+shift = 0.25
+[[series]]
+blow_up_time = 1.1363114620126191
+method = "none"
+overshoot = nan
+p = 6
+share_highest = -2.26584652436744
+share_second_highest = -0.4092266684190909
+shift = 0.25
+[[series]]
+blow_up_time = 1.1584676312430333
+method = "none"
+overshoot = nan
+p = 7
+share_highest = -4.646564660568359
+share_second_highest = -0.9705636480045585
+shift = 0.25
+[[series]]
+blow_up_time = +inf
+method = "limiter"
+overshoot = 2.573738304628944e-5
+p = 2
+share_highest = -33.697100039187994
+share_second_highest = 0.0
+shift = 0.0
+[[series]]
+blow_up_time = +inf
+method = "limiter"
+overshoot = 0.0
+p = 3
+share_highest = -1.4618284963716217
+share_second_highest = -29.01315616167046
+shift = 0.0
+[[series]]
+blow_up_time = +inf
+method = "limiter"
+overshoot = 9.349366982362088e-5
+p = 4
+share_highest = -31.314582453347473
+share_second_highest = -3.766267793499249
+shift = 0.0
+[[series]]
+blow_up_time = +inf
+method = "limiter"
+overshoot = 0.0
+p = 5
+share_highest = -1.84627139887168
+share_second_highest = -28.54564246063074
+shift = 0.0
+[[series]]
+blow_up_time = +inf
+method = "limiter"
+overshoot = 2.3000792725694657e-7
+p = 6
+share_highest = -32.08457837233213
+share_second_highest = -2.1068298331344386
+shift = 0.0
+[[series]]
+blow_up_time = +inf
+method = "limiter"
+overshoot = 2.986870816887084e-6
+p = 7
+share_highest = -2.091864533143977
+share_second_highest = -27.90495827481868
+shift = 0.0
+[[series]]
+blow_up_time = +inf
+method = "limiter"
+overshoot = 0.021896057955515913
+p = 2
+share_highest = -35.07485890623404
+share_second_highest = -0.38487926159679947
+shift = 0.25
+[[series]]
+blow_up_time = +inf
+method = "limiter"
+overshoot = 0.02920163732418427
+p = 3
+share_highest = -32.42599536611841
+share_second_highest = -32.923724151922166
+shift = 0.25
+[[series]]
+blow_up_time = +inf
+method = "limiter"
+overshoot = 0.03273377038524485
+p = 4
+share_highest = -33.62125086859389
+share_second_highest = -35.329389405061214
+shift = 0.25
+[[series]]
+blow_up_time = +inf
+method = "limiter"
+overshoot = 0.03128341338510878
+p = 5
+share_highest = -33.12321569995514
+share_second_highest = -33.86471930499621
+shift = 0.25
+[[series]]
+blow_up_time = +inf
+method = "limiter"
+overshoot = 0.034799019008233796
+p = 6
+share_highest = -33.674988357659956
+share_second_highest = -33.16623197507052
+shift = 0.25
+[[series]]
+blow_up_time = +inf
+method = "limiter"
+overshoot = 0.026708026014351655
+p = 7
+share_highest = -33.50291123699593
+share_second_highest = -33.45812113067067
+shift = 0.25
+[[series]]
+blow_up_time = +inf
+method = "viscosity"
+overshoot = 0.34859961607778706
+p = 2
+share_highest = -30.357302593203322
+share_second_highest = 0.0
+shift = 0.0
+[[series]]
+blow_up_time = +inf
+method = "viscosity"
+overshoot = 0.0026577409098784205
+p = 3
+share_highest = -2.2988999174851292
+share_second_highest = -30.35916899390362
+shift = 0.0
+[[series]]
+blow_up_time = 1.2239558747677601
+method = "viscosity"
+overshoot = nan
+p = 4
+share_highest = -29.93986991419675
+share_second_highest = -0.5611437945971749
+shift = 0.0
+[[series]]
+blow_up_time = +inf
+method = "viscosity"
+overshoot = 0.0008124196353028362
+p = 5
+share_highest = -3.314292131749567
+share_second_highest = -29.70213109684238
+shift = 0.0
+[[series]]
+blow_up_time = 1.277904272514722
+method = "viscosity"
+overshoot = nan
+p = 6
+share_highest = -29.97732157208754
+share_second_highest = -0.7048667786700739
+shift = 0.0
+[[series]]
+blow_up_time = +inf
+method = "viscosity"
+overshoot = 0.000433065744957593
+p = 7
+share_highest = -3.870849738606456
+share_second_highest = -30.16964951900039
+shift = 0.0
+[[series]]
+blow_up_time = +inf
+method = "viscosity"
+overshoot = 0.002028449088419756
+p = 2
+share_highest = -2.297598024853906
+share_second_highest = -0.2338917325687089
+shift = 0.25
+[[series]]
+blow_up_time = +inf
+method = "viscosity"
+overshoot = 0.000702546733088812
+p = 3
+share_highest = -3.0809012801676188
+share_second_highest = -1.5648781260478688
+shift = 0.25
+[[series]]
+blow_up_time = +inf
+method = "viscosity"
+overshoot = 0.00024523838238183697
+p = 4
+share_highest = -3.1729550063589187
+share_second_highest = -3.1735080938508236
+shift = 0.25
+[[series]]
+blow_up_time = +inf
+method = "viscosity"
+overshoot = 0.0005826855994185141
+p = 5
+share_highest = -4.062458450859446
+share_second_highest = -2.5875947408205904
+shift = 0.25
+[[series]]
+blow_up_time = +inf
+method = "viscosity"
+overshoot = 0.00020299836895119717
+p = 6
+share_highest = -4.596235232965595
+share_second_highest = -3.0181217082153133
+shift = 0.25
+[[series]]
+blow_up_time = +inf
+method = "viscosity"
+overshoot = 0.0002163659259155103
+p = 7
+share_highest = -4.354822363064278
+share_second_highest = -5.498763333359871
+shift = 0.25
+[[series]]
+blow_up_time = +inf
+method = "blending"
+overshoot = 0.0028940510483323697
+p = 2
+share_highest = -30.053955505327927
+share_second_highest = 0.0
+shift = 0.0
+[[series]]
+blow_up_time = +inf
+method = "blending"
+overshoot = 0.011773609495251738
+p = 3
+share_highest = -1.9946493192254304
+share_second_highest = -29.860515078506484
+shift = 0.0
+[[series]]
+blow_up_time = +inf
+method = "blending"
+overshoot = 0.009570752823289033
+p = 4
+share_highest = -30.48850311594483
+share_second_highest = -1.7264745502803924
+shift = 0.0
+[[series]]
+blow_up_time = +inf
+method = "blending"
+overshoot = 0.020878898173089275
+p = 5
+share_highest = -2.5378054417105225
+share_second_highest = -29.637541426728156
+shift = 0.0
+[[series]]
+blow_up_time = +inf
+method = "blending"
+overshoot = 0.005721733945584517
+p = 6
+share_highest = -31.385474694592535
+share_second_highest = -2.307517746069988
+shift = 0.0
+[[series]]
+blow_up_time = +inf
+method = "blending"
+overshoot = 0.023003641568742936
+p = 7
+share_highest = -2.8719202937879085
+share_second_highest = -29.611595221888756
+shift = 0.0
+[[series]]
+blow_up_time = +inf
+method = "blending"
+overshoot = 0.005524073700794871
+p = 2
+share_highest = -1.5739717306925498
+share_second_highest = -0.2965848162488101
+shift = 0.25
+[[series]]
+blow_up_time = +inf
+method = "blending"
+overshoot = 0.010687994582952148
+p = 3
+share_highest = -3.1786356414222703
+share_second_highest = -1.2529804638768185
+shift = 0.25
+[[series]]
+blow_up_time = +inf
+method = "blending"
+overshoot = 0.010142478157867786
+p = 4
+share_highest = -2.7560151491310725
+share_second_highest = -3.2661029085681386
+shift = 0.25
+[[series]]
+blow_up_time = +inf
+method = "blending"
+overshoot = 0.019086168531084982
+p = 5
+share_highest = -2.687559144167698
+share_second_highest = -2.217948991772313
+shift = 0.25
+[[series]]
+blow_up_time = +inf
+method = "blending"
+overshoot = 0.009817839408584165
+p = 6
+share_highest = -4.97049906158161
+share_second_highest = -2.3851733313124295
+shift = 0.25
+[[series]]
+blow_up_time = +inf
+method = "blending"
+overshoot = 0.015724212346499043
+p = 7
+share_highest = -3.2439069450863407
+share_second_highest = -3.877506169562393
+shift = 0.25
+
+[settings]
+amplitude = 1.0
+elements = 33
+fraction_of_limit = 0.5
+growth_limit = 100.0
+mean = 0.0
+overshoot = "largest excess over the range of the exact solution at the same time, as a fraction of that range, largest over the times, 50 points per element"
+share_highest = "log10 of the share of the highest Legendre mode in the energy of the element with the shock, at the first time"
+share_second_highest = "the same for the second highest mode"
+shift = "of the mesh, in elements"
+times_in_shock_times = [1.1, 3.0]
+volume_form = "weak"
+
+    [settings.parameters.blending]
+    largest_share = 0.6
+
+    [settings.parameters.limiter]
+    tvb_constant = 3.0
+
+    [settings.parameters.viscosity]
+    half_width = 0.25
+    offset = -3.0
+    strength = 0.5
