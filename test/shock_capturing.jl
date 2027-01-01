@@ -235,6 +235,12 @@ end
         @test blending_shares!(dg, u, SubcellBlending(0.7))[3] == 0.7
     end
 
+    @testset "Smooth solution with p = 1" begin
+        # The second highest mode is the mean here. Counting it would blend everywhere.
+        dg = DGSEM(Burgers(), 1, 64; capturing = SubcellBlending(1))
+        @test all(iszero, blending_shares!(dg, 2 .+ sin.(coordinates(dg)), dg.capturing))
+    end
+
     @testset "Full share is a monotone finite volume scheme, p = $p" for p in 2:6
         rng = Xoshiro(6)
         dg = DGSEM(Burgers(), p, 12; capturing = SubcellBlending(1))
