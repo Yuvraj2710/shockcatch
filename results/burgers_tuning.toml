@@ -1,0 +1,4643 @@
+[environment]
+blas = ["libopenblas64_.0.3.30.dylib"]
+julia = "1.13.5"
+logical_cores = 8
+memory_GiB = 16
+processor = "Apple M3"
+system = "arm64-apple-darwin27.2.0"
+threads_used = 8
+
+    [environment.packages]
+    CairoMakie = "0.15.17"
+    Dates = "1.11.0"
+    LinearAlgebra = "1.13.0"
+    Pkg = "1.13.0"
+    Printf = "1.11.0"
+    SHA = "1.0.0"
+    ShockCatch = "0.1.0"
+    TOML = "1.0.3"
+
+[provenance]
+date = "2027-01-01"
+manifest_hash = "0553b276f26629dac7cd9533cc3ddfd9ed69cfc7"
+random_seed = "none, the run uses no random numbers"
+script = "validation/burgers_tuning.jl"
+script_hash = "7eca1c4286953c7fbe235cc36cf849e7b7420479"
+src_hash = "373555578a215974a0ad5f1203c328c7e760da9f"
+uncommitted_changes = false
+
+[[series]]
+admissible = false
+blown_up = 9
+error_after_shock = +inf
+error_before_shock = +inf
+largest_overshoot = +inf
+method = "none"
+score = +inf
+steps = 7693
+
+    [series.parameters]
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.17958062124026716
+error_before_shock = 0.03845327216101907
+largest_overshoot = 0.0
+method = "limiter"
+score = 0.08309911253074172
+steps = 4656
+
+    [series.parameters]
+    tvb_constant = 0.0
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.16117249274038736
+error_before_shock = 0.020285329923522492
+largest_overshoot = 0.002787104056804824
+method = "limiter"
+score = 0.05717899255701601
+steps = 4690
+
+    [series.parameters]
+    tvb_constant = 0.5
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.15064463090913377
+error_before_shock = 0.008992397155266759
+largest_overshoot = 0.00766520671861058
+method = "limiter"
+score = 0.036805656500645455
+steps = 4733
+
+    [series.parameters]
+    tvb_constant = 1.0
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.14530219086466323
+error_before_shock = 0.0031366067946892377
+largest_overshoot = 0.011703432552644352
+method = "limiter"
+score = 0.021348438798875557
+steps = 4748
+
+    [series.parameters]
+    tvb_constant = 2.0
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.14265383527551553
+error_before_shock = 0.000943454306662264
+largest_overshoot = 0.03102302568714168
+method = "limiter"
+score = 0.011601179907775516
+steps = 4758
+
+    [series.parameters]
+    tvb_constant = 3.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.14042912070398525
+error_before_shock = 0.000182835046762907
+largest_overshoot = 0.06954971527936613
+method = "limiter"
+score = 0.005067086426220403
+steps = 4772
+
+    [series.parameters]
+    tvb_constant = 4.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.1380864485837453
+error_before_shock = 0.0001275005415641972
+largest_overshoot = 0.09200876834549884
+method = "limiter"
+score = 0.004195961984706748
+steps = 4788
+
+    [series.parameters]
+    tvb_constant = 5.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.13301016100767518
+error_before_shock = 0.0001275005415641972
+largest_overshoot = 0.1326788781436767
+method = "limiter"
+score = 0.004118114563974593
+steps = 4818
+
+    [series.parameters]
+    tvb_constant = 7.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.127338458445264
+error_before_shock = 0.0001275005415641972
+largest_overshoot = 0.20727977216613824
+method = "limiter"
+score = 0.004029357568362627
+steps = 4846
+
+    [series.parameters]
+    tvb_constant = 10.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.11973962142274931
+error_before_shock = 0.0001275005415641972
+largest_overshoot = 0.609858247827345
+method = "limiter"
+score = 0.003907283785200722
+steps = 4945
+
+    [series.parameters]
+    tvb_constant = 20.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.12564018810012642
+error_before_shock = 0.0001275005415641972
+largest_overshoot = 1.6487979872650464
+method = "limiter"
+score = 0.004002398284153355
+steps = 5145
+
+    [series.parameters]
+    tvb_constant = 50.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.15271058638525783
+error_before_shock = 0.0001275005415641972
+largest_overshoot = 3.494042987884591
+method = "limiter"
+score = 0.004412559627552527
+steps = 5728
+
+    [series.parameters]
+    tvb_constant = 100.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.10492446243030795
+error_before_shock = 0.0009841047490898721
+largest_overshoot = 0.07239712665615948
+method = "viscosity"
+score = 0.010161528515600786
+steps = 7809
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -5.0
+    strength = 0.25
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.1274258598874972
+error_before_shock = 0.001239900382461074
+largest_overshoot = 0.036089239449523546
+method = "viscosity"
+score = 0.012569621012979627
+steps = 8960
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -5.0
+    strength = 0.35
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.16349519534581464
+error_before_shock = 0.001582181012237668
+largest_overshoot = 0.005602337945344613
+method = "viscosity"
+score = 0.01608350066584499
+steps = 10660
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -5.0
+    strength = 0.5
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.2105318157658087
+error_before_shock = 0.0019882066815653525
+largest_overshoot = 0.0023805730441310686
+method = "viscosity"
+score = 0.02045924638855661
+steps = 12984
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -5.0
+    strength = 0.7
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.27212309187190314
+error_before_shock = 0.002474581810114605
+largest_overshoot = 8.981713323217771e-7
+method = "viscosity"
+score = 0.02594977559167626
+steps = 16243
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -5.0
+    strength = 1.0
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.3435577941043142
+error_before_shock = 0.003014749320105838
+largest_overshoot = 8.981713323217771e-7
+method = "viscosity"
+score = 0.03218292445060024
+steps = 20464
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -5.0
+    strength = 1.4
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.43083123470190804
+error_before_shock = 0.0036753617119725116
+largest_overshoot = 8.981713323217771e-7
+method = "viscosity"
+score = 0.03979272074569966
+steps = 26799
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -5.0
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.09756365033490638
+error_before_shock = 0.00044745529289968755
+largest_overshoot = 0.0762344715270668
+method = "viscosity"
+score = 0.006607221181175051
+steps = 7653
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -4.5
+    strength = 0.25
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.11688434266285483
+error_before_shock = 0.0005355254862861776
+largest_overshoot = 0.037436669650299216
+method = "viscosity"
+score = 0.007911671406458027
+steps = 8704
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -4.5
+    strength = 0.35
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.1483039289758776
+error_before_shock = 0.0006806491993267695
+largest_overshoot = 0.005880105500938352
+method = "viscosity"
+score = 0.010047036902213766
+steps = 10337
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -4.5
+    strength = 0.5
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.1884392728696532
+error_before_shock = 0.0008404134323779815
+largest_overshoot = 0.0030509007799173165
+method = "viscosity"
+score = 0.012584390970849416
+steps = 12462
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -4.5
+    strength = 0.7
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.23787595629077696
+error_before_shock = 0.0009973093492583267
+largest_overshoot = 0.0006667790537791244
+method = "viscosity"
+score = 0.01540246458111678
+steps = 15310
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -4.5
+    strength = 1.0
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.29640702857361984
+error_before_shock = 0.0012118601083274904
+largest_overshoot = 0.0006130726828833398
+method = "viscosity"
+score = 0.018952674052920775
+steps = 19015
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -4.5
+    strength = 1.4
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.36700760406021
+error_before_shock = 0.0014734982158373724
+largest_overshoot = 0.000539540395682538
+method = "viscosity"
+score = 0.02325478552430592
+steps = 24394
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -4.5
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.09199867322543365
+error_before_shock = 0.0002926827170196453
+largest_overshoot = 0.09315811375192089
+method = "viscosity"
+score = 0.005189067511781131
+steps = 7544
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -4.0
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.10879567717614215
+error_before_shock = 0.0003207290717952615
+largest_overshoot = 0.05080770500661415
+method = "viscosity"
+score = 0.005907108984608375
+steps = 8525
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -4.0
+    strength = 0.35
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.13565784001623107
+error_before_shock = 0.00035699017231713925
+largest_overshoot = 0.007687333263047399
+method = "viscosity"
+score = 0.006959059971257989
+steps = 10012
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -4.0
+    strength = 0.5
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.16880565028162758
+error_before_shock = 0.000415399028453524
+largest_overshoot = 0.0038791342547636206
+method = "viscosity"
+score = 0.00837387025959045
+steps = 11831
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -4.0
+    strength = 0.7
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.21276623011135434
+error_before_shock = 0.0005064706177489986
+largest_overshoot = 0.0015149115178993379
+method = "viscosity"
+score = 0.010380743904009155
+steps = 14434
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -4.0
+    strength = 1.0
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.2602352199914371
+error_before_shock = 0.0006155023379825171
+largest_overshoot = 0.0012677720156073968
+method = "viscosity"
+score = 0.01265604149527506
+steps = 17629
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -4.0
+    strength = 1.4
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.31242783186049206
+error_before_shock = 0.0007544724807605066
+largest_overshoot = 0.0010693090101594179
+method = "viscosity"
+score = 0.015353116991751606
+steps = 22038
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -4.0
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08759264074584401
+error_before_shock = 0.0002106578298268954
+largest_overshoot = 0.23870550089088413
+method = "viscosity"
+score = 0.004295587923477576
+steps = 7435
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -3.5
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.10249479262083583
+error_before_shock = 0.00022340015207130507
+largest_overshoot = 0.07558138851350751
+method = "viscosity"
+score = 0.0047851177893560365
+steps = 8328
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -3.5
+    strength = 0.35
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.12538756495371942
+error_before_shock = 0.00023876647191387715
+largest_overshoot = 0.007420962645807264
+method = "viscosity"
+score = 0.005471594512194018
+steps = 9551
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -3.5
+    strength = 0.5
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.15437705508999225
+error_before_shock = 0.00025589335776916015
+largest_overshoot = 0.00519365025892054
+method = "viscosity"
+score = 0.006285225770765337
+steps = 11184
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -3.5
+    strength = 0.7
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.18886079129898106
+error_before_shock = 0.000281562696409979
+largest_overshoot = 0.0030859468793766874
+method = "viscosity"
+score = 0.007292198135285643
+steps = 13363
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -3.5
+    strength = 1.0
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.2264420482370788
+error_before_shock = 0.0003291314617218843
+largest_overshoot = 0.0021613613138323803
+method = "viscosity"
+score = 0.008633029730724155
+steps = 16232
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -3.5
+    strength = 1.4
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.26549282668551655
+error_before_shock = 0.00038187759021695363
+largest_overshoot = 0.002491905494905292
+method = "viscosity"
+score = 0.010069049651012373
+steps = 19812
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -3.5
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08497416720877689
+error_before_shock = 0.0001530082792772221
+largest_overshoot = 0.25380285743813563
+method = "viscosity"
+score = 0.0036057941022235177
+steps = 7329
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -3.0
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.09825543385047737
+error_before_shock = 0.00015763657497912343
+largest_overshoot = 0.10536586710698055
+method = "viscosity"
+score = 0.003935562229882419
+steps = 8152
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -3.0
+    strength = 0.35
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.11790776017853366
+error_before_shock = 0.00016171462725424792
+largest_overshoot = 0.02955337548745957
+method = "viscosity"
+score = 0.00436662449583827
+steps = 9159
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -3.0
+    strength = 0.5
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.1432743246430202
+error_before_shock = 0.00016803556923035445
+largest_overshoot = 0.027785248393863933
+method = "viscosity"
+score = 0.0049066467875204245
+steps = 10472
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -3.0
+    strength = 0.7
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.16810585804033099
+error_before_shock = 0.00018024275407299472
+largest_overshoot = 0.025987280199675725
+method = "viscosity"
+score = 0.005504531117996622
+steps = 12074
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -3.0
+    strength = 1.0
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.18921223592510505
+error_before_shock = 0.00017998829586186998
+largest_overshoot = 0.023355275550187373
+method = "viscosity"
+score = 0.005835750842897061
+steps = 13736
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -3.0
+    strength = 1.4
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.21979721315213313
+error_before_shock = 0.0001981386331890127
+largest_overshoot = 0.02431080504163691
+method = "viscosity"
+score = 0.0065992665799100535
+steps = 16338
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -3.0
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08240064164573063
+error_before_shock = 0.0001388209508326564
+largest_overshoot = 0.2702891086555632
+method = "viscosity"
+score = 0.0033821495269253416
+steps = 7216
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -2.5
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.094137897237983
+error_before_shock = 0.00014142580418665058
+largest_overshoot = 0.11888960537526717
+method = "viscosity"
+score = 0.0036487707274261588
+steps = 7941
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -2.5
+    strength = 0.35
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.1111938305140803
+error_before_shock = 0.00014409093047914185
+largest_overshoot = 0.06047192767280391
+method = "viscosity"
+score = 0.004002751866193285
+steps = 8879
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -2.5
+    strength = 0.5
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.1292843048954139
+error_before_shock = 0.00014604294872029566
+largest_overshoot = 0.1330902319625299
+method = "viscosity"
+score = 0.0043452342986518
+steps = 9841
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -2.5
+    strength = 0.7
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.14772848126687252
+error_before_shock = 0.00014965464715541255
+largest_overshoot = 0.04763056387358094
+method = "viscosity"
+score = 0.004701941486109624
+steps = 10958
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -2.5
+    strength = 1.0
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.16558830675063801
+error_before_shock = 0.000151660754019515
+largest_overshoot = 0.046579231067941165
+method = "viscosity"
+score = 0.0050113119498407304
+steps = 12013
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -2.5
+    strength = 1.4
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.18308948871734546
+error_before_shock = 0.000155632458720314
+largest_overshoot = 0.047585050864438455
+method = "viscosity"
+score = 0.005338039649058974
+steps = 13339
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -2.5
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07993430658567582
+error_before_shock = 0.00013273131163526924
+largest_overshoot = 0.29648904350741895
+method = "viscosity"
+score = 0.0032572665469335622
+steps = 7069
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -2.0
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.0897662047328859
+error_before_shock = 0.00013386488833621422
+largest_overshoot = 0.22785456077224867
+method = "viscosity"
+score = 0.003466488565239112
+steps = 7716
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -2.0
+    strength = 0.35
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.1029909252971099
+error_before_shock = 0.00013456347693092117
+largest_overshoot = 0.15300871514094236
+method = "viscosity"
+score = 0.003722743209020987
+steps = 8547
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -2.0
+    strength = 0.5
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.11696651434945059
+error_before_shock = 0.00013495389218802265
+largest_overshoot = 0.1549910479475741
+method = "viscosity"
+score = 0.003973044974213677
+steps = 9343
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -2.0
+    strength = 0.7
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.13015723631379691
+error_before_shock = 0.0001351228080419083
+largest_overshoot = 0.2411570337466272
+method = "viscosity"
+score = 0.004193710917277737
+steps = 10214
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -2.0
+    strength = 1.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.13949239759864857
+error_before_shock = 0.00013530128410580355
+largest_overshoot = 0.13484562102047554
+method = "viscosity"
+score = 0.004344364224842855
+steps = 10654
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -2.0
+    strength = 1.4
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.15293383528002716
+error_before_shock = 0.00013557015447540293
+largest_overshoot = 0.052402379911981004
+method = "viscosity"
+score = 0.004553379368494251
+steps = 11341
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -2.0
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07817940672382982
+error_before_shock = 0.00012828444918041782
+largest_overshoot = 1.3129882194281068
+method = "viscosity"
+score = 0.0031668915562138157
+steps = 6974
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -1.5
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08472054408883077
+error_before_shock = 0.0001287951303229654
+largest_overshoot = 0.30984886459346433
+method = "viscosity"
+score = 0.0033032701247329888
+steps = 7443
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -1.5
+    strength = 0.35
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.09362600643109295
+error_before_shock = 0.00012934385395857166
+largest_overshoot = 0.17451418468711047
+method = "viscosity"
+score = 0.003479935129071744
+steps = 8110
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -1.5
+    strength = 0.5
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.10335968581366337
+error_before_shock = 0.00012978642429771147
+largest_overshoot = 0.18579029118786888
+method = "viscosity"
+score = 0.00366260618116257
+steps = 8763
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -1.5
+    strength = 0.7
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.11248539932557518
+error_before_shock = 0.00013018479974303936
+largest_overshoot = 0.19191421141160547
+method = "viscosity"
+score = 0.0038267334876126166
+steps = 9207
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -1.5
+    strength = 1.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.11846560141687089
+error_before_shock = 0.00013053908048066994
+largest_overshoot = 0.1424866464901712
+method = "viscosity"
+score = 0.003932478948137914
+steps = 9451
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -1.5
+    strength = 1.4
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.1273279407070364
+error_before_shock = 0.0001309073132055767
+largest_overshoot = 0.15873034826974838
+method = "viscosity"
+score = 0.0040826656260287975
+steps = 9937
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -1.5
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07506309292609896
+error_before_shock = 0.0001276627620577646
+largest_overshoot = 1.2879341524279506
+method = "viscosity"
+score = 0.0030956036199010434
+steps = 6746
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -1.0
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07912688130501115
+error_before_shock = 0.00012776881533635052
+largest_overshoot = 0.4444421767906259
+method = "viscosity"
+score = 0.0031796144240459874
+steps = 7117
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -1.0
+    strength = 0.35
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08428133429535624
+error_before_shock = 0.00012792591249244213
+largest_overshoot = 0.32894166016378584
+method = "viscosity"
+score = 0.003283560049064735
+steps = 7567
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -1.0
+    strength = 0.5
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.09082020093382324
+error_before_shock = 0.00012811213320086223
+largest_overshoot = 0.19521244867239396
+method = "viscosity"
+score = 0.003411036452365034
+steps = 8008
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -1.0
+    strength = 0.7
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.09665373497304117
+error_before_shock = 0.00012833506313856974
+largest_overshoot = 0.1825675352785656
+method = "viscosity"
+score = 0.003521940257918045
+steps = 8203
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -1.0
+    strength = 1.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.10213108109654205
+error_before_shock = 0.00012852449731483583
+largest_overshoot = 0.23760785493413528
+method = "viscosity"
+score = 0.0036230299278578694
+steps = 8388
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -1.0
+    strength = 1.4
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.10871234150159861
+error_before_shock = 0.00012868296661478734
+largest_overshoot = 0.2216967896607018
+method = "viscosity"
+score = 0.0037402441915021503
+steps = 8844
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -1.0
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07162356027352294
+error_before_shock = 0.0001276872543055569
+largest_overshoot = 2.539129872466952
+method = "viscosity"
+score = 0.0030241388451780296
+steps = 6406
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -0.5
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07296011456653906
+error_before_shock = 0.00012774575819799047
+largest_overshoot = 0.5291137138966386
+method = "viscosity"
+score = 0.0030529240333678105
+steps = 6638
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -0.5
+    strength = 0.35
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07503224487623147
+error_before_shock = 0.00012781570784068
+largest_overshoot = 0.3096368115149832
+method = "viscosity"
+score = 0.0030968208682018985
+steps = 6897
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -0.5
+    strength = 0.5
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07765839934218655
+error_before_shock = 0.0001278845299792079
+largest_overshoot = 0.29568862356313846
+method = "viscosity"
+score = 0.0031513977690563206
+steps = 7085
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -0.5
+    strength = 0.7
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08052241579241631
+error_before_shock = 0.0001279550398252113
+largest_overshoot = 0.270972797836168
+method = "viscosity"
+score = 0.003209867430212789
+steps = 7292
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -0.5
+    strength = 1.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08338379154065768
+error_before_shock = 0.00012801546709526962
+largest_overshoot = 0.21278859463218067
+method = "viscosity"
+score = 0.0032671723282147033
+steps = 7386
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -0.5
+    strength = 1.4
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.09026622874204014
+error_before_shock = 0.00012806955216365892
+largest_overshoot = 1.074961728884097
+method = "viscosity"
+score = 0.0034000522776121366
+steps = 7666
+
+    [series.parameters]
+    half_width = 0.25
+    offset = -0.5
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 1
+error_after_shock = +inf
+error_before_shock = +inf
+largest_overshoot = +inf
+method = "viscosity"
+score = +inf
+steps = 6191
+
+    [series.parameters]
+    half_width = 0.25
+    offset = 0.0
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 1
+error_after_shock = +inf
+error_before_shock = +inf
+largest_overshoot = +inf
+method = "viscosity"
+score = +inf
+steps = 6253
+
+    [series.parameters]
+    half_width = 0.25
+    offset = 0.0
+    strength = 0.35
+[[series]]
+admissible = false
+blown_up = 1
+error_after_shock = +inf
+error_before_shock = +inf
+largest_overshoot = +inf
+method = "viscosity"
+score = +inf
+steps = 6110
+
+    [series.parameters]
+    half_width = 0.25
+    offset = 0.0
+    strength = 0.5
+[[series]]
+admissible = false
+blown_up = 1
+error_after_shock = +inf
+error_before_shock = +inf
+largest_overshoot = +inf
+method = "viscosity"
+score = +inf
+steps = 6181
+
+    [series.parameters]
+    half_width = 0.25
+    offset = 0.0
+    strength = 0.7
+[[series]]
+admissible = false
+blown_up = 1
+error_after_shock = +inf
+error_before_shock = +inf
+largest_overshoot = +inf
+method = "viscosity"
+score = +inf
+steps = 6272
+
+    [series.parameters]
+    half_width = 0.25
+    offset = 0.0
+    strength = 1.0
+[[series]]
+admissible = false
+blown_up = 2
+error_after_shock = +inf
+error_before_shock = +inf
+largest_overshoot = +inf
+method = "viscosity"
+score = +inf
+steps = 6369
+
+    [series.parameters]
+    half_width = 0.25
+    offset = 0.0
+    strength = 1.4
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08465055812593351
+error_before_shock = 0.00012750054156343937
+largest_overshoot = 0.3762869466615329
+method = "viscosity"
+score = 0.0032852689394787644
+steps = 6660
+
+    [series.parameters]
+    half_width = 0.25
+    offset = 0.0
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.10432716378295145
+error_before_shock = 0.001031833158852326
+largest_overshoot = 0.07217248633913743
+method = "viscosity"
+score = 0.010375366353062757
+steps = 7793
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -5.0
+    strength = 0.25
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.12800041687302896
+error_before_shock = 0.0013351920140039118
+largest_overshoot = 0.036095134081811774
+method = "viscosity"
+score = 0.013073069050457884
+steps = 8938
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -5.0
+    strength = 0.35
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.16385827950053308
+error_before_shock = 0.0017562174864922278
+largest_overshoot = 0.005143663900272496
+method = "viscosity"
+score = 0.01696380782033819
+steps = 10637
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -5.0
+    strength = 0.5
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.21065359585159388
+error_before_shock = 0.0022313591554974704
+largest_overshoot = 0.0007644001132659482
+method = "viscosity"
+score = 0.021680494222732053
+steps = 12929
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -5.0
+    strength = 0.7
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.27133104404570124
+error_before_shock = 0.0028007746256291134
+largest_overshoot = 2.712333095465383e-5
+method = "viscosity"
+score = 0.027566956729183138
+steps = 16119
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -5.0
+    strength = 1.0
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.3436375649699156
+error_before_shock = 0.003400697665259713
+largest_overshoot = 6.211107528497033e-5
+method = "viscosity"
+score = 0.034184901124454416
+steps = 20192
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -5.0
+    strength = 1.4
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.4297024141027922
+error_before_shock = 0.004725657558821819
+largest_overshoot = 8.638125860406927e-5
+method = "viscosity"
+score = 0.04506247287099148
+steps = 26387
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -5.0
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.09801229757130468
+error_before_shock = 0.0005023907515129008
+largest_overshoot = 0.07629365015240847
+method = "viscosity"
+score = 0.00701715553727818
+steps = 7623
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -4.5
+    strength = 0.25
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.11758612010476183
+error_before_shock = 0.0006053730275197506
+largest_overshoot = 0.036507766319375086
+method = "viscosity"
+score = 0.008437029425225485
+steps = 8676
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -4.5
+    strength = 0.35
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.14859489167233889
+error_before_shock = 0.0007662412466439703
+largest_overshoot = 0.005849953906022571
+method = "viscosity"
+score = 0.010670498350121172
+steps = 10279
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -4.5
+    strength = 0.5
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.1892080411492276
+error_before_shock = 0.0009459196581279723
+largest_overshoot = 0.0029631440181780923
+method = "viscosity"
+score = 0.013378176467625947
+steps = 12370
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -4.5
+    strength = 0.7
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.239527755929484
+error_before_shock = 0.0011487728262382319
+largest_overshoot = 0.00020590349348777976
+method = "viscosity"
+score = 0.01658803716964773
+steps = 15137
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -4.5
+    strength = 1.0
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.2977976431065515
+error_before_shock = 0.0013838124413542029
+largest_overshoot = 0.00026099313055931363
+method = "viscosity"
+score = 0.020300149840254987
+steps = 18753
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -4.5
+    strength = 1.4
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.3663636791782107
+error_before_shock = 0.001715094140228694
+largest_overshoot = 0.0005706568169320816
+method = "viscosity"
+score = 0.025066874542933635
+steps = 23757
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -4.5
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.09192145839656626
+error_before_shock = 0.0003054975922002745
+largest_overshoot = 0.08744057834636787
+method = "viscosity"
+score = 0.005299224868949109
+steps = 7517
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -4.0
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.10904092719413218
+error_before_shock = 0.0003415118212383429
+largest_overshoot = 0.05200373793823979
+method = "viscosity"
+score = 0.006102357383469575
+steps = 8472
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -4.0
+    strength = 0.35
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.13577514024062812
+error_before_shock = 0.0003851613753444136
+largest_overshoot = 0.008184178590262546
+method = "viscosity"
+score = 0.007231551683605736
+steps = 9907
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -4.0
+    strength = 0.5
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.16871171832114296
+error_before_shock = 0.000458146683789218
+largest_overshoot = 0.004171124936641611
+method = "viscosity"
+score = 0.008791741253313378
+steps = 11682
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -4.0
+    strength = 0.7
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.21160884894265775
+error_before_shock = 0.0005456185183058054
+largest_overshoot = 0.0011924895569805684
+method = "viscosity"
+score = 0.010745124783849182
+steps = 14134
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -4.0
+    strength = 1.0
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.2593077969881551
+error_before_shock = 0.0006579688952901167
+largest_overshoot = 0.0008947285090164131
+method = "viscosity"
+score = 0.013062023760673927
+steps = 17196
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -4.0
+    strength = 1.4
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.31227834778923114
+error_before_shock = 0.0008317866903915192
+largest_overshoot = 0.0006221370756945089
+method = "viscosity"
+score = 0.016116729612068833
+steps = 21277
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -4.0
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08767330212427199
+error_before_shock = 0.0002264264461510057
+largest_overshoot = 0.16989166748361473
+method = "viscosity"
+score = 0.004455508301229202
+steps = 7422
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -3.5
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.10253323546288472
+error_before_shock = 0.00023738111930025432
+largest_overshoot = 0.07760360480731582
+method = "viscosity"
+score = 0.004933503238030366
+steps = 8302
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -3.5
+    strength = 0.35
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.12530407220893025
+error_before_shock = 0.00025094549471101004
+largest_overshoot = 0.013188643515428028
+method = "viscosity"
+score = 0.005607538888832973
+steps = 9467
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -3.5
+    strength = 0.5
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.1548552536470085
+error_before_shock = 0.00025723735061980587
+largest_overshoot = 0.011998477102942837
+method = "viscosity"
+score = 0.006311462205995889
+steps = 10975
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -3.5
+    strength = 0.7
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.18849951369841111
+error_before_shock = 0.00028339128377532206
+largest_overshoot = 0.0031654317719177214
+method = "viscosity"
+score = 0.007308838428780364
+steps = 13005
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -3.5
+    strength = 1.0
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.2249414861297107
+error_before_shock = 0.00031062231022567656
+largest_overshoot = 0.0020344467527866716
+method = "viscosity"
+score = 0.008358937976035456
+steps = 15538
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -3.5
+    strength = 1.4
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.2658460678531016
+error_before_shock = 0.0004040203177738633
+largest_overshoot = 0.0027124545478924744
+method = "viscosity"
+score = 0.01036374511520532
+steps = 18884
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -3.5
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08491630714961439
+error_before_shock = 0.00015718159654606631
+largest_overshoot = 0.24968156488964507
+method = "viscosity"
+score = 0.0036533930435380937
+steps = 7311
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -3.0
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.09809915735272173
+error_before_shock = 0.00016244485780834533
+largest_overshoot = 0.09674610656559383
+method = "viscosity"
+score = 0.003991954867891341
+steps = 8112
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -3.0
+    strength = 0.35
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.11740840021898412
+error_before_shock = 0.00016813095454556196
+largest_overshoot = 0.035063305011256776
+method = "viscosity"
+score = 0.004442970447851883
+steps = 9085
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -3.0
+    strength = 0.5
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.14254228682582293
+error_before_shock = 0.00017462924611046337
+largest_overshoot = 0.020613218478465
+method = "viscosity"
+score = 0.0049891935307477195
+steps = 10331
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -3.0
+    strength = 0.7
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.16758631537780422
+error_before_shock = 0.00018523348909255723
+largest_overshoot = 0.0177987910446575
+method = "viscosity"
+score = 0.005571588455871122
+steps = 11794
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -3.0
+    strength = 1.0
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.18912957365026709
+error_before_shock = 0.00019762849720955083
+largest_overshoot = 0.015256948483102536
+method = "viscosity"
+score = 0.006113705375497362
+steps = 13458
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -3.0
+    strength = 1.4
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.21938696828950752
+error_before_shock = 0.00021659288390069102
+largest_overshoot = 0.011074058818243741
+method = "viscosity"
+score = 0.0068933051689341225
+steps = 15850
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -3.0
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08224492892965869
+error_before_shock = 0.0001376618349261294
+largest_overshoot = 0.26621862808856517
+method = "viscosity"
+score = 0.0033648161658292597
+steps = 7192
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -2.5
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.0937658779700818
+error_before_shock = 0.0001400309350393862
+largest_overshoot = 0.12103008621916624
+method = "viscosity"
+score = 0.0036235512369689957
+steps = 7895
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -2.5
+    strength = 0.35
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.1108111231623613
+error_before_shock = 0.00014283558191874326
+largest_overshoot = 0.06970739260414834
+method = "viscosity"
+score = 0.003978413158530095
+steps = 8823
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -2.5
+    strength = 0.5
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.12830447257825495
+error_before_shock = 0.00014536472493009557
+largest_overshoot = 0.13122172374127092
+method = "viscosity"
+score = 0.004318673912630938
+steps = 9715
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -2.5
+    strength = 0.7
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.14780130279976614
+error_before_shock = 0.00014768988612715736
+largest_overshoot = 0.03866570052795404
+method = "viscosity"
+score = 0.004672125595480387
+steps = 10759
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -2.5
+    strength = 1.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.1660356536198442
+error_before_shock = 0.00015085889225959214
+largest_overshoot = 0.09375738253436772
+method = "viscosity"
+score = 0.0050047931806106675
+steps = 11965
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -2.5
+    strength = 1.4
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.1840795979080312
+error_before_shock = 0.00015243944704893418
+largest_overshoot = 0.03861010802988616
+method = "viscosity"
+score = 0.005297262700498288
+steps = 13193
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -2.5
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07960717451662845
+error_before_shock = 0.00013174169769891833
+largest_overshoot = 0.29482770999758046
+method = "viscosity"
+score = 0.0032384540015005154
+steps = 7030
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -2.0
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08920220288073556
+error_before_shock = 0.00013317483685488355
+largest_overshoot = 0.18896555845740157
+method = "viscosity"
+score = 0.0034466634323267165
+steps = 7665
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -2.0
+    strength = 0.35
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.10258664230525343
+error_before_shock = 0.00013448112575805153
+largest_overshoot = 0.14851591713303125
+method = "viscosity"
+score = 0.0037142922804955774
+steps = 8478
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -2.0
+    strength = 0.5
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.1167198969311875
+error_before_shock = 0.00013554431230996646
+largest_overshoot = 0.1678178120998866
+method = "viscosity"
+score = 0.003977526638808089
+steps = 9307
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -2.0
+    strength = 0.7
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.13057579548082968
+error_before_shock = 0.00013638180045665732
+largest_overshoot = 0.22535785100208167
+method = "viscosity"
+score = 0.004219971810775021
+steps = 10219
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -2.0
+    strength = 1.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.14018885905767692
+error_before_shock = 0.00013689223710935703
+largest_overshoot = 0.052326406040311135
+method = "viscosity"
+score = 0.004380726713025334
+steps = 10532
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -2.0
+    strength = 1.4
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.1526371259875785
+error_before_shock = 0.0001377717578349734
+largest_overshoot = 0.12531913785523668
+method = "viscosity"
+score = 0.004585748047831127
+steps = 11288
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -2.0
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07789417843712242
+error_before_shock = 0.00012826006841994568
+largest_overshoot = 1.2973265063642603
+method = "viscosity"
+score = 0.0031608088610133923
+steps = 6940
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -1.5
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08424928997096492
+error_before_shock = 0.00012887705718885788
+largest_overshoot = 0.30414081815559396
+method = "viscosity"
+score = 0.003295117685562796
+steps = 7393
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -1.5
+    strength = 0.35
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.09344179358113741
+error_before_shock = 0.00012965819270605594
+largest_overshoot = 0.17083864044991312
+method = "viscosity"
+score = 0.0034807318309434034
+steps = 8032
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -1.5
+    strength = 0.5
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.10390146283959098
+error_before_shock = 0.0001304889283273194
+largest_overshoot = 0.18555678078033563
+method = "viscosity"
+score = 0.003682117670251594
+steps = 8702
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -1.5
+    strength = 0.7
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.11436510491938352
+error_before_shock = 0.00013143195244876688
+largest_overshoot = 0.20486058623659506
+method = "viscosity"
+score = 0.0038770129006185485
+steps = 9425
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -1.5
+    strength = 1.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.12144637348759557
+error_before_shock = 0.0001323124393646478
+largest_overshoot = 0.3150335165920853
+method = "viscosity"
+score = 0.00400859899817054
+steps = 9794
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -1.5
+    strength = 1.4
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.1288628833197
+error_before_shock = 0.00013318959022817002
+largest_overshoot = 0.12994503819824385
+method = "viscosity"
+score = 0.0041428486123646045
+steps = 10118
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -1.5
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07449653755907461
+error_before_shock = 0.00012767975394696626
+largest_overshoot = 1.2053046158872542
+method = "viscosity"
+score = 0.003084104340881413
+steps = 6719
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -1.0
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07827526987467473
+error_before_shock = 0.00012782094599908387
+largest_overshoot = 0.43051579251722843
+method = "viscosity"
+score = 0.0031631027557944614
+steps = 7043
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -1.0
+    strength = 0.35
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08348304169127196
+error_before_shock = 0.00012804778404561693
+largest_overshoot = 0.32076081019950226
+method = "viscosity"
+score = 0.0032695287877544717
+steps = 7492
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -1.0
+    strength = 0.5
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.0898207081802633
+error_before_shock = 0.00012832801634611983
+largest_overshoot = 0.2395876527196941
+method = "viscosity"
+score = 0.003395071914934482
+steps = 7976
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -1.0
+    strength = 0.7
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.09650257189065
+error_before_shock = 0.000128652812227834
+largest_overshoot = 0.20442790390063786
+method = "viscosity"
+score = 0.003523539025035886
+steps = 8474
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -1.0
+    strength = 1.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.1013465342815384
+error_before_shock = 0.00012894816326970704
+largest_overshoot = 0.19535908540000488
+method = "viscosity"
+score = 0.003615031044037489
+steps = 8700
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -1.0
+    strength = 1.4
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.10727665547082094
+error_before_shock = 0.000129234031819175
+largest_overshoot = 0.8003310624856418
+method = "viscosity"
+score = 0.0037234117025344844
+steps = 8893
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -1.0
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07099970918289089
+error_before_shock = 0.0001276660342694303
+largest_overshoot = 2.6746450822371064
+method = "viscosity"
+score = 0.0030106895066848945
+steps = 6353
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -0.5
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07233307835910907
+error_before_shock = 0.00012772735593463548
+largest_overshoot = 0.3756290281112284
+method = "viscosity"
+score = 0.003039558001654484
+steps = 6581
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -0.5
+    strength = 0.35
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07468634260279823
+error_before_shock = 0.0001278087611648374
+largest_overshoot = 0.2408344835704999
+method = "viscosity"
+score = 0.003089590413630302
+steps = 6874
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -0.5
+    strength = 0.5
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07741960159292585
+error_before_shock = 0.00012789908118728555
+largest_overshoot = 0.29053616320042613
+method = "viscosity"
+score = 0.003146727809903635
+steps = 7140
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -0.5
+    strength = 0.7
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08047640567580033
+error_before_shock = 0.00012800641979380698
+largest_overshoot = 0.27894743867730837
+method = "viscosity"
+score = 0.0032095944554465456
+steps = 7407
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -0.5
+    strength = 1.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08308992701779792
+error_before_shock = 0.00012810870977335672
+largest_overshoot = 0.19570731608771763
+method = "viscosity"
+score = 0.0032625976376826587
+steps = 7625
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -0.5
+    strength = 1.4
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08794381671269454
+error_before_shock = 0.00012821232781564594
+largest_overshoot = 0.27197003693166494
+method = "viscosity"
+score = 0.0033578983691778218
+steps = 7834
+
+    [series.parameters]
+    half_width = 0.5
+    offset = -0.5
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 1
+error_after_shock = +inf
+error_before_shock = +inf
+largest_overshoot = +inf
+method = "viscosity"
+score = +inf
+steps = 6113
+
+    [series.parameters]
+    half_width = 0.5
+    offset = 0.0
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08263426875974265
+error_before_shock = 0.0001275124303766785
+largest_overshoot = 2.093512375332025
+method = "viscosity"
+score = 0.0032460586011275926
+steps = 6271
+
+    [series.parameters]
+    half_width = 0.5
+    offset = 0.0
+    strength = 0.35
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07178243095056307
+error_before_shock = 0.00012751710241734523
+largest_overshoot = 0.578953395573337
+method = "viscosity"
+score = 0.003025473119908515
+steps = 6256
+
+    [series.parameters]
+    half_width = 0.5
+    offset = 0.0
+    strength = 0.5
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07188360402271828
+error_before_shock = 0.00012752319718214718
+largest_overshoot = 0.3924494204157145
+method = "viscosity"
+score = 0.0030276768338038476
+steps = 6379
+
+    [series.parameters]
+    half_width = 0.5
+    offset = 0.0
+    strength = 0.7
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07257726773640849
+error_before_shock = 0.00012753170082262702
+largest_overshoot = 0.3133714591476703
+method = "viscosity"
+score = 0.00304235145824465
+steps = 6533
+
+    [series.parameters]
+    half_width = 0.5
+    offset = 0.0
+    strength = 1.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07380789067616994
+error_before_shock = 0.00012754202921218678
+largest_overshoot = 0.31230062995731933
+method = "viscosity"
+score = 0.0030681603851021146
+steps = 6712
+
+    [series.parameters]
+    half_width = 0.5
+    offset = 0.0
+    strength = 1.4
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07545912056835441
+error_before_shock = 0.00012755572544944244
+largest_overshoot = 0.31118322528107817
+method = "viscosity"
+score = 0.0031024575526303966
+steps = 6923
+
+    [series.parameters]
+    half_width = 0.5
+    offset = 0.0
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.10529430304394798
+error_before_shock = 0.0012212048419667167
+largest_overshoot = 0.0722766046339327
+method = "viscosity"
+score = 0.011339572862713131
+steps = 7748
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -5.0
+    strength = 0.25
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.12828876083935778
+error_before_shock = 0.0017590820227746176
+largest_overshoot = 0.034824113884301955
+method = "viscosity"
+score = 0.015022331806898243
+steps = 8858
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -5.0
+    strength = 0.35
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.16414655667294825
+error_before_shock = 0.002405068320205917
+largest_overshoot = 0.005214843965643949
+method = "viscosity"
+score = 0.01986916413251934
+steps = 10517
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -5.0
+    strength = 0.5
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.20911509438530362
+error_before_shock = 0.0031482027710187112
+largest_overshoot = 0.0010045670072280197
+method = "viscosity"
+score = 0.025658073185756802
+steps = 12647
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -5.0
+    strength = 0.7
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.2715221925188255
+error_before_shock = 0.0042614361153172405
+largest_overshoot = 3.2713444097870853e-5
+method = "viscosity"
+score = 0.03401579746691004
+steps = 15598
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -5.0
+    strength = 1.0
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.3392731819731868
+error_before_shock = 0.005332928128332399
+largest_overshoot = 1.2687335835829992e-5
+method = "viscosity"
+score = 0.042536096380999096
+steps = 19229
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -5.0
+    strength = 1.4
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.4239453049387852
+error_before_shock = 0.006885251226678684
+largest_overshoot = 2.459232157006607e-5
+method = "viscosity"
+score = 0.05402749236152313
+steps = 24658
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -5.0
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.0986319620512327
+error_before_shock = 0.0008521695258040928
+largest_overshoot = 0.0765974197542408
+method = "viscosity"
+score = 0.00916794155360549
+steps = 7599
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -4.5
+    strength = 0.25
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.11812442492959767
+error_before_shock = 0.0010539109820434916
+largest_overshoot = 0.04081287173356497
+method = "viscosity"
+score = 0.011157626480612933
+steps = 8612
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -4.5
+    strength = 0.35
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.14989561117748235
+error_before_shock = 0.001275797739713923
+largest_overshoot = 0.0066253579484808
+method = "viscosity"
+score = 0.013828827930568412
+steps = 10173
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -4.5
+    strength = 0.5
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.19115387177619003
+error_before_shock = 0.0016591296676966621
+largest_overshoot = 0.0022950651738647167
+method = "viscosity"
+score = 0.017808679337866708
+steps = 12029
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -4.5
+    strength = 0.7
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.24114961642976152
+error_before_shock = 0.0020927203301789694
+largest_overshoot = 0.00013779077911372568
+method = "viscosity"
+score = 0.022464610054871246
+steps = 14603
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -4.5
+    strength = 1.0
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.30050491137742336
+error_before_shock = 0.0026528857008668704
+largest_overshoot = 1.635345041255809e-6
+method = "viscosity"
+score = 0.028234822160471146
+steps = 17759
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -4.5
+    strength = 1.4
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.36774520170723946
+error_before_shock = 0.003346839359941429
+largest_overshoot = 5.502299129963917e-6
+method = "viscosity"
+score = 0.03508253291174098
+steps = 22195
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -4.5
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.09277855152876394
+error_before_shock = 0.00039190107824171557
+largest_overshoot = 0.08511425981919465
+method = "viscosity"
+score = 0.006029926565210156
+steps = 7482
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -4.0
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.11016211147419461
+error_before_shock = 0.00045893564225847134
+largest_overshoot = 0.06257592279195674
+method = "viscosity"
+score = 0.007110367035671142
+steps = 8387
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -4.0
+    strength = 0.35
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.13790141903991607
+error_before_shock = 0.0005443655071367445
+largest_overshoot = 0.026215209414239757
+method = "viscosity"
+score = 0.008664223906994822
+steps = 9693
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -4.0
+    strength = 0.5
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.17094523914888404
+error_before_shock = 0.000650751209485143
+largest_overshoot = 0.004105889835523221
+method = "viscosity"
+score = 0.010547171238387254
+steps = 11306
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -4.0
+    strength = 0.7
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.2143670650665341
+error_before_shock = 0.0007972297292577943
+largest_overshoot = 0.0002484089508694232
+method = "viscosity"
+score = 0.01307286492107912
+steps = 13520
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -4.0
+    strength = 1.0
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.26170997651351563
+error_before_shock = 0.0010395446957091358
+largest_overshoot = 0.00026853093137875207
+method = "viscosity"
+score = 0.016494217711027936
+steps = 16196
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -4.0
+    strength = 1.4
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.31378783142286404
+error_before_shock = 0.0012249242699020931
+largest_overshoot = 0.0003317994876386196
+method = "viscosity"
+score = 0.019605262821747963
+steps = 19608
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -4.0
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.0880245326420318
+error_before_shock = 0.000258088500799246
+largest_overshoot = 0.13774805811846044
+method = "viscosity"
+score = 0.004766352868088585
+steps = 7393
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -3.5
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.10327420473036779
+error_before_shock = 0.0002851003745970404
+largest_overshoot = 0.07745021303305973
+method = "viscosity"
+score = 0.0054261878381456075
+steps = 8229
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -3.5
+    strength = 0.35
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.12594770690804524
+error_before_shock = 0.0003142466327271527
+largest_overshoot = 0.024863192375943595
+method = "viscosity"
+score = 0.006291155918872108
+steps = 9308
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -3.5
+    strength = 0.5
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.15501560121791158
+error_before_shock = 0.0003564569284339632
+largest_overshoot = 0.004942098497193875
+method = "viscosity"
+score = 0.007433463867503553
+steps = 10665
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -3.5
+    strength = 0.7
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.18878172704262466
+error_before_shock = 0.0004015844390701553
+largest_overshoot = 0.0018692414033608799
+method = "viscosity"
+score = 0.008706997413638503
+steps = 12395
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -3.5
+    strength = 1.0
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.22543624317882027
+error_before_shock = 0.0004561367738511668
+largest_overshoot = 0.0018088751106633296
+method = "viscosity"
+score = 0.010140501006987485
+steps = 14546
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -3.5
+    strength = 1.4
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.26630601772972656
+error_before_shock = 0.000557835340502148
+largest_overshoot = 0.0016512616489325158
+method = "viscosity"
+score = 0.012188310304469324
+steps = 17202
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -3.5
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08479681804171595
+error_before_shock = 0.00019469656855060252
+largest_overshoot = 0.1918599830015606
+method = "viscosity"
+score = 0.004063206799651221
+steps = 7285
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -3.0
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.09806867580258458
+error_before_shock = 0.0002113569363941622
+largest_overshoot = 0.09992586895853207
+method = "viscosity"
+score = 0.004552745860891708
+steps = 8049
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -3.0
+    strength = 0.35
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.11775698169176498
+error_before_shock = 0.0002278862501871815
+largest_overshoot = 0.03276220516103122
+method = "viscosity"
+score = 0.005180269972800347
+steps = 9026
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -3.0
+    strength = 0.5
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.14165737238423234
+error_before_shock = 0.0002442765532480616
+largest_overshoot = 0.01619620161852705
+method = "viscosity"
+score = 0.005882480316005947
+steps = 10131
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -3.0
+    strength = 0.7
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.16834012407701998
+error_before_shock = 0.00024094704433290856
+largest_overshoot = 0.02812953690661282
+method = "viscosity"
+score = 0.0063687561846088175
+steps = 11555
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -3.0
+    strength = 1.0
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.1914417693682795
+error_before_shock = 0.00025948436126273477
+largest_overshoot = 0.002527421882817962
+method = "viscosity"
+score = 0.007048130620493337
+steps = 13013
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -3.0
+    strength = 1.4
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.22281502833472408
+error_before_shock = 0.0002921358864943459
+largest_overshoot = 0.0020822623741003376
+method = "viscosity"
+score = 0.008067977802821933
+steps = 15170
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -3.0
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08189523671925861
+error_before_shock = 0.00014074912429249857
+largest_overshoot = 0.2621451524655212
+method = "viscosity"
+score = 0.0033950968840318124
+steps = 7137
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -2.5
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.09317300458486259
+error_before_shock = 0.00014707949661250981
+largest_overshoot = 0.11266037838115309
+method = "viscosity"
+score = 0.003701869610374825
+steps = 7825
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -2.5
+    strength = 0.35
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.10997987861314003
+error_before_shock = 0.00015422944456719093
+largest_overshoot = 0.08527279754188008
+method = "viscosity"
+score = 0.004118511332031474
+steps = 8715
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -2.5
+    strength = 0.5
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.1280176437764585
+error_before_shock = 0.0001606981186595772
+largest_overshoot = 0.05427969646547273
+method = "viscosity"
+score = 0.00453565811212759
+steps = 9548
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -2.5
+    strength = 0.7
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.1477467826784316
+error_before_shock = 0.0001674477644003621
+largest_overshoot = 0.12241206555776513
+method = "viscosity"
+score = 0.004973918822905086
+steps = 10580
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -2.5
+    strength = 1.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.16761903317562024
+error_before_shock = 0.00017351976763229615
+largest_overshoot = 0.14365385878248121
+method = "viscosity"
+score = 0.0053930710812470995
+steps = 11766
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -2.5
+    strength = 1.4
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.18921042526328838
+error_before_shock = 0.00018156945017044896
+largest_overshoot = 0.022854171613843934
+method = "viscosity"
+score = 0.005861299589815564
+steps = 13035
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -2.5
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07905749929869045
+error_before_shock = 0.00013181047839285848
+largest_overshoot = 0.2890183646649509
+method = "viscosity"
+score = 0.003228096467440752
+steps = 6971
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -2.0
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08827080520159855
+error_before_shock = 0.00013407043909871306
+largest_overshoot = 0.15150118370566149
+method = "viscosity"
+score = 0.0034401316272746427
+steps = 7576
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -2.0
+    strength = 0.35
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.10169225192372944
+error_before_shock = 0.00013650045118136913
+largest_overshoot = 0.15639310469721218
+method = "viscosity"
+score = 0.0037257265424663847
+steps = 8354
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -2.0
+    strength = 0.5
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.11608799400617843
+error_before_shock = 0.0001387768003880523
+largest_overshoot = 0.17529531236981155
+method = "viscosity"
+score = 0.004013766357381161
+steps = 9154
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -2.0
+    strength = 0.7
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.13105448724889637
+error_before_shock = 0.00014075061003531513
+largest_overshoot = 0.179337089652865
+method = "viscosity"
+score = 0.004294880560405329
+steps = 10007
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -2.0
+    strength = 1.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.14297036414508718
+error_before_shock = 0.00014227279689872857
+largest_overshoot = 0.2316332586254861
+method = "viscosity"
+score = 0.004510076892975468
+steps = 10794
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -2.0
+    strength = 1.4
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.15711104913218285
+error_before_shock = 0.0001440047177516176
+largest_overshoot = 0.10704396684536933
+method = "viscosity"
+score = 0.0047565462560497105
+steps = 11352
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -2.0
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07718102567372151
+error_before_shock = 0.00012842572687141608
+largest_overshoot = 1.210445944415399
+method = "viscosity"
+score = 0.0031483375490612676
+steps = 6871
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -1.5
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.0825989901941403
+error_before_shock = 0.00012931903692303925
+largest_overshoot = 0.2855272308381144
+method = "viscosity"
+score = 0.0032682750592203506
+steps = 7277
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -1.5
+    strength = 0.35
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.0924743792422152
+error_before_shock = 0.0001304539830553441
+largest_overshoot = 0.17694509551915572
+method = "viscosity"
+score = 0.0034732767097824793
+steps = 7886
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -1.5
+    strength = 0.5
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.10356875022039819
+error_before_shock = 0.00013158644438428406
+largest_overshoot = 0.17907088120710016
+method = "viscosity"
+score = 0.0036916451062942433
+steps = 8557
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -1.5
+    strength = 0.7
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.11501835285146693
+error_before_shock = 0.000132704313020364
+largest_overshoot = 0.20033031891560457
+method = "viscosity"
+score = 0.003906844186794214
+steps = 9333
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -1.5
+    strength = 1.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.12474870590622186
+error_before_shock = 0.0001335350054778099
+largest_overshoot = 0.19366926074714189
+method = "viscosity"
+score = 0.004081460415897358
+steps = 10156
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -1.5
+    strength = 1.4
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.13453954519477462
+error_before_shock = 0.00013426438650328718
+largest_overshoot = 0.3238166951610138
+method = "viscosity"
+score = 0.004250161114123522
+steps = 10839
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -1.5
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07345141583803719
+error_before_shock = 0.00012761261485989803
+largest_overshoot = 1.2648319486824156
+method = "viscosity"
+score = 0.003061589005770313
+steps = 6628
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -1.0
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.0768690173186076
+error_before_shock = 0.0001277855376016841
+largest_overshoot = 0.4048672147842924
+method = "viscosity"
+score = 0.003134126465695256
+steps = 6932
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -1.0
+    strength = 0.35
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08237778444464156
+error_before_shock = 0.00012811172640893312
+largest_overshoot = 0.2253807284937536
+method = "viscosity"
+score = 0.0032486243523907137
+steps = 7365
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -1.0
+    strength = 0.5
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08932827719510018
+error_before_shock = 0.0001285355495901305
+largest_overshoot = 0.20285713661368956
+method = "viscosity"
+score = 0.0033884892213509733
+steps = 7831
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -1.0
+    strength = 0.7
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.09720369086515422
+error_before_shock = 0.00012910953429157377
+largest_overshoot = 0.1823202197435763
+method = "viscosity"
+score = 0.003542587085594674
+steps = 8387
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -1.0
+    strength = 1.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.10502973632697744
+error_before_shock = 0.00012972815046349856
+largest_overshoot = 0.1929243204696609
+method = "viscosity"
+score = 0.0036912482221286218
+steps = 9043
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -1.0
+    strength = 1.4
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.11147236458639803
+error_before_shock = 0.00013045404466396454
+largest_overshoot = 0.19209386502087616
+method = "viscosity"
+score = 0.003813400166328169
+steps = 9305
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -1.0
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.06993736313190842
+error_before_shock = 0.00012757796300214824
+largest_overshoot = 2.2976299367471515
+method = "viscosity"
+score = 0.0029870497696071986
+steps = 6251
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -0.5
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07177998391625846
+error_before_shock = 0.00012762611761421518
+largest_overshoot = 0.4398652432170091
+method = "viscosity"
+score = 0.0030267145008478873
+steps = 6529
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -0.5
+    strength = 0.35
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07430408051686611
+error_before_shock = 0.00012769916768559577
+largest_overshoot = 0.5294597792552804
+method = "viscosity"
+score = 0.003080352128839704
+steps = 6830
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -0.5
+    strength = 0.5
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07769537813455948
+error_before_shock = 0.00012779280802124244
+largest_overshoot = 0.17471586354734236
+method = "viscosity"
+score = 0.0031510173820668776
+steps = 7127
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -0.5
+    strength = 0.7
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08203532390219626
+error_before_shock = 0.00012792949794253664
+largest_overshoot = 0.1779098956851236
+method = "viscosity"
+score = 0.0032395582724132842
+steps = 7487
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -0.5
+    strength = 1.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.0864386746520148
+error_before_shock = 0.0001280958321926048
+largest_overshoot = 0.17860969856137238
+method = "viscosity"
+score = 0.0033275267036006863
+steps = 7826
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -0.5
+    strength = 1.4
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.09139312198905152
+error_before_shock = 0.00012832092927611422
+largest_overshoot = 0.17703889239733456
+method = "viscosity"
+score = 0.0034245657159821534
+steps = 8227
+
+    [series.parameters]
+    half_width = 1.0
+    offset = -0.5
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07735303843493783
+error_before_shock = 0.0001275531928331909
+largest_overshoot = 2.537374058634414
+method = "viscosity"
+score = 0.0031411187541582784
+steps = 6108
+
+    [series.parameters]
+    half_width = 1.0
+    offset = 0.0
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07314288181134326
+error_before_shock = 0.00012757431099795808
+largest_overshoot = 3.0550461031618026
+method = "viscosity"
+score = 0.0030546935609791037
+steps = 6151
+
+    [series.parameters]
+    half_width = 1.0
+    offset = 0.0
+    strength = 0.35
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07008789631187264
+error_before_shock = 0.00012760567457546223
+largest_overshoot = 0.25617695747889074
+method = "viscosity"
+score = 0.002990587448721665
+steps = 6312
+
+    [series.parameters]
+    half_width = 1.0
+    offset = 0.0
+    strength = 0.5
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07088478092491364
+error_before_shock = 0.00012764557905653364
+largest_overshoot = 0.24917474770254253
+method = "viscosity"
+score = 0.0030080107891189705
+steps = 6495
+
+    [series.parameters]
+    half_width = 1.0
+    offset = 0.0
+    strength = 0.7
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07266655073232686
+error_before_shock = 0.0001277022183041144
+largest_overshoot = 0.2416774443748762
+method = "viscosity"
+score = 0.003046256674186633
+steps = 6723
+
+    [series.parameters]
+    half_width = 1.0
+    offset = 0.0
+    strength = 1.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07480937240663872
+error_before_shock = 0.0001277701662004918
+largest_overshoot = 0.2649810242839806
+method = "viscosity"
+score = 0.0030916671790072606
+steps = 6951
+
+    [series.parameters]
+    half_width = 1.0
+    offset = 0.0
+    strength = 1.4
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07712158404726
+error_before_shock = 0.00012785569287942244
+largest_overshoot = 0.2864551690086046
+method = "viscosity"
+score = 0.0031401327303668294
+steps = 7193
+
+    [series.parameters]
+    half_width = 1.0
+    offset = 0.0
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.10586835554486121
+error_before_shock = 0.0022246234037626472
+largest_overshoot = 0.07415398005919652
+method = "viscosity"
+score = 0.015346570348548996
+steps = 7697
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -5.0
+    strength = 0.25
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.12830469181033455
+error_before_shock = 0.003403978336410538
+largest_overshoot = 0.037333120412030865
+method = "viscosity"
+score = 0.0208984782073291
+steps = 8716
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -5.0
+    strength = 0.35
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.16396923527880725
+error_before_shock = 0.004680964048417403
+largest_overshoot = 0.0054873290474126936
+method = "viscosity"
+score = 0.02770440570354454
+steps = 10252
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -5.0
+    strength = 0.5
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.2093521018220407
+error_before_shock = 0.006416462692639809
+largest_overshoot = 0.001300179092980241
+method = "viscosity"
+score = 0.03665105661460328
+steps = 12069
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -5.0
+    strength = 0.7
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.2665459928513122
+error_before_shock = 0.009065742711624893
+largest_overshoot = 9.624721783354628e-6
+method = "viscosity"
+score = 0.04915727201548723
+steps = 14495
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -5.0
+    strength = 1.0
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.33391952398751223
+error_before_shock = 0.013568029332556509
+largest_overshoot = 2.8387220593288466e-5
+method = "viscosity"
+score = 0.06730995391601359
+steps = 17508
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -5.0
+    strength = 1.4
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.41595710064418656
+error_before_shock = 0.017824275685421432
+largest_overshoot = 2.4655669332745184e-5
+method = "viscosity"
+score = 0.08610536589081176
+steps = 21808
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -5.0
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.09930919995569273
+error_before_shock = 0.0013043734311829873
+largest_overshoot = 0.07838538041800895
+method = "viscosity"
+score = 0.011381400700012468
+steps = 7566
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -4.5
+    strength = 0.25
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.11985651018258037
+error_before_shock = 0.0015939423118218735
+largest_overshoot = 0.04454209996278855
+method = "viscosity"
+score = 0.01382187986228082
+steps = 8501
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -4.5
+    strength = 0.35
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.15051602864777366
+error_before_shock = 0.0023086451466122035
+largest_overshoot = 0.017220389055136627
+method = "viscosity"
+score = 0.018641032670563776
+steps = 9876
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -4.5
+    strength = 0.5
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.18929534267838946
+error_before_shock = 0.0031688596791452405
+largest_overshoot = 0.002528502109260638
+method = "viscosity"
+score = 0.024491843108748055
+steps = 11462
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -4.5
+    strength = 0.7
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.2396867985044141
+error_before_shock = 0.004179398906040519
+largest_overshoot = 7.685643423029498e-6
+method = "viscosity"
+score = 0.03165038299075862
+steps = 13628
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -4.5
+    strength = 1.0
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.29743507151523213
+error_before_shock = 0.006075030888960708
+largest_overshoot = 1.1191224420360325e-5
+method = "viscosity"
+score = 0.04250796686405117
+steps = 16230
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -4.5
+    strength = 1.4
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.36574981306114795
+error_before_shock = 0.008123714125857719
+largest_overshoot = 1.6014772694397334e-5
+method = "viscosity"
+score = 0.05450914531429261
+steps = 19661
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -4.5
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.09396345971956785
+error_before_shock = 0.0007718041759267813
+largest_overshoot = 0.09155656938859748
+method = "viscosity"
+score = 0.008515949189379325
+steps = 7446
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -4.0
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.11138154640694949
+error_before_shock = 0.0009507923902796751
+largest_overshoot = 0.07348901011237786
+method = "viscosity"
+score = 0.01029080787602752
+steps = 8308
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -4.0
+    strength = 0.35
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.137992841306091
+error_before_shock = 0.0011685352375415392
+largest_overshoot = 0.03393529512164962
+method = "viscosity"
+score = 0.01269840531699335
+steps = 9487
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -4.0
+    strength = 0.5
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.17227543664027792
+error_before_shock = 0.001531947375122491
+largest_overshoot = 0.0035083080960653127
+method = "viscosity"
+score = 0.016245519473354945
+steps = 10827
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -4.0
+    strength = 0.7
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.21535819037955548
+error_before_shock = 0.0020810818958097313
+largest_overshoot = 0.0003051698514548752
+method = "viscosity"
+score = 0.02117021566052737
+steps = 12717
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -4.0
+    strength = 1.0
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.2607994732226021
+error_before_shock = 0.0028196218464754167
+largest_overshoot = 4.820492622830623e-5
+method = "viscosity"
+score = 0.027117446270763207
+steps = 15006
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -4.0
+    strength = 1.4
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.316983397351374
+error_before_shock = 0.003838305251904598
+largest_overshoot = 8.981713323217771e-7
+method = "viscosity"
+score = 0.03488092657628723
+steps = 17750
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -4.0
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08925797964031457
+error_before_shock = 0.00047583517095729793
+largest_overshoot = 0.11877506877539595
+method = "viscosity"
+score = 0.006517061147591919
+steps = 7324
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -3.5
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.10477279219858708
+error_before_shock = 0.0006194785806243154
+largest_overshoot = 0.07467745222652969
+method = "viscosity"
+score = 0.008056332949874097
+steps = 8113
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -3.5
+    strength = 0.35
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.12769365791609963
+error_before_shock = 0.0007835665932008238
+largest_overshoot = 0.02711117908704004
+method = "viscosity"
+score = 0.010002823826633638
+steps = 9138
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -3.5
+    strength = 0.5
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.1565213268670202
+error_before_shock = 0.000954103724182529
+largest_overshoot = 0.004801760194800308
+method = "viscosity"
+score = 0.012220375643891432
+steps = 10290
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -3.5
+    strength = 0.7
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.19055322291745475
+error_before_shock = 0.0011348296386552627
+largest_overshoot = 0.00025282676703168046
+method = "viscosity"
+score = 0.01470528629806339
+steps = 11859
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -3.5
+    strength = 1.0
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.22859650112813149
+error_before_shock = 0.0014674535488469662
+largest_overshoot = 8.361472520342361e-5
+method = "viscosity"
+score = 0.018315423741603033
+steps = 13753
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -3.5
+    strength = 1.4
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.27250845467461465
+error_before_shock = 0.001851748556935092
+largest_overshoot = 0.00020744125824387121
+method = "viscosity"
+score = 0.022463684864606023
+steps = 15917
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -3.5
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08502721768918854
+error_before_shock = 0.0002724216522970579
+largest_overshoot = 0.14276802488859056
+method = "viscosity"
+score = 0.004812821951112504
+steps = 7183
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -3.0
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.09827577473432546
+error_before_shock = 0.0003251618386873977
+largest_overshoot = 0.09741177513493658
+method = "viscosity"
+score = 0.005652922395632348
+steps = 7916
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -3.0
+    strength = 0.35
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.11820695462121307
+error_before_shock = 0.00037284106714109916
+largest_overshoot = 0.08467697653392929
+method = "viscosity"
+score = 0.006638705228014915
+steps = 8837
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -3.0
+    strength = 0.5
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.14148706105741235
+error_before_shock = 0.00042402146178333765
+largest_overshoot = 0.020786904019246495
+method = "viscosity"
+score = 0.007745550364757325
+steps = 9775
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -3.0
+    strength = 0.7
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.17062675113360817
+error_before_shock = 0.0004896073536246787
+largest_overshoot = 0.03786297781031687
+method = "viscosity"
+score = 0.009140028013091784
+steps = 11059
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -3.0
+    strength = 1.0
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.19837443067352598
+error_before_shock = 0.0005832248704954949
+largest_overshoot = 0.000572188156927143
+method = "viscosity"
+score = 0.010756249422507119
+steps = 12513
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -3.0
+    strength = 1.4
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.23411523634318104
+error_before_shock = 0.0006927968745856235
+largest_overshoot = 0.00041128805782025287
+method = "viscosity"
+score = 0.01273555275720023
+steps = 14325
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -3.0
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08141660522363107
+error_before_shock = 0.00018984446484445407
+largest_overshoot = 0.24653938917944399
+method = "viscosity"
+score = 0.003931474513224322
+steps = 7043
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -2.5
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.09212233508620432
+error_before_shock = 0.000210587962583914
+largest_overshoot = 0.10359715333582832
+method = "viscosity"
+score = 0.004404526632258725
+steps = 7670
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -2.5
+    strength = 0.35
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.10841351185745728
+error_before_shock = 0.00023823555399356597
+largest_overshoot = 0.09586827724177784
+method = "viscosity"
+score = 0.005082120921204981
+steps = 8487
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -2.5
+    strength = 0.5
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.12759692525734947
+error_before_shock = 0.00026385118284434395
+largest_overshoot = 0.03502108395362402
+method = "viscosity"
+score = 0.005802292620719245
+steps = 9368
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -2.5
+    strength = 0.7
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.1490469651297082
+error_before_shock = 0.0002938962145750908
+largest_overshoot = 0.03985673597646699
+method = "viscosity"
+score = 0.006618484633624739
+steps = 10292
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -2.5
+    strength = 1.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.17192947921044313
+error_before_shock = 0.0003239258908567852
+largest_overshoot = 0.10674334363072113
+method = "viscosity"
+score = 0.0074627347345183
+steps = 11468
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -2.5
+    strength = 1.4
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.19519544162688232
+error_before_shock = 0.00035947909278508545
+largest_overshoot = 0.0012324418539658812
+method = "viscosity"
+score = 0.008376674774146109
+steps = 12682
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -2.5
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07778661522108314
+error_before_shock = 0.00014202144749282135
+largest_overshoot = 0.28124422982591313
+method = "viscosity"
+score = 0.0033237580671982366
+steps = 6852
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -2.0
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08608050453655672
+error_before_shock = 0.00015150781664985155
+largest_overshoot = 0.13013067750646
+method = "viscosity"
+score = 0.0036113528349430704
+steps = 7392
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -2.0
+    strength = 0.35
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.09910135622565844
+error_before_shock = 0.00016730093546363833
+largest_overshoot = 0.1445028087187351
+method = "viscosity"
+score = 0.00407182386680317
+steps = 8093
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -2.0
+    strength = 0.5
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.11436330452114639
+error_before_shock = 0.00018726711509695627
+largest_overshoot = 0.15608532796920951
+method = "viscosity"
+score = 0.004627794951229989
+steps = 8846
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -2.0
+    strength = 0.7
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.13211568318235983
+error_before_shock = 0.00020948223449555954
+largest_overshoot = 0.13723930796316622
+method = "viscosity"
+score = 0.005260787823600963
+steps = 9719
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -2.0
+    strength = 1.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.14883348012380904
+error_before_shock = 0.00022984078386936903
+largest_overshoot = 0.14369233743645457
+method = "viscosity"
+score = 0.0058487608719849735
+steps = 10514
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -2.0
+    strength = 1.4
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.1673476833959948
+error_before_shock = 0.00024974420694521876
+largest_overshoot = 0.16247911064821763
+method = "viscosity"
+score = 0.006464836770859127
+steps = 11568
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -2.0
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07423439689493577
+error_before_shock = 0.00012971040212377918
+largest_overshoot = 0.28971388971679585
+method = "viscosity"
+score = 0.0031030587285222856
+steps = 6632
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -1.5
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08020072910730353
+error_before_shock = 0.00013151019847178043
+largest_overshoot = 0.2025470063862917
+method = "viscosity"
+score = 0.0032476474258273454
+steps = 7074
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -1.5
+    strength = 0.35
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.0897531800658483
+error_before_shock = 0.00013397607735683153
+largest_overshoot = 0.1322823788389776
+method = "viscosity"
+score = 0.003467676310661611
+steps = 7655
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -1.5
+    strength = 0.5
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.10170480262722548
+error_before_shock = 0.00013736644162419632
+largest_overshoot = 0.15116782709428614
+method = "viscosity"
+score = 0.003737756925348835
+steps = 8277
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -1.5
+    strength = 0.7
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.11597787091656327
+error_before_shock = 0.00014300853990609831
+largest_overshoot = 0.1839855108245835
+method = "viscosity"
+score = 0.004072569947980716
+steps = 9087
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -1.5
+    strength = 1.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.12969878934254697
+error_before_shock = 0.0001502405725737395
+largest_overshoot = 0.18055082817081658
+method = "viscosity"
+score = 0.004414297268302746
+steps = 9958
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -1.5
+    strength = 1.4
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.14295071361443182
+error_before_shock = 0.00015806419386358878
+largest_overshoot = 0.1395670851500962
+method = "viscosity"
+score = 0.004753460771868209
+steps = 10469
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -1.5
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07223334788393554
+error_before_shock = 0.00012752531982988496
+largest_overshoot = 1.6160512760089483
+method = "viscosity"
+score = 0.0030350586141427685
+steps = 6457
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -1.0
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07550434547782127
+error_before_shock = 0.00012806410097655752
+largest_overshoot = 0.3307938760299741
+method = "viscosity"
+score = 0.003109565262772368
+steps = 6770
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -1.0
+    strength = 0.35
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08150386375065923
+error_before_shock = 0.0001291724957301118
+largest_overshoot = 0.18494168702320132
+method = "viscosity"
+score = 0.003244696825948403
+steps = 7222
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -1.0
+    strength = 0.5
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.0898433429231388
+error_before_shock = 0.00013074814019447436
+largest_overshoot = 0.1554771237907603
+method = "viscosity"
+score = 0.003427367794103047
+steps = 7727
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -1.0
+    strength = 0.7
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.10081860200218429
+error_before_shock = 0.00013275485363663532
+largest_overshoot = 0.14876479711479346
+method = "viscosity"
+score = 0.0036584366541803294
+steps = 8339
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -1.0
+    strength = 1.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.11241500609151671
+error_before_shock = 0.00013474194889188953
+largest_overshoot = 0.19763712657201413
+method = "viscosity"
+score = 0.0038919168805955496
+steps = 9054
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -1.0
+    strength = 1.4
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.12424295191636026
+error_before_shock = 0.0001367462417962761
+largest_overshoot = 0.28299629128217774
+method = "viscosity"
+score = 0.0041218632612251595
+steps = 9917
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -1.0
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.06929620015502691
+error_before_shock = 0.00012736100799711988
+largest_overshoot = 1.3641292413299164
+method = "viscosity"
+score = 0.0029707968463216065
+steps = 6171
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -0.5
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07185682124161856
+error_before_shock = 0.00012743999426973105
+largest_overshoot = 0.4788453521201704
+method = "viscosity"
+score = 0.0030261250614065766
+steps = 6486
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -0.5
+    strength = 0.35
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.0749921325465068
+error_before_shock = 0.00012770935238082842
+largest_overshoot = 0.39245268576893927
+method = "viscosity"
+score = 0.003094704619373492
+steps = 6808
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -0.5
+    strength = 0.5
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08000542386700978
+error_before_shock = 0.00012819259350034426
+largest_overshoot = 0.19992177617753304
+method = "viscosity"
+score = 0.0032025150709413257
+steps = 7181
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -0.5
+    strength = 0.7
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08730098720292671
+error_before_shock = 0.00012895460210072266
+largest_overshoot = 0.16646290429012794
+method = "viscosity"
+score = 0.003355274067457634
+steps = 7650
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -0.5
+    strength = 1.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.09582473239537485
+error_before_shock = 0.00012986083108461476
+largest_overshoot = 0.20228456935139377
+method = "viscosity"
+score = 0.003527588324524871
+steps = 8180
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -0.5
+    strength = 1.4
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.10573444638693212
+error_before_shock = 0.00013095687306437755
+largest_overshoot = 0.20532164671271216
+method = "viscosity"
+score = 0.00372110903818011
+steps = 8845
+
+    [series.parameters]
+    half_width = 2.0
+    offset = -0.5
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.06843453824943678
+error_before_shock = 0.0001274894229988123
+largest_overshoot = 1.7473696764926012
+method = "viscosity"
+score = 0.002953756894974745
+steps = 5933
+
+    [series.parameters]
+    half_width = 2.0
+    offset = 0.0
+    strength = 0.25
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.06913060615110063
+error_before_shock = 0.0001275057588325068
+largest_overshoot = 2.1209384334331682
+method = "viscosity"
+score = 0.002968930850634155
+steps = 6154
+
+    [series.parameters]
+    half_width = 2.0
+    offset = 0.0
+    strength = 0.35
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07046634050331
+error_before_shock = 0.00012754488882821044
+largest_overshoot = 0.3283609145868129
+method = "viscosity"
+score = 0.002997936217738045
+steps = 6405
+
+    [series.parameters]
+    half_width = 2.0
+    offset = 0.0
+    strength = 0.5
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07312534534337164
+error_before_shock = 0.00012761440901143156
+largest_overshoot = 0.45788554138154114
+method = "viscosity"
+score = 0.0030548073146683427
+steps = 6701
+
+    [series.parameters]
+    half_width = 2.0
+    offset = 0.0
+    strength = 0.7
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07698444262835302
+error_before_shock = 0.00012774637155082725
+largest_overshoot = 0.2224436378310291
+method = "viscosity"
+score = 0.0031359979610380696
+steps = 7032
+
+    [series.parameters]
+    half_width = 2.0
+    offset = 0.0
+    strength = 1.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08179040477494764
+error_before_shock = 0.00012796616448923818
+largest_overshoot = 0.1699792663724919
+method = "viscosity"
+score = 0.0032351822809653743
+steps = 7386
+
+    [series.parameters]
+    half_width = 2.0
+    offset = 0.0
+    strength = 1.4
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.08796796496130625
+error_before_shock = 0.0001283263583411186
+largest_overshoot = 0.17415555778775083
+method = "viscosity"
+score = 0.003359852466130552
+steps = 7818
+
+    [series.parameters]
+    half_width = 2.0
+    offset = 0.0
+    strength = 2.0
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.06627490988273309
+error_before_shock = 0.000268139314804606
+largest_overshoot = 0.16113981343620298
+method = "blending"
+score = 0.004215555589088236
+steps = 5404
+
+    [series.parameters]
+    largest_share = 0.2
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.06619563305727265
+error_before_shock = 0.00029874716095638367
+largest_overshoot = 0.10291017189878517
+method = "blending"
+score = 0.004446994203231071
+steps = 5622
+
+    [series.parameters]
+    largest_share = 0.3
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.06925584739353954
+error_before_shock = 0.000319984495796703
+largest_overshoot = 0.06338457082125445
+method = "blending"
+score = 0.0047075256142898635
+steps = 5854
+
+    [series.parameters]
+    largest_share = 0.4
+[[series]]
+admissible = false
+blown_up = 0
+error_after_shock = 0.07314310227259323
+error_before_shock = 0.0003362481436679549
+largest_overshoot = 0.0503885105798617
+method = "blending"
+score = 0.004959257238869027
+steps = 6076
+
+    [series.parameters]
+    largest_share = 0.5
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.07719928898754543
+error_before_shock = 0.0003497104779801258
+largest_overshoot = 0.04086149659053676
+method = "blending"
+score = 0.005195902255774292
+steps = 6310
+
+    [series.parameters]
+    largest_share = 0.6
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.08119139718689874
+error_before_shock = 0.00036096904782876096
+largest_overshoot = 0.03793857452789038
+method = "blending"
+score = 0.005413647692124191
+steps = 6540
+
+    [series.parameters]
+    largest_share = 0.7
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.0849179489687211
+error_before_shock = 0.00037073641108070564
+largest_overshoot = 0.038077577835523076
+method = "blending"
+score = 0.005610897935000972
+steps = 6752
+
+    [series.parameters]
+    largest_share = 0.8
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.08858419826412381
+error_before_shock = 0.00037913812329634563
+largest_overshoot = 0.03871856596472178
+method = "blending"
+score = 0.005795312475058726
+steps = 6933
+
+    [series.parameters]
+    largest_share = 0.9
+[[series]]
+admissible = true
+blown_up = 0
+error_after_shock = 0.09212929183636231
+error_before_shock = 0.00038678311995765267
+largest_overshoot = 0.03899027045722588
+method = "blending"
+score = 0.005969426684025637
+steps = 7013
+
+    [series.parameters]
+    largest_share = 1.0
+
+[settings]
+allowed_overshoot = 0.05
+degrees = [2, 3, 4, 5]
+elements = [24, 48]
+error = "integral of |u - exact|, geometric mean over the runs"
+fraction_of_limit = 0.5
+growth_limit = 100.0
+overshoot = "largest excess over the range of the exact solution at the same time, as a fraction of that range, 50 points per element"
+rule = "no blow-up, overshoot within the allowed value in every run, then the lowest geometric mean of the errors before and after the shock"
+runs_per_candidate = 24
+times_in_shock_times = [0.5, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 2.75, 3.0]
+volume_form = "weak"
+
+    [settings.chosen.blending]
+    largest_share = 0.6
+
+    [settings.chosen.limiter]
+    tvb_constant = 3.0
+
+    [settings.chosen.viscosity]
+    half_width = 0.25
+    offset = -3.0
+    strength = 0.5
+
+    [[settings.states]]
+    first = 1.0
+    mean = 1.5
+    phase = 1.0
+    second = 0.5
+    [[settings.states]]
+    first = 1.0
+    mean = 0.2
+    phase = 2.5
+    second = 0.5
+    [[settings.states]]
+    first = 0.6
+    mean = -0.6
+    phase = 0.0
+    second = 0.8
