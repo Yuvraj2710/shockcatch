@@ -21,8 +21,12 @@ The scripts that measure write to `results/`:
 - `euler_reference.jl`: very fine run that serves as the reference for Shu-Osher
 - `euler_comparison.jl`: comparison of the methods on the Euler equations, after the two scripts above
 - `euler_positivity_failure.jl`: the one run that fails with the positivity limiter, step by step
-- `trixi_comparison.jl`: cross-check against Trixi.jl, the only place where it is used
-- `burgers_cost.jl` and `euler_cost.jl`: run times, measured on a GitHub runner by the workflow `timings.yml`, whose artifact is then committed
+- `trixi_comparison.jl`: cross-check against Trixi.jl, which is used only here and in the same check for two dimensions
+- `vortex_convergence.jl`: errors for the isentropic vortex in two dimensions
+- `double_mach_comparison.jl`: comparison of the methods on the double Mach reflection, which takes an hour or more
+- `euler_shock_position.jl`: failures of the methods when the initial jump is moved within its element
+- `trixi_comparison_2d.jl`: cross-check against Trixi.jl in two dimensions
+- `burgers_cost.jl`, `euler_cost.jl` and `euler2d_cost.jl`: run times, measured on a GitHub runner by the workflow `timings.yml`, whose artifact is then committed
 
 The scripts that present read from `results/` and are run afterwards:
 

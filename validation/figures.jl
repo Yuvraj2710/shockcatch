@@ -1,5 +1,6 @@
 # Draws the figures in docs/figures/ from results/, and records which results each one shows.
 
+using Base64: base64decode
 using CairoMakie
 using Printf
 using SHA
@@ -194,5 +195,47 @@ function euler_figure()
     return draw(figure, "euler_shock_capturing.png", source)
 end
 
-sources = Dict([convergence_figure(), unstabilised_figure(), shock_capturing_figure(), euler_figure()])
+function double_mach_figure()
+    source = "double_mach_pictures.toml"
+    file = TOML.parsefile(joinpath(ROOT, "results", source))
+    series, (low, high) = file["series"], file["settings"]["density_scale"]
+    runs = TOML.parsefile(joinpath(ROOT, "results", "double_mach.toml"))["series"]
+    methods = [("none", "No shock capturing"), ("limiter", "Slope limiter"), ("viscosity", "Artificial viscosity"), ("blending", "Subcell blending")]
+    shown = first(s for s in series if s["method"] != "reference")
+    p, n = shown["p"], shown["elements_per_unit"]
+    # One hue from light to dark, as the density is an ordered quantity.
+    colormap, colorrange = [colorant"#f2f7fd"; DEGREE_COLOURS; colorant"#06182f"], (1.4, 22)
+
+    figure = Figure(size = (1080, 1340))
+    function picture!(position, s; options...)
+        bytes = reshape(base64decode(s["bytes"]), s["size"]...)
+        edges(key, count) = range(s[key]..., count + 1)
+        axis = Axis(position; aspect = DataAspect(), xgridvisible = false, ygridvisible = false, options...)
+        map = heatmap!(axis, edges("x", size(bytes, 1)), edges("y", size(bytes, 2)), low .+ (high - low) .* bytes ./ 255; colormap, colorrange)
+        return axis, map
+    end
+    whole, close = sort(filter(s -> s["method"] == "reference", series); by = s -> first(s["x"]))
+    axis, map = picture!(figure[1, 1:2], whole; title = "Reference: subcell blending, Rusanov flux, p = $(whole["p"]), $(whole["elements_per_unit"]) elements per unit length", xlabel = "x", ylabel = "y")
+    (left, right), (bottom, top) = close["x"], close["y"]
+    poly!(axis, Rect(left, bottom, right - left, top - bottom); color = :transparent, strokecolor = CONTROL, strokewidth = 1.5)
+    Colorbar(figure[1, 3], map; label = "density", width = 12, ticklabelcolor = MUTED)
+    for (row, (name, title)) in enumerate(methods), (column, (flux, flux_name)) in enumerate((("hllc", "HLLC"), ("rusanov", "Rusanov")))
+        options = (; title = "$title, $flux_name", xlabel = row == length(methods) ? "x" : "", ylabel = column == 1 ? "y" : "", yticklabelsvisible = column == 1)
+        found = filter(s -> (s["method"], s["flux"]) == (name, flux), series)
+        if isempty(found)
+            run = only(r for r in runs if (r["method"], r["flux"], r["p"], r["elements_per_unit"], r["positivity_limiter"]) == (name, flux, p, n, true))
+            axis = Axis(figure[row+1, column]; aspect = DataAspect(), xgridvisible = false, ygridvisible = false, options...)
+            limits!(axis, left, right, bottom, top)
+            reason = run["collapsed"] ? "the time step collapsed" : "negative density or pressure"
+            text!(axis, (left + right) / 2, (bottom + top) / 2; text = @sprintf("ended at t = %.3f:\n%s", run["end_time"], reason), align = (:center, :center), color = MUTED)
+        else
+            picture!(figure[row+1, column], only(found); options...)
+        end
+    end
+    Label(figure[0, 1:3], "Double Mach reflection at t = 0.2. Below the reference: the framed part with p = $p and $n elements per unit length, positivity limiter on";
+          halign = :left, color = MUTED)
+    return draw(figure, "double_mach_reflection.png", source)
+end
+
+sources = Dict([convergence_figure(), unstabilised_figure(), shock_capturing_figure(), euler_figure(), double_mach_figure()])
 open(io -> TOML.print(io, sources; sorted = true), joinpath(FIGURES, "sources.toml"), "w")

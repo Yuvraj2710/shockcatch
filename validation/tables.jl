@@ -6,7 +6,7 @@
 using Printf
 using TOML
 
-const DOCUMENTS = ["README.md", "docs/burgers.md", "docs/shock_capturing.md", "docs/euler.md", "docs/limitations.md"]
+const DOCUMENTS = ["README.md", "docs/burgers.md", "docs/shock_capturing.md", "docs/euler.md", "docs/euler2d.md", "docs/limitations.md"]
 
 read_settings(root, name) = TOML.parsefile(joinpath(root, "results", name))["settings"]
 read_series(root, name) = TOML.parsefile(joinpath(root, "results", name))["series"]
@@ -249,9 +249,10 @@ function tuning_parts(root)
 end
 
 include("euler_tables.jl")
+include("euler2d_tables.jl")
 
 generated_parts(root) = merge(convergence_parts(root), time_step_parts(root), unstabilised_parts(root),
-                              shock_capturing_parts(root), order_parts(root), failure_parts(root), tuning_parts(root), euler_parts(root))
+                              shock_capturing_parts(root), order_parts(root), failure_parts(root), tuning_parts(root), euler_parts(root), plane_parts(root))
 
 function fill_in(text, parts)
     return replace(text, r"<!-- generated: (.*?) -->.*?<!-- end -->"s => function (match)

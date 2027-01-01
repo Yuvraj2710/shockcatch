@@ -26,7 +26,7 @@ This page lists what the study does not show. It grows with the study.
 
 ## Shock capturing on the Euler equations
 
-- One space dimension, an ideal gas with γ = 1.4, uniform meshes, four cases. No case has a wall, strong rarefactions towards a vacuum, or interacting shocks.
+- An ideal gas with γ = 1.4, uniform meshes, four cases. No case has a wall, strong rarefactions towards a vacuum, or interacting shocks. The strongest shock has a Mach number of 3, that of Shu-Osher. One of Mach 10 makes the viscosity [fail at the start](euler2d.md#why-the-viscosity-fails-at-the-start).
 - Shu-Osher is compared with a fine run of this same code. An error shared by all runs of this code would not show in that comparison. A fine run of Trixi.jl with a different volume form limits this risk but uses the same type of scheme.
 - The cross-check with Trixi.jl does not cover the slope limiter and the sensor of the viscosity, which Trixi does not have.
 - The weak volume form is used, as for Burgers' equation. Entropy-stable split forms are the usual choice for the blending and were not compared.
@@ -35,4 +35,16 @@ This page lists what the study does not show. It grows with the study.
 - All error measures are taken from the density. Velocity and pressure were not evaluated separately.
 - The overshoot misses oscillations inside the range of the solution. The excess variation sees them, but it also falls when waves are smeared, so the two effects can cancel.
 - The positivity limiter has no guarantee when the wave speed grows within a step, and for HLLC the step used is twice the one covered by the argument for the Rusanov flux. One run fails for the first reason, none for the second.
-- Run times are for a one-dimensional code on one processor type and do not carry over to several dimensions.
+- Run times are for the one-dimensional code on one processor type. Those for two dimensions are on [their own page](euler2d.md#cost).
+
+## The Euler equations in two dimensions
+
+- Square elements on a rectangle, two cases. Curved boundaries, other element shapes and local refinement are not part of the code.
+- The double Mach reflection is compared with a run of this same code with the blending and the Rusanov flux. That run is only twice as fine as the finest mesh of the comparison, so the errors on that mesh are too small. An error shared by all runs, or a preference for the method used in the reference, would not show. In one dimension a fine run of Trixi.jl limited this risk. That was not repeated here.
+- Trixi.jl confirms the time derivative and whole runs on coarse meshes, but not the slope limiter and the sensor of the viscosity, and its own positivity limiter was not compared.
+- The parameters come from one dimension and from shocks that are much weaker. Other values may do better, and a larger viscosity ahead of the shock could avoid the failures at the start. Neither was tried.
+- The slope limiter sees only the linear part of the solution in each element, and it drops all higher parts when it acts. Limiters that keep more exist and were not tried.
+- The argument for positivity covers the Rusanov flux without viscosity. Runs with the viscosity have no such guarantee, and some of them fail.
+- The overshoot is measured only around the incident shock, where the exact solution is known. Oscillations behind the reflected shocks enter the error but are not listed separately.
+- The bend of the Mach stem is described by one number, the front at the wall. It does not disappear with HLLC up to 48 elements per unit length. Finer meshes were not run.
+- The vortex was run to t = 0.5 for the order, and over one period on one mesh only.

@@ -1,0 +1,521 @@
+[environment]
+blas = ["libopenblas64_.0.3.30.dylib"]
+julia = "1.13.5"
+logical_cores = 8
+memory_GiB = 16
+processor = "Apple M3"
+system = "arm64-apple-darwin27.2.0"
+threads_used = 3
+
+    [environment.packages]
+    CairoMakie = "0.15.17"
+    Dates = "1.11.0"
+    LinearAlgebra = "1.13.0"
+    Pkg = "1.13.0"
+    Printf = "1.11.0"
+    SHA = "1.0.0"
+    ShockCatch = "0.1.0"
+    StaticArrays = "1.9.27"
+    TOML = "1.0.3"
+    Trixi = "0.18.16"
+
+[provenance]
+date = "2027-01-01"
+manifest_hash = "c7a420e9e9c0c4d8352bbb8a95f3999bc75eae56"
+random_seed = "20270101"
+script = "validation/trixi_comparison_2d.jl"
+script_hash = "ea801a22a0ef93a52d49ab10306efc1e54e1cda2"
+src_hash = "5652015b4897d65d27030a7c316d8713e99a132f"
+uncommitted_changes = false
+
+[[series]]
+case = "vortex"
+difference = 2.3189083451345446e-16
+elements = [8, 8]
+flux = "hllc"
+largest_share = 0.0
+p = 1
+study = "derivative"
+[[series]]
+case = "vortex"
+difference = 4.2151032795197836e-16
+elements = [8, 8]
+flux = "hllc"
+largest_share = 0.0
+p = 2
+study = "derivative"
+[[series]]
+case = "vortex"
+difference = 3.16411530306589e-16
+elements = [8, 8]
+flux = "hllc"
+largest_share = 0.0
+p = 3
+study = "derivative"
+[[series]]
+case = "vortex"
+difference = 6.557509229783078e-16
+elements = [8, 8]
+flux = "hllc"
+largest_share = 0.0
+p = 4
+study = "derivative"
+[[series]]
+case = "vortex"
+difference = 2.589490583817292e-16
+elements = [8, 8]
+flux = "hllc"
+largest_share = 0.0
+p = 5
+study = "derivative"
+[[series]]
+case = "vortex"
+difference = 3.598183022323966e-16
+elements = [8, 8]
+flux = "hllc"
+largest_share = 0.7
+p = 2
+study = "derivative"
+[[series]]
+case = "vortex"
+difference = 2.1070308022153476e-16
+elements = [8, 8]
+flux = "hllc"
+largest_share = 0.7
+p = 3
+study = "derivative"
+[[series]]
+case = "vortex"
+difference = 3.213297905177799e-16
+elements = [8, 8]
+flux = "hllc"
+largest_share = 0.7
+p = 4
+study = "derivative"
+[[series]]
+case = "vortex"
+difference = 2.4528248839127385e-16
+elements = [8, 8]
+flux = "hllc"
+largest_share = 0.7
+p = 5
+study = "derivative"
+[[series]]
+case = "vortex"
+difference = 1.638828571729041e-16
+elements = [8, 8]
+flux = "rusanov"
+largest_share = 0.0
+p = 1
+study = "derivative"
+[[series]]
+case = "vortex"
+difference = 3.961777120291063e-16
+elements = [8, 8]
+flux = "rusanov"
+largest_share = 0.0
+p = 2
+study = "derivative"
+[[series]]
+case = "vortex"
+difference = 2.7839890314605085e-16
+elements = [8, 8]
+flux = "rusanov"
+largest_share = 0.0
+p = 3
+study = "derivative"
+[[series]]
+case = "vortex"
+difference = 6.162034726863175e-16
+elements = [8, 8]
+flux = "rusanov"
+largest_share = 0.0
+p = 4
+study = "derivative"
+[[series]]
+case = "vortex"
+difference = 2.4125088830082937e-16
+elements = [8, 8]
+flux = "rusanov"
+largest_share = 0.0
+p = 5
+study = "derivative"
+[[series]]
+case = "vortex"
+difference = 3.0838066416504124e-16
+elements = [8, 8]
+flux = "rusanov"
+largest_share = 0.7
+p = 2
+study = "derivative"
+[[series]]
+case = "vortex"
+difference = 1.5464726688829222e-16
+elements = [8, 8]
+flux = "rusanov"
+largest_share = 0.7
+p = 3
+study = "derivative"
+[[series]]
+case = "vortex"
+difference = 2.64140057217499e-16
+elements = [8, 8]
+flux = "rusanov"
+largest_share = 0.7
+p = 4
+study = "derivative"
+[[series]]
+case = "vortex"
+difference = 2.081204867773911e-16
+elements = [8, 8]
+flux = "rusanov"
+largest_share = 0.7
+p = 5
+study = "derivative"
+[[series]]
+case = "double Mach reflection"
+difference = 1.3410703394181532e-16
+elements = [16, 8]
+flux = "hllc"
+largest_share = 0.0
+p = 1
+study = "derivative"
+[[series]]
+case = "double Mach reflection"
+difference = 1.2359269030028452e-16
+elements = [16, 8]
+flux = "hllc"
+largest_share = 0.0
+p = 2
+study = "derivative"
+[[series]]
+case = "double Mach reflection"
+difference = 4.574926176584931e-15
+elements = [16, 8]
+flux = "hllc"
+largest_share = 0.0
+p = 3
+study = "derivative"
+[[series]]
+case = "double Mach reflection"
+difference = 1.67778554381212e-15
+elements = [16, 8]
+flux = "hllc"
+largest_share = 0.0
+p = 4
+study = "derivative"
+[[series]]
+case = "double Mach reflection"
+difference = 1.9044557932210537e-15
+elements = [16, 8]
+flux = "hllc"
+largest_share = 0.0
+p = 5
+study = "derivative"
+[[series]]
+case = "double Mach reflection"
+difference = 1.4810848310163e-16
+elements = [16, 8]
+flux = "hllc"
+largest_share = 0.7
+p = 2
+study = "derivative"
+[[series]]
+case = "double Mach reflection"
+difference = 4.532753779476976e-15
+elements = [16, 8]
+flux = "hllc"
+largest_share = 0.7
+p = 3
+study = "derivative"
+[[series]]
+case = "double Mach reflection"
+difference = 1.6848511127313111e-15
+elements = [16, 8]
+flux = "hllc"
+largest_share = 0.7
+p = 4
+study = "derivative"
+[[series]]
+case = "double Mach reflection"
+difference = 1.8983362693556646e-15
+elements = [16, 8]
+flux = "hllc"
+largest_share = 0.7
+p = 5
+study = "derivative"
+[[series]]
+case = "double Mach reflection"
+difference = 1.002731623497789e-16
+elements = [16, 8]
+flux = "rusanov"
+largest_share = 0.0
+p = 1
+study = "derivative"
+[[series]]
+case = "double Mach reflection"
+difference = 1.4799033449616004e-16
+elements = [16, 8]
+flux = "rusanov"
+largest_share = 0.0
+p = 2
+study = "derivative"
+[[series]]
+case = "double Mach reflection"
+difference = 4.734794703084828e-15
+elements = [16, 8]
+flux = "rusanov"
+largest_share = 0.0
+p = 3
+study = "derivative"
+[[series]]
+case = "double Mach reflection"
+difference = 1.5577556829221714e-15
+elements = [16, 8]
+flux = "rusanov"
+largest_share = 0.0
+p = 4
+study = "derivative"
+[[series]]
+case = "double Mach reflection"
+difference = 1.7431652126502776e-15
+elements = [16, 8]
+flux = "rusanov"
+largest_share = 0.0
+p = 5
+study = "derivative"
+[[series]]
+case = "double Mach reflection"
+difference = 1.5994291142924407e-16
+elements = [16, 8]
+flux = "rusanov"
+largest_share = 0.7
+p = 2
+study = "derivative"
+[[series]]
+case = "double Mach reflection"
+difference = 4.68864749770704e-15
+elements = [16, 8]
+flux = "rusanov"
+largest_share = 0.7
+p = 3
+study = "derivative"
+[[series]]
+case = "double Mach reflection"
+difference = 1.5736431057554287e-15
+elements = [16, 8]
+flux = "rusanov"
+largest_share = 0.7
+p = 4
+study = "derivative"
+[[series]]
+case = "double Mach reflection"
+difference = 1.7428578688575648e-15
+elements = [16, 8]
+flux = "rusanov"
+largest_share = 0.7
+p = 5
+study = "derivative"
+[[series]]
+difference = 2.2724510608670573e-16
+elements = [8, 8]
+p = 1
+study = "viscous terms"
+viscosity = 0.3
+[[series]]
+difference = 7.039588490402489e-16
+elements = [8, 8]
+p = 2
+study = "viscous terms"
+viscosity = 0.3
+[[series]]
+difference = 5.261937460597697e-16
+elements = [8, 8]
+p = 3
+study = "viscous terms"
+viscosity = 0.3
+[[series]]
+difference = 4.498395519347198e-16
+elements = [8, 8]
+p = 4
+study = "viscous terms"
+viscosity = 0.3
+[[series]]
+difference = 6.508026297785753e-16
+elements = [8, 8]
+p = 5
+study = "viscous terms"
+viscosity = 0.3
+[[series]]
+case = "vortex"
+difference = 7.574537937648679e-16
+elements = [16, 16]
+flux = "hllc"
+largest_share = 0.0
+p = 2
+steps = 47
+study = "run"
+[[series]]
+case = "vortex"
+difference = 1.1240433674570083e-15
+elements = [16, 16]
+flux = "hllc"
+largest_share = 0.0
+p = 3
+steps = 82
+study = "run"
+[[series]]
+case = "vortex"
+difference = 1.6877717349820164e-15
+elements = [16, 16]
+flux = "hllc"
+largest_share = 0.0
+p = 4
+steps = 124
+study = "run"
+[[series]]
+case = "vortex"
+difference = 7.92102917530534e-16
+elements = [16, 16]
+flux = "hllc"
+largest_share = 0.7
+p = 2
+steps = 60
+study = "run"
+[[series]]
+case = "vortex"
+difference = 1.287024354304059e-15
+elements = [16, 16]
+flux = "hllc"
+largest_share = 0.7
+p = 3
+steps = 105
+study = "run"
+[[series]]
+case = "vortex"
+difference = 1.9574963541623905e-15
+elements = [16, 16]
+flux = "hllc"
+largest_share = 0.7
+p = 4
+steps = 168
+study = "run"
+[[series]]
+case = "vortex"
+difference = 7.125968297048302e-16
+elements = [16, 16]
+flux = "rusanov"
+largest_share = 0.0
+p = 2
+steps = 47
+study = "run"
+[[series]]
+case = "vortex"
+difference = 1.1068250322033224e-15
+elements = [16, 16]
+flux = "rusanov"
+largest_share = 0.0
+p = 3
+steps = 82
+study = "run"
+[[series]]
+case = "vortex"
+difference = 1.7292053058174457e-15
+elements = [16, 16]
+flux = "rusanov"
+largest_share = 0.0
+p = 4
+steps = 124
+study = "run"
+[[series]]
+case = "vortex"
+difference = 8.268946123955422e-16
+elements = [16, 16]
+flux = "rusanov"
+largest_share = 0.7
+p = 2
+steps = 59
+study = "run"
+[[series]]
+case = "vortex"
+difference = 1.2752295860870258e-15
+elements = [16, 16]
+flux = "rusanov"
+largest_share = 0.7
+p = 3
+steps = 105
+study = "run"
+[[series]]
+case = "vortex"
+difference = 2.0290771947639274e-15
+elements = [16, 16]
+flux = "rusanov"
+largest_share = 0.7
+p = 4
+steps = 168
+study = "run"
+[[series]]
+case = "double Mach reflection"
+corrections = 440
+difference = 9.609062124273449e-16
+elements = [32, 16]
+flux = "hllc"
+largest_share = 0.7
+p = 2
+steps = 278
+study = "run"
+[[series]]
+case = "double Mach reflection"
+corrections = 116
+difference = 4.017835389239289e-15
+elements = [32, 16]
+flux = "hllc"
+largest_share = 0.7
+p = 3
+steps = 596
+study = "run"
+[[series]]
+case = "double Mach reflection"
+corrections = 14562
+difference = 6.672633080147443e-15
+elements = [32, 16]
+flux = "hllc"
+largest_share = 0.7
+p = 4
+steps = 995
+study = "run"
+[[series]]
+case = "double Mach reflection"
+corrections = 55
+difference = 9.095983000337304e-16
+elements = [32, 16]
+flux = "rusanov"
+largest_share = 0.7
+p = 2
+steps = 248
+study = "run"
+[[series]]
+case = "double Mach reflection"
+corrections = 56
+difference = 4.2112099666898955e-15
+elements = [32, 16]
+flux = "rusanov"
+largest_share = 0.7
+p = 3
+steps = 503
+study = "run"
+[[series]]
+case = "double Mach reflection"
+corrections = 7489
+difference = 6.879082420207415e-15
+elements = [32, 16]
+flux = "rusanov"
+largest_share = 0.7
+p = 4
+steps = 866
+study = "run"
+
+[settings]
+difference = "norm of the difference over the norm of the result of Trixi.jl, over all conservative variables. For derivatives the largest over the states"
+random_states = "density and pressure between 0.5 and 1.5, both velocities normally distributed, 10 per entry"
+trixi_version = "0.18.16"
