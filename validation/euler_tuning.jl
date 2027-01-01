@@ -34,6 +34,7 @@ shocked_cases = [(case, p, n) for case in SHOCKED for p in DEGREES for n in SHOC
 cases = [smooth_cases; shocked_cases]
 references = Dict(zip(cases, map_threads(c -> exact_density(c...), cases)))
 geometric_mean(x) = exp(sum(log, x) / length(x))
+short(x) = round(x; sigdigits = 6)
 
 function series((name, parameters))
     runs(selection, positivity) = [run_case(c[1], method_from(name, parameters), c[2], c[3], references[c]; positivity = positivity()) for c in selection]
@@ -45,9 +46,9 @@ function series((name, parameters))
     smooth_error, shocked_error = geometric_mean([r.error for r in smooth]), geometric_mean([r.error for r in shocked])
     return Dict("method" => name, "parameters" => parameters, "failed" => failed,
                 "failed_without_positivity_limiter" => failures(runs(cases, NoPositivity)),
-                "corrections" => sum(r.corrections for r in [smooth; shocked]), "largest_overshoot" => worst,
-                "error_smooth" => unless_failed(smooth_error), "error_shocked" => unless_failed(shocked_error),
-                "largest_excess_variation" => unless_failed(maximum(r.excess_variation for r in shocked)),
+                "corrections" => sum(r.corrections for r in [smooth; shocked]), "largest_overshoot" => short(worst),
+                "error_smooth" => short(unless_failed(smooth_error)), "error_shocked" => short(unless_failed(shocked_error)),
+                "largest_excess_variation" => short(unless_failed(maximum(r.excess_variation for r in shocked))),
                 "score" => unless_failed(sqrt(smooth_error * shocked_error)), "steps" => sum(r.steps for r in [smooth; shocked]),
                 "admissible" => failed == 0 && worst <= LARGEST_OVERSHOOT)
 end
