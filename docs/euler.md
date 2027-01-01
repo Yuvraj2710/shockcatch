@@ -9,22 +9,22 @@ All tables, figures and measured numbers on this page are generated from the fil
 <!-- generated: euler matrix -->
 | case | method | negative density or pressure | L1 error | overshoot | excess variation | ns per step and unknown |
 | --- | --- | --- | --- | --- | --- | --- |
-| density wave | none | 0 of 40 | 1.6e-08 | 0.1% | 0.00 | 28 |
-|  | slope limiter | 0 of 40 | 1.6e-08 | 0.1% | 0.00 | 36 |
-|  | artificial viscosity | 0 of 40 | 1.6e-08 | 0.1% | 0.00 | 39 |
-|  | subcell blending | 0 of 40 | 1.6e-08 | 0.7% | 0.00 | 41 |
-| Sod | none | 37 of 40 | 4.8e-02 | 8.5% | 2.53 | 30 |
-|  | slope limiter | 0 of 40 | 3.4e-03 | 0.1% | 0.02 | 39 |
-|  | artificial viscosity | 17 of 40 | 1.8e-03 | 0.9% | 0.10 | 43 |
-|  | subcell blending | 0 of 40 | 2.0e-03 | 0.1% | 0.11 | 45 |
-| Lax | none | 25 of 40 | 9.4e-03 | 159.9% | 5.28 | 29 |
-|  | slope limiter | 0 of 40 | 1.2e-02 | 0.2% | 0.08 | 39 |
-|  | artificial viscosity | 0 of 40 | 6.2e-03 | 6.7% | 0.16 | 43 |
-|  | subcell blending | 0 of 40 | 7.3e-03 | 1.7% | 0.18 | 44 |
-| Shu-Osher | none | 32 of 40 | 1.0e-01 | 15.6% | 1.06 | 28 |
-|  | slope limiter | 0 of 40 | 7.1e-01 | 0.0% | -3.22 | 39 |
-|  | artificial viscosity | 5 of 40 | 1.5e-01 | 0.0% | -0.43 | 42 |
-|  | subcell blending | 0 of 40 | 2.2e-01 | 0.0% | -0.66 | 41 |
+| density wave | none | 0 of 40 | 1.6e-08 | 0.1% | 0.00 | 26 |
+|  | slope limiter | 0 of 40 | 1.6e-08 | 0.1% | 0.00 | 33 |
+|  | artificial viscosity | 0 of 40 | 1.6e-08 | 0.1% | 0.00 | 36 |
+|  | subcell blending | 0 of 40 | 1.6e-08 | 0.7% | 0.00 | 36 |
+| Sod | none | 37 of 40 | 4.8e-02 | 8.5% | 2.53 | 27 |
+|  | slope limiter | 0 of 40 | 3.4e-03 | 0.1% | 0.02 | 35 |
+|  | artificial viscosity | 17 of 40 | 1.8e-03 | 0.9% | 0.10 | 39 |
+|  | subcell blending | 0 of 40 | 2.0e-03 | 0.1% | 0.11 | 39 |
+| Lax | none | 25 of 40 | 9.4e-03 | 159.9% | 5.28 | 26 |
+|  | slope limiter | 0 of 40 | 1.2e-02 | 0.2% | 0.08 | 35 |
+|  | artificial viscosity | 0 of 40 | 6.2e-03 | 6.7% | 0.16 | 39 |
+|  | subcell blending | 0 of 40 | 7.3e-03 | 1.7% | 0.18 | 39 |
+| Shu-Osher | none | 32 of 40 | 1.0e-01 | 15.6% | 1.06 | 25 |
+|  | slope limiter | 0 of 40 | 7.1e-01 | 0.0% | -3.22 | 34 |
+|  | artificial viscosity | 5 of 40 | 1.5e-01 | 0.0% | -0.43 | 38 |
+|  | subcell blending | 0 of 40 | 2.2e-01 | 0.0% | -0.66 | 36 |
 <!-- end -->
 
 The third column counts the runs without the positivity limiter that reached a negative density or pressure and were stopped. It covers both fluxes, p = 1 to 5 and four meshes. All other columns are with the positivity limiter. Error and excess variation are for HLLC with p = 4 on 32 elements for the density wave, 100 for Sod and Lax, and 200 for Shu-Osher. The overshoot is the largest over both fluxes, all meshes and p ≥ 2. Run times are on coarser meshes for some cases, see [Cost](#cost).
@@ -152,6 +152,8 @@ Runs that reached a negative density or pressure without the positivity limiter:
 
 **The viscosity fails at the start.** At first the jump is not a resolved shock but a discontinuity in the data. The viscosity needs time to spread it, and the first stages already undershoot. The positivity limiter solves this with at most <!-- generated: euler viscosity corrections -->3<!-- end --> corrected elements per run.
 
+That holds for the cases on this page. It does not hold for every shock. For a shock of Mach 10 the viscosity fails in the first step in spite of the positivity limiter, if the jump lies at certain positions within its element. This was found with [the double Mach reflection](euler2d.md#why-the-viscosity-fails-at-the-start), where the cause is explained.
+
 **The positivity limiter does not remove oscillations.** With it the plain scheme finishes all runs but one, and its overshoot reaches <!-- generated: euler plain overshoot -->160%<!-- end -->.
 
 **The plain scheme converges to a wrong solution for Sod.** The figure shows a jump at x = 0.5 that stays where the initial one was. The fluxes on both sides agree within <!-- generated: standing jump flux -->0.0002%<!-- end --> for p ≥ 2 on 200 elements, so it satisfies the jump conditions of a shock at rest. But the gas passes from subsonic to supersonic flow there, and its entropy falls, which is the wrong direction. This is an expansion shock. Refining the mesh does not help:
@@ -240,7 +242,7 @@ L1 error with Rusanov relative to HLLC, as the geometric mean over p = 2 to 5 an
 | subcell blending | 1.07 | 1.10 | 1.07 |
 <!-- end -->
 
-HLLC keeps a contact at rest sharp and Rusanov does not, but at these degrees the choice matters much less than the choice of the method. Rusanov takes <!-- generated: rusanov saving -->21% to 52%<!-- end --> less time per step.
+HLLC keeps a contact at rest sharp and Rusanov does not, but at these degrees the choice matters much less than the choice of the method. Rusanov takes <!-- generated: rusanov saving -->20% to 50%<!-- end --> less time per step.
 
 ## Cost
 
@@ -249,11 +251,11 @@ Nanoseconds per step and unknown for Sod on 100 elements with HLLC and the posit
 <!-- generated: euler cost -->
 | p | none | slope limiter | artificial viscosity | subcell blending |
 | --- | --- | --- | --- | --- |
-| 1 | 53 | 74 (1.4) | 73 (1.4) | 71 (1.3) |
-| 2 | 39 | 54 (1.4) | 54 (1.4) | 60 (1.5) |
-| 3 | 33 | 44 (1.3) | 46 (1.4) | 46 (1.4) |
-| 4 | 30 | 39 (1.3) | 43 (1.4) | 45 (1.5) |
-| 5 | 28 | 36 (1.3) | 43 (1.5) | 41 (1.5) |
+| 1 | 49 | 69 (1.4) | 67 (1.4) | 65 (1.3) |
+| 2 | 35 | 49 (1.4) | 50 (1.4) | 54 (1.6) |
+| 3 | 30 | 40 (1.4) | 42 (1.4) | 41 (1.4) |
+| 4 | 27 | 35 (1.3) | 39 (1.5) | 39 (1.5) |
+| 5 | 25 | 32 (1.3) | 39 (1.5) | 36 (1.4) |
 <!-- end -->
 
 Number of steps in the same runs:
@@ -268,9 +270,9 @@ Number of steps in the same runs:
 | 5 | 1652 | 1303 | 1434 | 1316 |
 <!-- end -->
 
-The times are from one thread of an <!-- generated: euler timing processor -->INTEL(R) XEON(R) PLATINUM 8573C<!-- end --> in a GitHub runner, as the fastest of 15 repetitions. The median is at most <!-- generated: euler timing noise -->11%<!-- end --> slower. In the summary the density wave was timed on 32 elements and the other cases on 100. An unknown is one variable at one node.
+The times are from one thread of an <!-- generated: euler timing processor -->Intel(R) Xeon(R) 6975P-C<!-- end --> in a GitHub runner, as the fastest of 15 repetitions. The median is at most <!-- generated: euler timing noise -->3%<!-- end --> slower. In the summary the density wave was timed on 32 elements and the other cases on 100. An unknown is one variable at one node.
 
-Relative to the plain scheme, the viscosity and the blending cost less here than for Burgers' equation, probably because the fluxes take a larger part of the time. The plain scheme needs more steps for p ≥ 2, because its oscillations raise the wave speed. The condition of the positivity limiter often determines the time step, so the three methods need a similar number of steps. For the slope limiter and the blending it multiplies the steps for p ≥ 2 by <!-- generated: positivity extra steps -->1.00 to 1.80<!-- end -->, and its check adds <!-- generated: positivity extra time -->5% to 13%<!-- end --> to the time per step, which is not much more than the scatter of these timings. In these runs it never acts.
+Relative to the plain scheme, the viscosity and the blending cost less here than for Burgers' equation, probably because the fluxes take a larger part of the time. The plain scheme needs more steps for p ≥ 2, because its oscillations raise the wave speed. The condition of the positivity limiter often determines the time step, so the three methods need a similar number of steps. For the slope limiter and the blending it multiplies the steps for p ≥ 2 by <!-- generated: positivity extra steps -->1.00 to 1.80<!-- end -->, and its check adds <!-- generated: positivity extra time -->8% to 10%<!-- end --> to the time per step, which is not much more than the scatter of these timings. In these runs it never acts.
 
 ## Where the methods fail
 

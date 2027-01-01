@@ -10,6 +10,10 @@ sha256 = "d5ecf242bb563112c7417d9dacdf5fa77b63e20e7cda4527cdbd029eaead1196"
 results = "burgers_profiles.toml"
 sha256 = "0a486f8a253f1710bad13cc0ab38fd3628d35bfd6f72da4f0ee16fb5b5645776"
 
+["double_mach_reflection.png"]
+results = "double_mach_pictures.toml"
+sha256 = "b7ee1aa55e1d4beff4b4f80bea56cb0abcbbeb0d97516e72a507d0c119bbaa88"
+
 ["euler_shock_capturing.png"]
 results = "euler_profiles.toml"
 sha256 = "e8a6049d9b1623503550125a5ab4d884deaa661bcac4939a7e38f494b6a560cd"

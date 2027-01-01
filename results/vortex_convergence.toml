@@ -1,0 +1,413 @@
+[environment]
+blas = ["libopenblas64_.0.3.30.dylib"]
+julia = "1.13.5"
+logical_cores = 8
+memory_GiB = 16
+processor = "Apple M3"
+system = "arm64-apple-darwin27.2.0"
+threads_used = 3
+
+    [environment.packages]
+    CairoMakie = "0.15.17"
+    Dates = "1.11.0"
+    LinearAlgebra = "1.13.0"
+    Pkg = "1.13.0"
+    Printf = "1.11.0"
+    SHA = "1.0.0"
+    ShockCatch = "0.1.0"
+    StaticArrays = "1.9.27"
+    TOML = "1.0.3"
+    Trixi = "0.18.16"
+
+[provenance]
+date = "2027-01-01"
+manifest_hash = "c7a420e9e9c0c4d8352bbb8a95f3999bc75eae56"
+random_seed = "none, the run uses no random numbers"
+script = "validation/vortex_convergence.jl"
+script_hash = "626b93759fecf883162f6952e0c6113567997684"
+src_hash = "5652015b4897d65d27030a7c316d8713e99a132f"
+uncommitted_changes = false
+
+[[series]]
+elements = [20, 40, 80, 160]
+flux = "hllc"
+max_error = [0.059018009028291574, 0.0199333885977524, 0.008241889890297227, 0.003404356214814941]
+mean_error = [0.007056364517231241, 0.0021997532752558438, 0.0006521545011758227, 0.00019029285881555684]
+method = "none"
+p = 1
+speed = 1
+study = "convergence"
+[[series]]
+elements = [20, 40, 80, 160]
+flux = "hllc"
+max_error = [0.0129000938905528, 0.002420682841365429, 0.0004305801623787353, 8.029663981268254e-5]
+mean_error = [0.0008086983705075103, 0.00013897451690316837, 2.2497382829848394e-5, 3.885743574634038e-6]
+method = "none"
+p = 2
+speed = 1
+study = "convergence"
+[[series]]
+elements = [20, 40, 80, 160]
+flux = "hllc"
+max_error = [0.0016395602049468216, 0.00017929289965168405, 1.5000258049568949e-5, 1.3307171562448872e-6]
+mean_error = [9.788263845515292e-5, 8.263860524301725e-6, 6.365087964460989e-7, 4.8561895595484065e-8]
+method = "none"
+p = 3
+speed = 1
+study = "convergence"
+[[series]]
+elements = [20, 40, 80]
+flux = "hllc"
+max_error = [0.00011720880908072662, 9.73557455530294e-6, 6.456282802824731e-7]
+mean_error = [8.930757315206028e-6, 4.5147010796675414e-7, 1.988363433182009e-8]
+method = "none"
+p = 4
+speed = 1
+study = "convergence"
+[[series]]
+elements = [20, 40, 80]
+flux = "hllc"
+max_error = [2.692964318751212e-5, 6.289134850678835e-7, 1.749412636975478e-8]
+mean_error = [1.216162131360868e-6, 2.355208461480815e-8, 5.152101433065519e-10]
+method = "none"
+p = 5
+speed = 1
+study = "convergence"
+[[series]]
+elements = [20, 40, 80, 160]
+flux = "hllc"
+max_error = [0.09857346160293268, 0.03298352157971074, 0.009085897346263527, 0.0022983677682762993]
+mean_error = [0.011731979838201982, 0.003771815003846488, 0.0010437740160540124, 0.00026983063691572067]
+method = "none"
+p = 1
+speed = 3
+study = "convergence"
+[[series]]
+elements = [20, 40, 80, 160]
+flux = "hllc"
+max_error = [0.013129341549075524, 0.0018873152718967834, 0.0002386634555607836, 2.9389167687576823e-5]
+mean_error = [0.0006537774061135848, 8.652997727516692e-5, 1.087272423368172e-5, 1.361143160411544e-6]
+method = "none"
+p = 2
+speed = 3
+study = "convergence"
+[[series]]
+elements = [20, 40, 80, 160]
+flux = "hllc"
+max_error = [0.0011853266787894556, 6.938451326921058e-5, 4.2026744035972285e-6, 2.6041012335387137e-7]
+mean_error = [5.964331025986528e-5, 3.6347590480766514e-6, 2.2448866520392304e-7, 1.4011777038367348e-8]
+method = "none"
+p = 3
+speed = 3
+study = "convergence"
+[[series]]
+elements = [20, 40, 80]
+flux = "hllc"
+max_error = [7.670338536303056e-5, 3.7178297187523413e-6, 1.0607523837080635e-7]
+mean_error = [4.667338193292892e-6, 1.478755133785362e-7, 4.599621231032723e-9]
+method = "none"
+p = 4
+speed = 3
+study = "convergence"
+[[series]]
+elements = [20, 40, 80]
+flux = "hllc"
+max_error = [7.594698494206575e-6, 1.464747575452563e-7, 2.155167377893008e-9]
+mean_error = [3.8004658948750275e-7, 6.310717198222525e-9, 9.905373684089062e-11]
+method = "none"
+p = 5
+speed = 3
+study = "convergence"
+[[series]]
+elements = [20, 40, 80, 160]
+flux = "rusanov"
+max_error = [0.05505293505743125, 0.016590125146363377, 0.0045689959916273, 0.001174446947432184]
+mean_error = [0.006915262596374508, 0.002015642698770053, 0.0005273473604086515, 0.00013281531360633786]
+method = "none"
+p = 1
+speed = 1
+study = "convergence"
+[[series]]
+elements = [20, 40, 80, 160]
+flux = "rusanov"
+max_error = [0.01107182622796321, 0.002542853749652685, 0.0005400335166972914, 0.00010728305252172277]
+mean_error = [0.0008181786698647146, 0.0001693489596755001, 3.518348891845474e-5, 6.995090859801729e-6]
+method = "none"
+p = 2
+speed = 1
+study = "convergence"
+[[series]]
+elements = [20, 40, 80, 160]
+flux = "rusanov"
+max_error = [0.0019686045596819524, 0.00019125691389798583, 1.2588124649881571e-5, 1.1757896991593242e-6]
+mean_error = [0.00012508493227601618, 1.0229740106645252e-5, 6.857494155400983e-7, 5.033586897934029e-8]
+method = "none"
+p = 3
+speed = 1
+study = "convergence"
+[[series]]
+elements = [20, 40, 80]
+flux = "rusanov"
+max_error = [0.00011826987406937661, 7.650624877508783e-6, 4.841428685731231e-7]
+mean_error = [9.5150733740407e-6, 5.411409603610548e-7, 2.953455022852645e-8]
+method = "none"
+p = 4
+speed = 1
+study = "convergence"
+[[series]]
+elements = [20, 40, 80]
+flux = "rusanov"
+max_error = [2.9631422591713807e-5, 8.906730911695249e-7, 1.7596507140282824e-8]
+mean_error = [1.7364750282580239e-6, 3.703460812772288e-8, 6.673321215216158e-10]
+method = "none"
+p = 5
+speed = 1
+study = "convergence"
+[[series]]
+elements = [20, 40, 80, 160]
+flux = "rusanov"
+max_error = [0.10295423640251933, 0.03155826416581653, 0.008326868646435281, 0.002088815472525485]
+mean_error = [0.012363239362774212, 0.0038901500070396534, 0.0010471807590921268, 0.0002659431711262294]
+method = "none"
+p = 1
+speed = 3
+study = "convergence"
+[[series]]
+elements = [20, 40, 80, 160]
+flux = "rusanov"
+max_error = [0.011650682335948792, 0.001964714772170306, 0.0002947196523659379, 4.034626404658681e-5]
+mean_error = [0.0005922805426991961, 9.40203715569566e-5, 1.4211099845976766e-5, 1.9661943404693216e-6]
+method = "none"
+p = 2
+speed = 3
+study = "convergence"
+[[series]]
+elements = [20, 40, 80, 160]
+flux = "rusanov"
+max_error = [0.0014562232557413513, 7.086407552403529e-5, 3.6042849319573023e-6, 2.2213805284110322e-7]
+mean_error = [8.200922408666086e-5, 3.5575322976048124e-6, 1.9284962380142956e-7, 1.1765817832236344e-8]
+method = "none"
+p = 3
+speed = 3
+study = "convergence"
+[[series]]
+elements = [20, 40, 80]
+flux = "rusanov"
+max_error = [7.627380414654272e-5, 3.351968733356081e-6, 1.3299106571551533e-7]
+mean_error = [4.548863332352027e-6, 1.6022095448876367e-7, 6.309137170198691e-9]
+method = "none"
+p = 4
+speed = 3
+study = "convergence"
+[[series]]
+elements = [20, 40, 80]
+flux = "rusanov"
+max_error = [1.0788548351126082e-5, 1.3905346463172208e-7, 1.7743326807817539e-9]
+mean_error = [5.61716744599671e-7, 6.913329793486089e-9, 8.645504210627963e-11]
+method = "none"
+p = 5
+speed = 3
+study = "convergence"
+[[series]]
+elements = [20, 40, 80, 160]
+flux = "hllc"
+max_error = [0.05901676318428872, 0.01993347984594096, 0.008242041377086451, 0.003404374937391874]
+mean_error = [0.0070561440149707454, 0.0021997200173385916, 0.0006521507444379179, 0.0001902924960660662]
+method = "limiter"
+p = 1
+speed = 1
+study = "convergence"
+[[series]]
+elements = [20, 40, 80, 160]
+flux = "hllc"
+max_error = [0.0129000938905528, 0.002420682841365429, 0.0004305801623787353, 8.029663981268254e-5]
+mean_error = [0.0008086983705075103, 0.00013897451690316837, 2.2497382829848394e-5, 3.885743574634038e-6]
+method = "limiter"
+p = 2
+speed = 1
+study = "convergence"
+[[series]]
+elements = [20, 40, 80, 160]
+flux = "hllc"
+max_error = [0.0016395602049468216, 0.00017929289965168405, 1.5000258049568949e-5, 1.3307171562448872e-6]
+mean_error = [9.788263845515292e-5, 8.263860524301725e-6, 6.365087964460989e-7, 4.8561895595484065e-8]
+method = "limiter"
+p = 3
+speed = 1
+study = "convergence"
+[[series]]
+elements = [20, 40, 80]
+flux = "hllc"
+max_error = [0.00011720880908072662, 9.73557455530294e-6, 6.456282802824731e-7]
+mean_error = [8.930757315206028e-6, 4.5147010796675414e-7, 1.988363433182009e-8]
+method = "limiter"
+p = 4
+speed = 1
+study = "convergence"
+[[series]]
+elements = [20, 40, 80]
+flux = "hllc"
+max_error = [2.692964318751212e-5, 6.289134850678835e-7, 1.749412636975478e-8]
+mean_error = [1.216162131360868e-6, 2.355208461480815e-8, 5.152101433065519e-10]
+method = "limiter"
+p = 5
+speed = 1
+study = "convergence"
+[[series]]
+elements = [20, 40, 80, 160]
+flux = "hllc"
+max_error = [0.06778062702537657, 0.019933388597752177, 0.008241889890297338, 0.0034043562148146633]
+mean_error = [0.00753063935708723, 0.0021997532752558455, 0.0006521545011758191, 0.0001902928588155499]
+method = "viscosity"
+p = 1
+speed = 1
+study = "convergence"
+[[series]]
+elements = [20, 40, 80, 160]
+flux = "hllc"
+max_error = [0.012937375076056745, 0.002420682841364652, 0.00043058016237695895, 8.029663981379276e-5]
+mean_error = [0.0008094971673536999, 0.00013897451690316652, 2.2497382829850277e-5, 3.885743574634281e-6]
+method = "viscosity"
+p = 2
+speed = 1
+study = "convergence"
+[[series]]
+elements = [20, 40, 80, 160]
+flux = "hllc"
+max_error = [0.0016395602049473768, 0.00017929289964935258, 1.5000258048125659e-5, 1.3307171597976009e-6]
+mean_error = [9.788263845515453e-5, 8.263860524308376e-6, 6.365087964315007e-7, 4.8561895595786357e-8]
+method = "viscosity"
+p = 3
+speed = 1
+study = "convergence"
+[[series]]
+elements = [20, 40, 80]
+flux = "hllc"
+max_error = [0.0001172088090806156, 9.735574550751025e-6, 6.456282829470084e-7]
+mean_error = [8.930757315217789e-6, 4.51470107962578e-7, 1.98836343274122e-8]
+method = "viscosity"
+p = 4
+speed = 1
+study = "convergence"
+[[series]]
+elements = [20, 40, 80]
+flux = "hllc"
+max_error = [2.6929643186401897e-5, 6.28913481959259e-7, 1.749412770202241e-8]
+mean_error = [1.2161621313828594e-6, 2.3552084598436968e-8, 5.15210143971472e-10]
+method = "viscosity"
+p = 5
+speed = 1
+study = "convergence"
+[[series]]
+elements = [20, 40, 80, 160]
+flux = "hllc"
+max_error = [0.09336445471682908, 0.043974530902628484, 0.00820478329508123, 0.003404363316730885]
+mean_error = [0.01124845718825784, 0.004458385183728203, 0.0007103840423665569, 0.00019029257734621408]
+method = "blending"
+p = 1
+speed = 1
+study = "convergence"
+[[series]]
+elements = [20, 40, 80, 160]
+flux = "hllc"
+max_error = [0.07626765579403683, 0.04412517897804524, 0.016267564579948823, 9.436655118566506e-5]
+mean_error = [0.00851783418060173, 0.004225337276295831, 0.0011864402375943099, 4.733478431343947e-6]
+method = "blending"
+p = 2
+speed = 1
+study = "convergence"
+[[series]]
+elements = [20, 40, 80, 160]
+flux = "hllc"
+max_error = [0.03295859962551129, 0.00017929308135888888, 1.5000281067489851e-5, 1.3307170285692393e-6]
+mean_error = [0.0022204933702251375, 8.26386305670623e-6, 6.365085234772516e-7, 4.8561847206781054e-8]
+method = "blending"
+p = 3
+speed = 1
+study = "convergence"
+[[series]]
+elements = [20, 40, 80]
+flux = "hllc"
+max_error = [0.00011721449175805532, 9.735561337653742e-6, 6.456282641842392e-7]
+mean_error = [8.930681252496487e-6, 4.514651733450237e-7, 1.9883469109448668e-8]
+method = "blending"
+p = 4
+speed = 1
+study = "convergence"
+[[series]]
+elements = [20, 40, 80]
+flux = "hllc"
+max_error = [2.6929052579394153e-5, 6.289121926572605e-7, 1.749473277357083e-8]
+mean_error = [1.2161612428680386e-6, 2.3551968616149515e-8, 5.152115051231883e-10]
+method = "blending"
+p = 5
+speed = 1
+study = "convergence"
+[[series]]
+elements = 40
+finished = true
+flux = "hllc"
+max_error = 0.0021375955258450263
+mean_error = 0.00011735995839700686
+method = "none"
+p = 3
+relative_drift = 3.531287730041422e-13
+speed = 1.0
+steps = 1696
+study = "one period"
+[[series]]
+elements = 40
+finished = true
+flux = "hllc"
+max_error = 0.0021375955258450263
+mean_error = 0.00011735995839700686
+method = "limiter"
+p = 3
+relative_drift = 3.531287730041422e-13
+speed = 1.0
+steps = 1696
+study = "one period"
+[[series]]
+elements = 40
+finished = true
+flux = "hllc"
+max_error = 0.0021375955258459145
+mean_error = 0.00011735995839696663
+method = "viscosity"
+p = 3
+relative_drift = 3.531287730041422e-13
+speed = 1.0
+steps = 1696
+study = "one period"
+[[series]]
+elements = 40
+finished = true
+flux = "hllc"
+max_error = 0.06613557006525816
+mean_error = 0.0025365055222561703
+method = "blending"
+p = 3
+relative_drift = 3.495603739236638e-13
+speed = 1.0
+steps = 2262
+study = "one period"
+
+[settings]
+domain = "square with sides of 10.0 around the start of the vortex, exact solution as the state outside. For one period the periodic square with sides of 20"
+elements = "per direction"
+end_time = 0.5
+max_error = "largest error at the same points"
+mean_error = "root of the mean square error of the density, on 9 by 9 points per element"
+step_fraction = "0.3 * (20 / n)^((p + 1) / 3 - 1), at most 0.3, of the largest stable step"
+strength = 5.0
+
+    [settings.parameters.blending]
+    largest_share = 0.7
+
+    [settings.parameters.limiter]
+    tvb_constant = 2.0
+
+    [settings.parameters.viscosity]
+    half_width = 0.5
+    offset = -2.0
+    strength = 0.35
