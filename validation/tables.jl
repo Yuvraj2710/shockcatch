@@ -250,9 +250,10 @@ end
 
 include("euler_tables.jl")
 include("euler2d_tables.jl")
+include("overview_tables.jl")
 
 generated_parts(root) = merge(convergence_parts(root), time_step_parts(root), unstabilised_parts(root),
-                              shock_capturing_parts(root), order_parts(root), failure_parts(root), tuning_parts(root), euler_parts(root), plane_parts(root))
+                              shock_capturing_parts(root), order_parts(root), failure_parts(root), tuning_parts(root), euler_parts(root), plane_parts(root), overview_parts(root))
 
 function fill_in(text, parts)
     return replace(text, r"<!-- generated: (.*?) -->.*?<!-- end -->"s => function (match)

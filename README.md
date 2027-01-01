@@ -1,106 +1,106 @@
 # ShockCatch
 
-A nodal discontinuous Galerkin solver for hyperbolic conservation laws in one and two dimensions, written from scratch in Julia. Its purpose is to compare several shock-capturing methods on the same discretisation, including the cases where they fail.
+[![CI](https://github.com/Yuvraj2710/shockcatch/actions/workflows/CI.yml/badge.svg)](https://github.com/Yuvraj2710/shockcatch/actions/workflows/CI.yml)
 
-## Status
+High-order discontinuous Galerkin methods oscillate or fail at shocks, and there are several established cures. This repository compares three of them on the same discretisation, with the same rule for choosing their parameters, and reports where each one fails. The solver is a nodal DG method on Legendre-Gauss-Lobatto points, written from scratch in Julia, for Burgers' equation and the Euler equations in one and two dimensions.
 
-Three shock-capturing methods are compared on Burgers' equation and on the Euler equations in one and two dimensions. The scheme is verified with exact solutions for all of them, and for the Euler equations also against Trixi.jl, an independent code.
+The three methods are the slope limiter of Cockburn and Shu, the artificial viscosity of Persson and Peraire, and the subcell blending of Hennemann, Rueda-Ramírez, Hindenlang and Gassner.
 
-- [Burgers' equation without shock capturing](docs/burgers.md): convergence, time step, conservation, and which runs blow up and why
-- [Shock capturing on Burgers' equation](docs/shock_capturing.md): robustness, shock width, accuracy and cost of the methods, and where each one fails
-- [Shock capturing on the Euler equations](docs/euler.md): the same comparison for a density wave, Sod, Lax and Shu-Osher, with positivity and the cross-check
-- [The Euler equations in two dimensions](docs/euler2d.md): order for the isentropic vortex, and the methods on the double Mach reflection
-- [Limitations](docs/limitations.md): what the study does not show
+## Results
 
-## Euler equations
+This table sums up three comparisons with <!-- generated: overview runs -->1812<!-- end --> runs in total:
 
-<!-- generated: euler matrix -->
-| case | method | negative density or pressure | L1 error | overshoot | excess variation | ns per step and unknown |
-| --- | --- | --- | --- | --- | --- | --- |
-| density wave | none | 0 of 40 | 1.6e-08 | 0.1% | 0.00 | 26 |
-|  | slope limiter | 0 of 40 | 1.6e-08 | 0.1% | 0.00 | 33 |
-|  | artificial viscosity | 0 of 40 | 1.6e-08 | 0.1% | 0.00 | 36 |
-|  | subcell blending | 0 of 40 | 1.6e-08 | 0.7% | 0.00 | 36 |
-| Sod | none | 37 of 40 | 4.8e-02 | 8.5% | 2.53 | 27 |
-|  | slope limiter | 0 of 40 | 3.4e-03 | 0.1% | 0.02 | 35 |
-|  | artificial viscosity | 17 of 40 | 1.8e-03 | 0.9% | 0.10 | 39 |
-|  | subcell blending | 0 of 40 | 2.0e-03 | 0.1% | 0.11 | 39 |
-| Lax | none | 25 of 40 | 9.4e-03 | 159.9% | 5.28 | 26 |
-|  | slope limiter | 0 of 40 | 1.2e-02 | 0.2% | 0.08 | 35 |
-|  | artificial viscosity | 0 of 40 | 6.2e-03 | 6.7% | 0.16 | 39 |
-|  | subcell blending | 0 of 40 | 7.3e-03 | 1.7% | 0.18 | 39 |
-| Shu-Osher | none | 32 of 40 | 1.0e-01 | 15.6% | 1.06 | 25 |
-|  | slope limiter | 0 of 40 | 7.1e-01 | 0.0% | -3.22 | 34 |
-|  | artificial viscosity | 5 of 40 | 1.5e-01 | 0.0% | -0.43 | 38 |
-|  | subcell blending | 0 of 40 | 2.2e-01 | 0.0% | -0.66 | 36 |
+<!-- generated: overview -->
+|  | none | slope limiter | artificial viscosity | subcell blending |
+| --- | --- | --- | --- | --- |
+| Burgers: runs that blow up | 27 of 105 | 0 of 105 | 2 of 105 | 0 of 105 |
+| 1D Euler with shocks: runs that fail without the positivity limiter | 94 of 120 | 0 of 120 | 22 of 120 | 0 of 120 |
+| double Mach reflection: runs that finish | 3 of 14 | 14 of 14 | 8 of 14 | 14 of 14 |
+| Burgers: L1 error | 3.1e-02 | 6.8e-02 | 5.0e-02 | 3.3e-02 |
+| Sod: L1 error | 4.7e-02 | 1.7e-03 | 9.0e-04 | 1.0e-03 |
+| Lax: L1 error | 6.8e-03 | 5.9e-03 | 3.1e-03 | 3.8e-03 |
+| Shu-Osher: L1 error | 4.9e-02 | 3.3e-01 | 6.4e-02 | 1.0e-01 |
+| double Mach reflection, HLLC: L1 error | failed | 0.31 | 0.21 | 0.66 |
+| double Mach reflection, Rusanov: L1 error | failed | 0.36 | 0.21 | 0.28 |
+| weak shock, pressure ratio 1.1: overshoot | 16% | 0% | 16% | 15% |
+| smooth solutions: largest factor on the error | 1.0 | 1.0 | 2.7 | 201 |
+| time per step in 1D, relative to none | 1.0 | 1.3 | 1.5 | 1.5 |
+| time per step in 2D, relative to none | 1.0 | 1.2 | 2.3 | 1.8 |
 <!-- end -->
 
-The third column counts the runs that reached a negative density or pressure without a positivity limiter, over two numerical fluxes, p = 1 to 5 and four meshes. The other columns are with the positivity limiter. Error and excess variation, a measure of oscillations, are for the HLLC flux with p = 4. The overshoot is the largest for p ≥ 2. The reference for Shu-Osher is a very fine run of this code. The [full page](docs/euler.md) has the definitions.
+The double Mach reflection runs with a positivity limiter, and so do the runs behind the errors for the Euler equations. Errors are for p = 4 in one dimension and p = 3 in two. For Burgers' equation they belong to the state 2 + sin x on 64 elements, for the other cases to the finest mesh, and in one dimension to the HLLC flux. Shu-Osher and the double Mach reflection have no exact solution, so their error is measured against a finer run of this same code. For the double Mach reflection that run is only twice as fine, which makes the errors look too small. Smooth solutions are a density wave and the isentropic vortex, with p = 2 to 5. Time per step is for Sod with p = 4 and for the double Mach reflection with p = 3.
+
+What follows from it:
+
+- **No method is best throughout.** The one with the smallest errors at shocks is also the one that can fail.
+- **Artificial viscosity** has the smallest error of the three methods in the Euler cases of the table, though not for Burgers' equation. In one dimension it needs the positivity limiter to get through the start of some runs. For the much stronger shock of the double Mach reflection it can fail in the first two steps even with it, and the cause is [explained](docs/euler2d.md#why-the-viscosity-fails-at-the-start).
+- **Subcell blending** finishes every run, and its error at shocks is mostly the smallest or the second smallest of the three. On coarse meshes it takes smooth waves for shocks. With the HLLC flux it bends the Mach stem of the double Mach reflection forward, which is a numerical defect and does not go away on finer meshes.
+- **The slope limiter** finishes every run, is the cheapest, and is the only method that sees weak shocks. But it loses fine waves behind a shock, and its error at shocks does not improve beyond p = 2.
+- **A positivity limiter does not replace shock capturing.** With it alone the plain scheme finishes Sod, but [converges to a wrong solution](docs/euler.md#robustness) with an expansion shock.
+- **A small error does not prove a good solution.** For Shu-Osher the plain scheme has the smallest error of all, and for Sod by far the largest.
+
+![Density of the double Mach reflection for the reference and for the four schemes with both fluxes](docs/figures/double_mach_reflection.png)
 
 ![Density for Sod, Lax and Shu-Osher with the plain scheme and the three methods](docs/figures/euler_shock_capturing.png)
 
-Time derivatives and whole runs agree with Trixi.jl <!-- generated: trixi version -->0.18.16<!-- end --> to a relative difference of <!-- generated: trixi runs -->5e-13<!-- end -->, for the parts that both codes have. The modal sensors do not see weak shocks here either, and the slope limiter loses the waves behind the shock of Shu-Osher.
+## Can the numbers be trusted?
 
-## Two dimensions
+- **Exact solutions.** On smooth solutions the plain scheme converges with order p + 1. The table gives the order between two fine meshes. It holds where no wave speed vanishes, and the pages for [Burgers](docs/burgers.md#convergence) and [the vortex](docs/euler2d.md#isentropic-vortex) show how it drops otherwise.
 
-The double Mach reflection, a shock of Mach 10 that runs over an inclined wall, with the parameters chosen in one dimension:
-
-<!-- generated: double Mach matrix -->
-| flux | method | runs that finish | L1 error | overshoot | front at the wall | ns per step and unknown |
-| --- | --- | --- | --- | --- | --- | --- |
-| HLLC | none | 1 of 7 |  |  |  | 30 |
-|  | slope limiter | 7 of 7 | 0.65 | 6.2% | 2.78 | 37 |
-|  | artificial viscosity | 4 of 7 |  |  |  | 70 |
-|  | subcell blending | 7 of 7 | 0.81 | 2.0% | 3.01 | 55 |
-| Rusanov | none | 2 of 7 | 0.57 | 11.1% | 2.81 | 24 |
-|  | slope limiter | 7 of 7 | 0.75 | 6.0% | 2.78 | 32 |
-|  | artificial viscosity | 4 of 7 |  |  |  | 63 |
-|  | subcell blending | 7 of 7 | 0.72 | 1.1% | 2.79 | 44 |
+<!-- generated: overview orders -->
+| p | p + 1 | Burgers, 2 + sin x | 1D Euler, density wave | 2D Euler, vortex |
+| --- | --- | --- | --- | --- |
+| 1 | 2 | 1.98 | 2.00 | 1.95 |
+| 2 | 3 | 2.92 | 2.98 | 3.00 |
+| 3 | 4 | 3.95 | 3.99 | 4.00 |
+| 4 | 5 | 4.94 | 4.99 | 5.01 |
+| 5 | 6 | 5.94 | 6.06 | 5.99 |
 <!-- end -->
 
-All runs in this table use the positivity limiter. Without it no method finishes this case. Error, overshoot and front are for <!-- generated: double Mach shown mesh -->p = 3 and 24 elements per unit length<!-- end -->, and an empty entry means that this run failed. There is no exact solution. The reference is a run of this same code with the blending and the Rusanov flux, <!-- generated: double Mach reference -->p = 3 and 96 elements per unit length<!-- end -->, whose front is at <!-- generated: double Mach reference front -->2.79<!-- end -->. In the runs that the viscosity finishes, on other meshes, it has the smallest error of the three methods. The blending with HLLC bends the Mach stem forward at the wall, which is a numerical defect. The [full page](docs/euler2d.md) explains why the viscosity fails and has all meshes.
+- **Independent code.** Time derivatives and whole runs agree with Trixi.jl <!-- generated: trixi version -->0.18.16<!-- end --> to a relative difference of <!-- generated: overview agreement -->5e-13<!-- end --> in one and two dimensions. This covers the parts that both codes have, which excludes the slope limiter and the sensor of the viscosity.
+- **No tuning on the test cases.** The parameters were chosen by a fixed rule on other problems. For two dimensions they were taken from one dimension unchanged.
+- **No numbers typed by hand.** The tables, figures and measured values in this file and in `docs/` are generated from the files in [results](results/README.md), which record the versions and the hardware. The tests check that they match, and the build stops if the data no longer support certain statements in the text.
 
-![Density of the reference and of the four schemes with both fluxes](docs/figures/double_mach_reflection.png)
+The main limits are few test cases, one variant of each method, and references from this same code where no exact solution exists. [Limitations](docs/limitations.md) has the full list.
 
-## Burgers' equation
+## Documents
 
-<!-- generated: capturing summary -->
-| method | runs that blew up | largest overshoot | shock width in elements | L1 error | run time |
-| --- | --- | --- | --- | --- | --- |
-| none | 27 of 105 | 54% | 0.81 to 0.92 | 1.00 | 1.0 |
-| slope limiter | 0 of 105 | 10% | 1.18 to 1.27 | 2.13 | 1.1 |
-| artificial viscosity | 2 of 105 | 36% | 0.87 to 0.89 | 1.62 | 3.4 |
-| subcell blending | 0 of 105 | 8% | 0.52 to 0.56 | 1.04 | 2.5 |
-<!-- end -->
+- [Burgers' equation without shock capturing](docs/burgers.md): convergence, time step, conservation, and which runs blow up and why
+- [Shock capturing on Burgers' equation](docs/shock_capturing.md): the methods, the choice of their parameters, robustness, shock width, accuracy and cost
+- [Shock capturing on the Euler equations](docs/euler.md): density wave, Sod, Lax and Shu-Osher, with positivity and weak shocks
+- [The Euler equations in two dimensions](docs/euler2d.md): isentropic vortex and double Mach reflection
+- [Limitations](docs/limitations.md): what the study does not show
 
-The runs cover three initial states, p = 1 to 7 and five meshes from 16 to 128 elements. The overshoot is the largest among the runs that finished with p ≥ 2 and at least 32 elements. Width, error and run time are for 2 + sin x with p = 4, and the last two are relative to the plain scheme. The parameters were chosen on other initial states.
+## Using the code
 
-![Solutions and errors around the shock for the plain scheme and the three methods](docs/figures/burgers_shock_capturing.png)
+Julia 1.10 or later is needed. From a clone of this repository, `julia --project=. -e 'using Pkg; Pkg.instantiate()'` installs the one dependency. This example, for `julia --project=.`, runs the Sod shock tube with the blending and compares the density with the exact solution:
 
-Each method fails somewhere. The modal sensors of the viscosity and the blending miss a shock on top of a large mean, and that of the viscosity can also be blind when the solution is symmetric. The limiter needs a constant that depends on the scale of the solution, and its error near the shock does not improve with the degree.
+```julia
+using ShockCatch: DGSEM, Euler, FixedStates, PositivityLimiter, RiemannProblem, SubcellBlending,
+                  advance_adaptively!, conservative, coordinates, density, exact_solution, hllc
 
-## Convergence
+gas = Euler()
+left = conservative(gas, 1.0, 0.0, 1.0)      # density, velocity, pressure
+right = conservative(gas, 0.125, 0.0, 0.1)
 
-Order of convergence between <!-- generated: finest meshes -->128 to 256<!-- end --> elements, in the largest error at half the time at which the shock forms:
+p, elements = 4, 100
+dg = DGSEM(gas, p, elements; domain = (0, 1), boundary = FixedStates(left, right), numerical_flux = hllc,
+           capturing = SubcellBlending(0.7), positivity = PositivityLimiter())
+u = [e <= elements / 2 ? left : right for i in 1:p+1, e in 1:elements]
+outcome = advance_adaptively!(u, dg, 0.2; fraction = 0.5)   # half the largest stable step
 
-<!-- generated: convergence orders -->
-| p | p + 1 | 2 + sin x | sin x | sin x, away from sonic points | 0.3 + sin x | 0.3 + sin x, away from sonic points |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | 2 | 1.98 | 1.00 | 1.96 | 1.13 | 1.91 |
-| 2 | 3 | 2.92 | 2.71 | 2.87 | 2.09 | 3.08 |
-| 3 | 4 | 3.95 | 2.99 | 3.89 | 3.22 | 3.92 |
-| 4 | 5 | 4.94 | 4.53 | 4.89 | 4.03 | 4.92 |
-| 5 | 6 | 5.94 | 4.97 | 5.88 | 5.61 | 6.19 |
-<!-- end -->
+tube = RiemannProblem(gas, left, right, 0.5)
+exact = [exact_solution(tube, x, 0.2) for x in coordinates(dg)]
+deviation = sum(abs, density.(u) - density.(exact)) / length(u)
+println(outcome.steps, " steps, mean deviation of the density ", deviation)
+```
 
-The order p + 1 is reached where the wave speed does not vanish. Where it does, the numerical flux loses its dissipation, and the order drops locally.
-
-## Reproducing the results
-
-The tests need Julia 1.10 or later:
+The tests run this example too. They take a few minutes:
 
 ```
 julia --project=. -e 'using Pkg; Pkg.test()'
 ```
 
-Every number and figure comes from a file in [results](results/README.md), which also records the versions and hardware used. The scripts that write these files and the figures are in [validation](validation/README.md).
+[validation](validation/README.md) has the scripts that produce the results, tables and figures. They have an environment of their own, because plotting and Trixi.jl are not needed by the solver.
+
+The code is under the [MIT licence](LICENSE).
