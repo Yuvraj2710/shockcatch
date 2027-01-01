@@ -66,3 +66,11 @@ end
     @test !first_run.inadmissible && !second_run.inadmissible
     @test log2(coarse / fine) > p + 0.5
 end
+
+@testset "An initial state without a positive pressure is reported" begin
+    dg = DGSEM(IDEAL, 3, 10)
+    u = [conservative(IDEAL, 1.0, 0.0, 1.0) for _ in coordinates(dg)]
+    u[2, 4] = conservative(IDEAL, 1.0, 0.0, -0.1)
+    run = advance_adaptively!(u, dg, 1.0; fraction = 0.5)
+    @test run.inadmissible && !run.blew_up && run.time == 0 && run.steps == 0
+end
