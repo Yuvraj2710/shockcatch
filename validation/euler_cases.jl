@@ -9,7 +9,7 @@
 
 using ShockCatch: DGSEM, Euler, FixedStates, NoPositivity, Periodic, PositivityLimiter, RiemannProblem, Samples,
                   advance_adaptively!, conservative, coordinates, density, element_size, exact_solution, hllc,
-                  l1_error, local_lax_friedrichs, overshoot
+                  interpolation_matrix, l1_error, local_lax_friedrichs, overshoot
 
 const GAS = Euler()
 
@@ -50,6 +50,31 @@ a jump on a face is seen from the correct side by both of its elements.
 function initial_state(case, dg)
     x = coordinates(dg)
     return [case.initial(x[i, e] - 1e-12 * element_size(dg) * dg.basis.nodes[i]) for i in axes(x, 1), e in axes(x, 2)]
+end
+
+midpoints((first, last), count) = [first + (last - first) * (i - 0.5) / count for i in 1:count]
+
+"Values of the numerical solution at the points x, each taken from the element that contains it."
+function density_at(rho, dg, x)
+    h = element_size(dg)
+    return map(x) do point
+        position = (point - dg.domain[1]) / h
+        e = clamp(ceil(Int, position), 1, dg.elements)
+        only(interpolation_matrix(dg.basis, [2 * (position - e) + 1]) * rho[:, e])
+    end
+end
+
+"Shu-Osher case with linear interpolation in the stored reference as its solution at the end time."
+function with_reference(case, values)
+    spacing = (case.domain[2] - case.domain[1]) / length(values)
+    function reference(x, t)
+        t == case.end_time || error("the reference is only known at the end time")
+        position = (x - case.domain[1]) / spacing + 0.5
+        i = clamp(floor(Int, position), 1, length(values) - 1)
+        share = clamp(position - i, 0, 1)
+        return (1 - share) * values[i] + share * values[i+1]
+    end
+    return Case(case.name, case.domain, case.end_time, case.initial, reference, case.boundary)
 end
 
 variation(values) = sum(abs(b - a) for (a, b) in zip(values, Iterators.drop(values, 1)))
