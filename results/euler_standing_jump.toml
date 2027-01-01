@@ -1,0 +1,1311 @@
+[environment]
+blas = ["libopenblas64_.0.3.30.dylib"]
+julia = "1.13.5"
+logical_cores = 8
+memory_GiB = 16
+processor = "Apple M3"
+system = "arm64-apple-darwin27.2.0"
+threads_used = 6
+
+    [environment.packages]
+    CairoMakie = "0.15.17"
+    Dates = "1.11.0"
+    LinearAlgebra = "1.13.0"
+    Pkg = "1.13.0"
+    Printf = "1.11.0"
+    SHA = "1.0.0"
+    ShockCatch = "0.1.0"
+    StaticArrays = "1.9.27"
+    TOML = "1.0.3"
+    Trixi = "0.18.16"
+
+[provenance]
+date = "2027-01-01"
+manifest_hash = "c7a420e9e9c0c4d8352bbb8a95f3999bc75eae56"
+random_seed = "none, the run uses no random numbers"
+script = "validation/euler_comparison.jl"
+script_hash = "331fbbea5709c4e0a966e84df9cefc5eb4626e0c"
+src_hash = "dcc2afd164c24457632dd2e22a3072d75c87625a"
+uncommitted_changes = false
+
+[[series]]
+elements = 50
+flux = "hllc"
+flux_difference = 0.0008886714157992494
+l1_error = 0.06283079803417177
+method = "none"
+p = 1
+
+    [series.left]
+    density = 0.6830324148230549
+    entropy = 1.0008530230320614
+    mach = 0.3953876454139746
+    pressure = 0.5869324830838347
+    velocity = 0.4336711466478397
+
+    [series.right]
+    density = 0.1245711351193778
+    entropy = 0.17688175001729486
+    mach = 7.2543790569544235
+    pressure = 0.009577836453567776
+    velocity = 2.3800674232847325
+[[series]]
+elements = 100
+flux = "hllc"
+flux_difference = 5.6011928872777404e-5
+l1_error = 0.06887746390299054
+method = "none"
+p = 1
+
+    [series.left]
+    density = 0.6829098176256945
+    entropy = 1.0002378100346214
+    mach = 0.39612230979520097
+    pressure = 0.586424310730133
+    velocity = 0.4343277973869507
+
+    [series.right]
+    density = 0.12463961476244159
+    entropy = 0.17725818921584208
+    mach = 7.2435436299039715
+    pressure = 0.009605607697713745
+    velocity = 2.37930146501358
+[[series]]
+elements = 200
+flux = "hllc"
+flux_difference = 1.3843451784080469e-5
+l1_error = 0.07155947393431124
+method = "none"
+p = 1
+
+    [series.left]
+    density = 0.6829808508741231
+    entropy = 1.0000534380133315
+    mach = 0.3961623664940108
+    pressure = 0.5864015983917118
+    velocity = 0.4343407172573545
+
+    [series.right]
+    density = 0.12470436800207413
+    entropy = 0.1776743025195782
+    mach = 7.232461171808087
+    pressure = 0.009635160451894496
+    velocity = 2.3786950640283337
+[[series]]
+elements = 50
+flux = "hllc"
+flux_difference = 0.0004092269543548888
+l1_error = 0.05597013260795095
+method = "none"
+p = 2
+
+    [series.left]
+    density = 0.6439102758492167
+    entropy = 0.999976102613809
+    mach = 0.460185553275489
+    pressure = 0.5399395242682298
+    velocity = 0.4986052882094743
+
+    [series.right]
+    density = 0.15696008654872218
+    entropy = 0.5812018922135707
+    mach = 3.2825624918845553
+    pressure = 0.04349425945912834
+    velocity = 2.0445530150794906
+[[series]]
+elements = 100
+flux = "hllc"
+flux_difference = 9.659016506994724e-6
+l1_error = 0.05373726140947972
+method = "none"
+p = 2
+
+    [series.left]
+    density = 0.6436647974556333
+    entropy = 1.0000059409489326
+    mach = 0.46056591427155913
+    pressure = 0.5396674707603296
+    velocity = 0.49898679510911964
+
+    [series.right]
+    density = 0.1571754098683145
+    entropy = 0.5816296287190961
+    mach = 3.278719331675612
+    pressure = 0.043609887256789125
+    velocity = 2.0434708191976485
+[[series]]
+elements = 200
+flux = "hllc"
+flux_difference = 2.4705949286737826e-7
+l1_error = 0.052908541646810546
+method = "none"
+p = 2
+
+    [series.left]
+    density = 0.6436665441267445
+    entropy = 1.0000007578866115
+    mach = 0.4605672675558964
+    pressure = 0.5396667238818034
+    velocity = 0.49898723896157654
+
+    [series.right]
+    density = 0.15717488824301196
+    entropy = 0.5816336168548236
+    mach = 3.27869854091794
+    pressure = 0.04360998365892565
+    velocity = 2.0434635107608083
+[[series]]
+elements = 50
+flux = "hllc"
+flux_difference = 0.00014690774754630317
+l1_error = 0.05385249248423255
+method = "none"
+p = 3
+
+    [series.left]
+    density = 0.6408412404545782
+    entropy = 1.0000153025160334
+    mach = 0.465358096702937
+    pressure = 0.5363611078095728
+    velocity = 0.5037379909399212
+
+    [series.right]
+    density = 0.15969012257628187
+    entropy = 0.6022567814341719
+    mach = 3.1780207549504147
+    pressure = 0.046171180088903495
+    velocity = 2.021935080336063
+[[series]]
+elements = 100
+flux = "hllc"
+flux_difference = 1.3263634430582124e-5
+l1_error = 0.051854907563252374
+method = "none"
+p = 3
+
+    [series.left]
+    density = 0.6408021596470348
+    entropy = 1.0000017470254223
+    mach = 0.46543967309559225
+    pressure = 0.5363080455364128
+    velocity = 0.5038167353529254
+
+    [series.right]
+    density = 0.15966911582431195
+    entropy = 0.602257358919772
+    mach = 3.178221066989571
+    pressure = 0.046162721426138524
+    velocity = 2.0220102911706963
+[[series]]
+elements = 200
+flux = "hllc"
+flux_difference = 1.1427577164056502e-6
+l1_error = 0.05153417888333238
+method = "none"
+p = 3
+
+    [series.left]
+    density = 0.6408028705172317
+    entropy = 0.9999998421638642
+    mach = 0.46543969754449854
+    pressure = 0.5363078568745684
+    velocity = 0.5038163937488352
+
+    [series.right]
+    density = 0.15966632806920078
+    entropy = 0.6022620250586803
+    mach = 3.1782253735290014
+    pressure = 0.04616195070433961
+    velocity = 2.0220138032611987
+[[series]]
+elements = 50
+flux = "hllc"
+flux_difference = 6.816192606126272e-5
+l1_error = 0.04897091140952729
+method = "none"
+p = 4
+
+    [series.left]
+    density = 0.6323965781341795
+    entropy = 0.9999982745838897
+    mach = 0.4798955739832389
+    pressure = 0.5264832594491405
+    velocity = 0.5180936745022316
+
+    [series.right]
+    density = 0.16711395808511118
+    entropy = 0.6578304114252346
+    mach = 2.9221675789871195
+    pressure = 0.05374421981792111
+    velocity = 1.960779033868902
+[[series]]
+elements = 100
+flux = "hllc"
+flux_difference = 5.954948048861812e-7
+l1_error = 0.047574998897303544
+method = "none"
+p = 4
+
+    [series.left]
+    density = 0.6323681668782798
+    entropy = 0.9999990898415705
+    mach = 0.4799432422329305
+    pressure = 0.5264505747967352
+    velocity = 0.5181406924409591
+
+    [series.right]
+    density = 0.1670972066963253
+    entropy = 0.6578039649593974
+    mach = 2.922413216002636
+    pressure = 0.053734517419840956
+    velocity = 1.9608651252953027
+[[series]]
+elements = 200
+flux = "hllc"
+flux_difference = 2.9708366535172187e-7
+l1_error = 0.04708759147423322
+method = "none"
+p = 4
+
+    [series.left]
+    density = 0.6323677989441433
+    entropy = 1.0000000301492524
+    mach = 0.47994304426583917
+    pressure = 0.5264506409917958
+    velocity = 0.518140662029547
+
+    [series.right]
+    density = 0.1670973633210609
+    entropy = 0.6578035554108579
+    mach = 2.922412728642654
+    pressure = 0.053734554478261885
+    velocity = 1.9608645554662039
+[[series]]
+elements = 50
+flux = "hllc"
+flux_difference = 1.31034303855724e-5
+l1_error = 0.04782293388857713
+method = "none"
+p = 5
+
+    [series.left]
+    density = 0.632060814951261
+    entropy = 1.0000079115719767
+    mach = 0.48046662498520093
+    pressure = 0.5260970292267132
+    velocity = 0.5186575861509513
+
+    [series.right]
+    density = 0.16737156856644
+    entropy = 0.6596948721209178
+    mach = 2.9140254694475876
+    pressure = 0.05401289670069752
+    velocity = 1.9586879546091365
+[[series]]
+elements = 100
+flux = "hllc"
+flux_difference = 5.969949212553016e-7
+l1_error = 0.047232007343711795
+method = "none"
+p = 5
+
+    [series.left]
+    density = 0.6320428347764092
+    entropy = 1.0000004592220342
+    mach = 0.4805055724551624
+    pressure = 0.5260721567077741
+    velocity = 0.5186947455909847
+
+    [series.right]
+    density = 0.16738544132001051
+    entropy = 0.6597925869639095
+    mach = 2.913592325476355
+    pressure = 0.054027165867211666
+    velocity = 1.9585743138545808
+[[series]]
+elements = 200
+flux = "hllc"
+flux_difference = 6.479656119235859e-7
+l1_error = 0.046793464057513834
+method = "none"
+p = 5
+
+    [series.left]
+    density = 0.6320430690890896
+    entropy = 1.0000007226882257
+    mach = 0.4805060082831539
+    pressure = 0.5260725683477397
+    velocity = 0.5186953228450234
+
+    [series.right]
+    density = 0.16738671616879
+    entropy = 0.659791754451164
+    mach = 2.9135801748283665
+    pressure = 0.05402767377489034
+    velocity = 1.9585678936828501
+[[series]]
+elements = 50
+flux = "rusanov"
+flux_difference = 0.019244718386447455
+l1_error = 0.025442868610046493
+method = "none"
+p = 1
+
+    [series.left]
+    density = 0.5405797126193417
+    entropy = 0.9974723243946639
+    mach = 0.6574517166968117
+    pressure = 0.4216037790141999
+    velocity = 0.6869897502443795
+
+    [series.right]
+    density = 0.30616531160497085
+    entropy = 0.9633009649300112
+    mach = 1.3797353805020127
+    pressure = 0.18369628466346297
+    velocity = 1.2645383745684449
+[[series]]
+elements = 100
+flux = "rusanov"
+flux_difference = 0.023004895155224817
+l1_error = 0.021098967931345122
+method = "none"
+p = 1
+
+    [series.left]
+    density = 0.547811523650084
+    entropy = 1.0019719926258621
+    mach = 0.6375710396389999
+    pressure = 0.43145868096266665
+    velocity = 0.6694938988101268
+
+    [series.right]
+    density = 0.24694601552907916
+    entropy = 0.9897412999176662
+    mach = 1.618292620848496
+    pressure = 0.1396897452660482
+    velocity = 1.4401320734351626
+[[series]]
+elements = 200
+flux = "rusanov"
+flux_difference = 0.0021909629101021515
+l1_error = 0.018303639731046536
+method = "none"
+p = 1
+
+    [series.left]
+    density = 0.5433995632392514
+    entropy = 0.9999692314082971
+    mach = 0.6487174854372763
+    pressure = 0.4257489996292794
+    velocity = 0.6794176071101978
+
+    [series.right]
+    density = 0.2547593447289626
+    entropy = 0.9462414638850991
+    mach = 1.655099474918361
+    pressure = 0.13950319272078576
+    velocity = 1.449155971414288
+[[series]]
+elements = 50
+flux = "rusanov"
+flux_difference = 0.00850536140961322
+l1_error = 0.05188182261308283
+method = "none"
+p = 2
+
+    [series.left]
+    density = 0.6408105922381895
+    entropy = 0.9975680554345042
+    mach = 0.4677025655577988
+    pressure = 0.5350126959273893
+    velocity = 0.5056511195876014
+
+    [series.right]
+    density = 0.15677928193235133
+    entropy = 0.6200732886401732
+    mach = 3.1513513303142564
+    pressure = 0.04632838517967256
+    velocity = 2.0269362379660425
+[[series]]
+elements = 100
+flux = "rusanov"
+flux_difference = 0.0014393377482786343
+l1_error = 0.05138027311071261
+method = "none"
+p = 2
+
+    [series.left]
+    density = 0.6406327919703922
+    entropy = 0.9996654854295582
+    mach = 0.4660482603992853
+    pressure = 0.5359293342718293
+    velocity = 0.5043640123815085
+
+    [series.right]
+    density = 0.16024192977544405
+    entropy = 0.6037798156524183
+    mach = 3.1678941080617955
+    pressure = 0.04651202239567912
+    velocity = 2.019431854533053
+[[series]]
+elements = 200
+flux = "rusanov"
+flux_difference = 6.244331040073812e-5
+l1_error = 0.0508747885723371
+method = "none"
+p = 2
+
+    [series.left]
+    density = 0.6405205189018188
+    entropy = 0.9999965245091158
+    mach = 0.46592485052956434
+    pressure = 0.5359752754536832
+    velocity = 0.5042962597024864
+
+    [series.right]
+    density = 0.15989564785876118
+    entropy = 0.6042814462146199
+    mach = 3.16876821266729
+    pressure = 0.046409892251697726
+    velocity = 2.019953859348403
+[[series]]
+elements = 50
+flux = "rusanov"
+flux_difference = 0.005007628012463613
+l1_error = 0.03919369351326556
+method = "none"
+p = 3
+
+    [series.left]
+    density = 0.59206975470016
+    entropy = 1.0025342475582553
+    mach = 0.5500327530859466
+    pressure = 0.48130596499261563
+    velocity = 0.5867819597061747
+
+    [series.right]
+    density = 0.20817533111208267
+    entropy = 0.8456300899119165
+    mach = 2.121068618436628
+    pressure = 0.09396830599775971
+    velocity = 1.6861445503019667
+[[series]]
+elements = 100
+flux = "rusanov"
+flux_difference = 0.002930695046327211
+l1_error = 0.03361512876932554
+method = "none"
+p = 3
+
+    [series.left]
+    density = 0.5895378590736343
+    entropy = 1.0000636268851602
+    mach = 0.5572889134353681
+    pressure = 0.47724788436960947
+    velocity = 0.5932811872055791
+
+    [series.right]
+    density = 0.20815759196771158
+    entropy = 0.8469561558976044
+    mach = 2.120828361301819
+    pressure = 0.0941044338402339
+    velocity = 1.687246188800325
+[[series]]
+elements = 200
+flux = "rusanov"
+flux_difference = 0.00011081002315213101
+l1_error = 0.03108442946339945
+method = "none"
+p = 3
+
+    [series.left]
+    density = 0.5897177896315253
+    entropy = 1.0000089679715967
+    mach = 0.557000233238211
+    pressure = 0.4774257240389717
+    velocity = 0.5929938483157965
+
+    [series.right]
+    density = 0.20661454836884793
+    entropy = 0.8472683808098647
+    mach = 2.129705950335595
+    pressure = 0.09316359888581703
+    velocity = 1.6921012310856087
+[[series]]
+elements = 50
+flux = "rusanov"
+flux_difference = 0.007996549444856168
+l1_error = 0.06504673409534786
+method = "none"
+p = 4
+
+    [series.left]
+    density = 0.6724960148478566
+    entropy = 0.9971793225622718
+    mach = 0.41550268606562757
+    pressure = 0.5721881581921101
+    velocity = 0.45348448035548794
+
+    [series.right]
+    density = 0.13472407671833794
+    entropy = 0.30623349628608115
+    mach = 5.196250485371494
+    pressure = 0.01850444206995478
+    velocity = 2.278607305752164
+[[series]]
+elements = 100
+flux = "rusanov"
+flux_difference = 0.004386601544573189
+l1_error = 0.06761025510670725
+method = "none"
+p = 4
+
+    [series.left]
+    density = 0.6741764985210582
+    entropy = 0.9997943166498033
+    mach = 0.41041762177332614
+    pressure = 0.5756966688031366
+    velocity = 0.44874546325567777
+
+    [series.right]
+    density = 0.13052838916336237
+    entropy = 0.2905869716764253
+    mach = 5.4212823828894114
+    pressure = 0.016798213970523366
+    velocity = 2.3011509716734784
+[[series]]
+elements = 200
+flux = "rusanov"
+flux_difference = 0.0008645650948883443
+l1_error = 0.06857729836430325
+method = "none"
+p = 4
+
+    [series.left]
+    density = 0.6741621973785783
+    entropy = 1.0000359027230488
+    mach = 0.41021445287164
+    pressure = 0.5758186766951892
+    velocity = 0.44857560417248404
+
+    [series.right]
+    density = 0.1319478979015349
+    entropy = 0.2921572543016544
+    mach = 5.380728085873552
+    pressure = 0.017146683849669483
+    velocity = 2.295059217621186
+[[series]]
+elements = 50
+flux = "rusanov"
+flux_difference = 0.0028973890049378585
+l1_error = 0.0765427327307562
+method = "none"
+p = 5
+
+    [series.left]
+    density = 0.690531708146094
+    entropy = 0.9986892194254188
+    mach = 0.3855001139988252
+    pressure = 0.5946856206796491
+    velocity = 0.42329236457450464
+
+    [series.right]
+    density = 0.11954537351998418
+    entropy = 0.073991150137924
+    mach = 11.634429301812588
+    pressure = 0.0037820360205352167
+    velocity = 2.448530659716764
+[[series]]
+elements = 100
+flux = "rusanov"
+flux_difference = 0.009866948449714637
+l1_error = 0.07736245368576342
+method = "none"
+p = 5
+
+    [series.left]
+    density = 0.6896844074949546
+    entropy = 0.9998288007791636
+    mach = 0.3858273450078896
+    pressure = 0.5943417151930851
+    velocity = 0.4237892393965402
+
+    [series.right]
+    density = 0.12186327443718643
+    entropy = 0.08273292532069304
+    mach = 10.900010761957557
+    pressure = 0.004344105474229164
+    velocity = 2.4350321720722174
+[[series]]
+elements = 200
+flux = "rusanov"
+flux_difference = 0.0031516655807734013
+l1_error = 0.07869541504831355
+method = "none"
+p = 5
+
+    [series.left]
+    density = 0.6896086874744
+    entropy = 1.0000080003956973
+    mach = 0.3857831882625376
+    pressure = 0.594356871502169
+    velocity = 0.4237694042297836
+
+    [series.right]
+    density = 0.1203304854045794
+    entropy = 0.0810469114215328
+    mach = 11.06693123463536
+    pressure = 0.00418082900382517
+    velocity = 2.440813504942089
+[[series]]
+elements = 50
+flux = "hllc"
+flux_difference = 0.01942989782764739
+l1_error = 0.014783999949432164
+method = "blending"
+p = 1
+
+    [series.left]
+    density = 0.4904310233364715
+    entropy = 1.0032925119223384
+    mach = 0.7621220467756792
+    pressure = 0.37002978165390826
+    velocity = 0.7832815831834556
+
+    [series.right]
+    density = 0.4227647145427871
+    entropy = 1.007786494956624
+    mach = 0.9309799570482913
+    pressure = 0.3019303424161229
+    velocity = 0.9309114297832761
+[[series]]
+elements = 100
+flux = "hllc"
+flux_difference = 0.008634524453514678
+l1_error = 0.007986398587033703
+method = "blending"
+p = 1
+
+    [series.left]
+    density = 0.46421838234913904
+    entropy = 1.0003740723413923
+    mach = 0.8289470706206432
+    pressure = 0.3416439186638991
+    velocity = 0.8414271078326169
+
+    [series.right]
+    density = 0.42572653943117655
+    entropy = 0.9998088369994674
+    mach = 0.9315333275305998
+    pressure = 0.30248231308853885
+    velocity = 0.9290670238200169
+[[series]]
+elements = 200
+flux = "hllc"
+flux_difference = 0.007031203315266026
+l1_error = 0.004462666049530771
+method = "blending"
+p = 1
+
+    [series.left]
+    density = 0.4599054749720458
+    entropy = 1.0000788095942665
+    mach = 0.8402191674675434
+    pressure = 0.33710891422261413
+    velocity = 0.851152601791171
+
+    [series.right]
+    density = 0.42611575088905385
+    entropy = 0.9999995651757969
+    mach = 0.930162913511035
+    pressure = 0.3029273139177927
+    velocity = 0.9279583002849543
+[[series]]
+elements = 50
+flux = "hllc"
+flux_difference = 0.01803384600826935
+l1_error = 0.01488967189996648
+method = "blending"
+p = 2
+
+    [series.left]
+    density = 0.48634368250850235
+    entropy = 1.008559813014991
+    mach = 0.7660955620175545
+    pressure = 0.36763957020884985
+    velocity = 0.7881092952245315
+
+    [series.right]
+    density = 0.42151524679060137
+    entropy = 1.0117424909088018
+    mach = 0.9297158897530594
+    pressure = 0.3018621030094183
+    velocity = 0.9309190634486453
+[[series]]
+elements = 100
+flux = "hllc"
+flux_difference = 0.00801837368228386
+l1_error = 0.007856413952305588
+method = "blending"
+p = 2
+
+    [series.left]
+    density = 0.4632410065171347
+    entropy = 1.00080498995085
+    mach = 0.830968668356426
+    pressure = 0.34078404789992367
+    velocity = 0.8433052367526276
+
+    [series.right]
+    density = 0.4241537512595948
+    entropy = 1.0052218016196264
+    mach = 0.9297451668752358
+    pressure = 0.30254817417169005
+    velocity = 0.9291023516265755
+[[series]]
+elements = 200
+flux = "hllc"
+flux_difference = 0.006860656214097678
+l1_error = 0.003992710138011071
+method = "blending"
+p = 2
+
+    [series.left]
+    density = 0.45948555262442686
+    entropy = 1.000020055206197
+    mach = 0.8413526470292885
+    pressure = 0.33665829115994444
+    velocity = 0.8521201012137695
+
+    [series.right]
+    density = 0.42607904594496426
+    entropy = 1.0000127479509184
+    mach = 0.9302211602013262
+    pressure = 0.3028947763311572
+    velocity = 0.9280065375883717
+[[series]]
+elements = 50
+flux = "hllc"
+flux_difference = 0.008395727128908825
+l1_error = 0.006307500025649393
+method = "blending"
+p = 3
+
+    [series.left]
+    density = 0.46356487289096554
+    entropy = 1.000333503106512
+    mach = 0.8305603284949458
+    pressure = 0.3409569454152897
+    velocity = 0.842810062743485
+
+    [series.right]
+    density = 0.42554102316005443
+    entropy = 1.0000360322510333
+    mach = 0.9316913738320124
+    pressure = 0.3023664876924487
+    velocity = 0.9292492157418051
+[[series]]
+elements = 100
+flux = "hllc"
+flux_difference = 0.0042882471516587205
+l1_error = 0.0031501250183920463
+method = "blending"
+p = 3
+
+    [series.left]
+    density = 0.4496678281027622
+    entropy = 1.0000869452274768
+    mach = 0.866540588630754
+    pressure = 0.3266527370622736
+    velocity = 0.873876720304956
+
+    [series.right]
+    density = 0.4261683633522145
+    entropy = 0.9999963974347781
+    mach = 0.9299916434300942
+    pressure = 0.3029787188105051
+    velocity = 0.9278088762346162
+[[series]]
+elements = 200
+flux = "hllc"
+flux_difference = 0.004953458955945454
+l1_error = 0.0015889744355393857
+method = "blending"
+p = 3
+
+    [series.left]
+    density = 0.45257634961311166
+    entropy = 1.0000211438762419
+    mach = 0.859078414125307
+    pressure = 0.3295928485129404
+    velocity = 0.8674406833890994
+
+    [series.right]
+    density = 0.4262541964821937
+    entropy = 1.0000013436505053
+    mach = 0.9297468913117476
+    pressure = 0.3030656519656341
+    velocity = 0.9276043531596517
+[[series]]
+elements = 50
+flux = "hllc"
+flux_difference = 0.007602368344859301
+l1_error = 0.0039922265855125314
+method = "blending"
+p = 4
+
+    [series.left]
+    density = 0.46138181700723324
+    entropy = 1.0002974645461298
+    mach = 0.8361314423620673
+    pressure = 0.3386989365563445
+    velocity = 0.8476474347515177
+
+    [series.right]
+    density = 0.42588519461702945
+    entropy = 1.000131968142196
+    mach = 0.9306022786203297
+    pressure = 0.302737952197976
+    velocity = 0.9283575902990076
+[[series]]
+elements = 100
+flux = "hllc"
+flux_difference = 0.0041836415031882325
+l1_error = 0.0020048967120713905
+method = "blending"
+p = 4
+
+    [series.left]
+    density = 0.4493514438046626
+    entropy = 1.0000708941903302
+    mach = 0.8673885940621098
+    pressure = 0.32632578085847214
+    velocity = 0.8746017601840567
+
+    [series.right]
+    density = 0.4261931930017216
+    entropy = 1.00008615770468
+    mach = 0.9298132141301744
+    pressure = 0.30303063009813425
+    velocity = 0.9276833065957222
+[[series]]
+elements = 200
+flux = "hllc"
+flux_difference = 0.004876385895807737
+l1_error = 0.0010180205875520798
+method = "blending"
+p = 4
+
+    [series.left]
+    density = 0.4523088164883281
+    entropy = 1.000018938300318
+    mach = 0.859774202023157
+    pressure = 0.32931938763131585
+    velocity = 0.8680396248208745
+
+    [series.right]
+    density = 0.42631329569466153
+    entropy = 1.0000023785659633
+    mach = 0.9295806907638482
+    pressure = 0.3031247944507478
+    velocity = 0.9274647315712603
+[[series]]
+elements = 50
+flux = "hllc"
+flux_difference = 0.006498112007807524
+l1_error = 0.002862139837258709
+method = "blending"
+p = 5
+
+    [series.left]
+    density = 0.45738898241309534
+    entropy = 1.0003433960852197
+    mach = 0.8462146016148089
+    pressure = 0.33461783747265555
+    velocity = 0.8563991494177912
+
+    [series.right]
+    density = 0.4260234501959423
+    entropy = 1.0000087538582636
+    mach = 0.9303797713146
+    pressure = 0.3028382368766105
+    velocity = 0.928138694502294
+[[series]]
+elements = 100
+flux = "hllc"
+flux_difference = 0.003613926345094625
+l1_error = 0.0014720003545372004
+method = "blending"
+p = 5
+
+    [series.left]
+    density = 0.4468698574580777
+    entropy = 1.0000826297295349
+    mach = 0.8738732439407095
+    pressure = 0.3238093389520847
+    velocity = 0.8801701069227532
+
+    [series.right]
+    density = 0.4263308605558495
+    entropy = 1.000005445692205
+    mach = 0.9295281825520322
+    pressure = 0.3031432093563815
+    velocity = 0.927421407213494
+[[series]]
+elements = 200
+flux = "hllc"
+flux_difference = 0.0046025043264611544
+l1_error = 0.0008317131087989501
+method = "blending"
+p = 5
+
+    [series.left]
+    density = 0.4511887185408982
+    entropy = 1.0000204752554285
+    mach = 0.8626785139121799
+    pressure = 0.32817872023123157
+    velocity = 0.8705407232017169
+
+    [series.right]
+    density = 0.42626118613332165
+    entropy = 1.0000023286659114
+    mach = 0.9297255745570646
+    pressure = 0.3030729079931393
+    velocity = 0.9275865844237228
+[[series]]
+elements = 50
+flux = "rusanov"
+flux_difference = 0.0292233340412197
+l1_error = 0.019395173268293736
+method = "blending"
+p = 1
+
+    [series.left]
+    density = 0.5130734289945207
+    entropy = 1.0046667495898745
+    mach = 0.7089493565488357
+    pressure = 0.3947056678259542
+    velocity = 0.7357430187097599
+
+    [series.right]
+    density = 0.43572988879042307
+    entropy = 1.0146590960109199
+    mach = 0.8876842666066902
+    pressure = 0.3171205929152724
+    velocity = 0.8960372965716537
+[[series]]
+elements = 100
+flux = "rusanov"
+flux_difference = 0.014579826719952067
+l1_error = 0.010026614563722678
+method = "blending"
+p = 1
+
+    [series.left]
+    density = 0.4810006295146998
+    entropy = 1.0002365611053183
+    mach = 0.7879003333736183
+    pressure = 0.35901006774409727
+    velocity = 0.8054077301076897
+
+    [series.right]
+    density = 0.42542551984929505
+    entropy = 1.0003702275120145
+    mach = 0.9317197800394129
+    pressure = 0.30235260275371695
+    velocity = 0.9293823488964655
+[[series]]
+elements = 200
+flux = "rusanov"
+flux_difference = 0.010029389582597104
+l1_error = 0.005396616869036221
+method = "blending"
+p = 1
+
+    [series.left]
+    density = 0.46939983888366654
+    entropy = 1.0000420844532258
+    mach = 0.8164474662988056
+    pressure = 0.3468793025682087
+    velocity = 0.830443306614535
+
+    [series.right]
+    density = 0.42623429949058556
+    entropy = 0.9999621096723121
+    mach = 0.9298736340732537
+    pressure = 0.303033957077611
+    velocity = 0.9277039433666885
+[[series]]
+elements = 50
+flux = "rusanov"
+flux_difference = 0.027629241268085327
+l1_error = 0.018172691197406804
+method = "blending"
+p = 2
+
+    [series.left]
+    density = 0.5078666209578347
+    entropy = 1.0107413491442707
+    mach = 0.7140914682770584
+    pressure = 0.3914619644668259
+    velocity = 0.7418016801327992
+
+    [series.right]
+    density = 0.4316546004174754
+    entropy = 1.018092419315546
+    mach = 0.8944653581716127
+    pressure = 0.31403505283827404
+    velocity = 0.9027103458043456
+[[series]]
+elements = 100
+flux = "rusanov"
+flux_difference = 0.013524396040300401
+l1_error = 0.009696329899665228
+method = "blending"
+p = 2
+
+    [series.left]
+    density = 0.4788917751561127
+    entropy = 1.0007166410290387
+    mach = 0.7924592645145783
+    pressure = 0.356979643313761
+    velocity = 0.8095506044919177
+
+    [series.right]
+    density = 0.4241016671778498
+    entropy = 1.0050279267298667
+    mach = 0.9300799846815985
+    pressure = 0.30243782160191074
+    velocity = 0.9293244793906916
+[[series]]
+elements = 200
+flux = "rusanov"
+flux_difference = 0.009626062277720695
+l1_error = 0.004937467372547153
+method = "blending"
+p = 2
+
+    [series.left]
+    density = 0.4682918216608215
+    entropy = 1.000016102478343
+    mach = 0.8192218801279105
+    pressure = 0.3457245306483607
+    velocity = 0.8328607049098067
+
+    [series.right]
+    density = 0.426043191843238
+    entropy = 1.000034976689015
+    mach = 0.9302912905536513
+    pressure = 0.3028658254356107
+    velocity = 0.9280711957430426
+[[series]]
+elements = 50
+flux = "rusanov"
+flux_difference = 0.011262480818888004
+l1_error = 0.007341909140237851
+method = "blending"
+p = 3
+
+    [series.left]
+    density = 0.4726990627648935
+    entropy = 1.0002410092629852
+    mach = 0.8080242908692151
+    pressure = 0.3503670802989434
+    velocity = 0.8231096835718403
+
+    [series.right]
+    density = 0.4258412501910049
+    entropy = 1.000262782573484
+    mach = 0.9305645757719928
+    pressure = 0.3027338119613239
+    velocity = 0.9283615276724745
+[[series]]
+elements = 100
+flux = "rusanov"
+flux_difference = 0.006373657594825721
+l1_error = 0.003681320382019994
+method = "blending"
+p = 3
+
+    [series.left]
+    density = 0.4577851579705083
+    entropy = 1.0000555643110642
+    mach = 0.8456332871804891
+    pressure = 0.33492727961857316
+    velocity = 0.8558358897433828
+
+    [series.right]
+    density = 0.4261922723710384
+    entropy = 0.9999929295018447
+    mach = 0.9299204532843403
+    pressure = 0.3030014651989749
+    velocity = 0.9277466538954745
+[[series]]
+elements = 200
+flux = "rusanov"
+flux_difference = 0.006091668720027296
+l1_error = 0.001858820767795993
+method = "blending"
+p = 3
+
+    [series.left]
+    density = 0.45681516441576053
+    entropy = 1.0000167726051965
+    mach = 0.8481709810257592
+    pressure = 0.33392120689928
+    velocity = 0.8580234788595841
+
+    [series.right]
+    density = 0.4260946448733872
+    entropy = 1.0000131709379996
+    mach = 0.9301734183749075
+    pressure = 0.30291042931292744
+    velocity = 0.9279659001711302
+[[series]]
+elements = 50
+flux = "rusanov"
+flux_difference = 0.0071520990528087846
+l1_error = 0.0038002793799683525
+method = "blending"
+p = 4
+
+    [series.left]
+    density = 0.45985992676492493
+    entropy = 1.0002445011404246
+    mach = 0.8400928798232673
+    pressure = 0.3371180177794421
+    velocity = 0.8510783072842744
+
+    [series.right]
+    density = 0.42608118829206776
+    entropy = 0.9995810640878902
+    mach = 0.9307234245337063
+    pressure = 0.30276615445105737
+    velocity = 0.9283081097159674
+[[series]]
+elements = 100
+flux = "rusanov"
+flux_difference = 0.0042426848540966485
+l1_error = 0.0019168491473097824
+method = "blending"
+p = 4
+
+    [series.left]
+    density = 0.4495195659954363
+    entropy = 1.0001347423577354
+    mach = 0.8668840819843081
+    pressure = 0.32651756839876034
+    velocity = 0.8741863544543546
+
+    [series.right]
+    density = 0.42636580379228495
+    entropy = 0.9998266993827797
+    mach = 0.9296412212053373
+    pressure = 0.30312380329227323
+    velocity = 0.927466492542295
+[[series]]
+elements = 200
+flux = "rusanov"
+flux_difference = 0.00483019076016375
+l1_error = 0.0009796951648942485
+method = "blending"
+p = 4
+
+    [series.left]
+    density = 0.45208858666625057
+    entropy = 1.0000201374197701
+    mach = 0.8603444951136446
+    pressure = 0.3290953195846264
+    velocity = 0.8685313186393518
+
+    [series.right]
+    density = 0.42621053475865167
+    entropy = 1.000020405210473
+    mach = 0.9298458428293763
+    pressure = 0.30302796819943567
+    velocity = 0.9276929122247302
+[[series]]
+elements = 50
+flux = "rusanov"
+flux_difference = 0.006935242100425327
+l1_error = 0.002932324853208966
+method = "blending"
+p = 5
+
+    [series.left]
+    density = 0.4590619479929401
+    entropy = 1.0004065822930608
+    mach = 0.8418994861750441
+    pressure = 0.3363538118958047
+    velocity = 0.8526814040133395
+
+    [series.right]
+    density = 0.42607773378516084
+    entropy = 1.0001176438191846
+    mach = 0.9301037895655967
+    pressure = 0.3029252422811106
+    velocity = 0.9279375388313806
+[[series]]
+elements = 100
+flux = "rusanov"
+flux_difference = 0.003988432510376796
+l1_error = 0.0014357170464693234
+method = "blending"
+p = 5
+
+    [series.left]
+    density = 0.448556558299254
+    entropy = 1.0000192130262957
+    mach = 0.8695293030575922
+    pressure = 0.3255010839861856
+    velocity = 0.8764272137694318
+
+    [series.right]
+    density = 0.4263213029429436
+    entropy = 0.9999638822229422
+    mach = 0.929604181208463
+    pressure = 0.30312109584228486
+    velocity = 0.9274737999892756
+[[series]]
+elements = 200
+flux = "rusanov"
+flux_difference = 0.004741478430627685
+l1_error = 0.0007644366084871038
+method = "blending"
+p = 5
+
+    [series.left]
+    density = 0.4517515105259918
+    entropy = 1.000021275417125
+    mach = 0.8612167959766254
+    pressure = 0.32875222320204883
+    velocity = 0.869282729748515
+
+    [series.right]
+    density = 0.426287787003836
+    entropy = 0.999988790758758
+    mach = 0.929668065885295
+    pressure = 0.30309528361356897
+    velocity = 0.9275345057942022
+
+[settings]
+case = "Sod"
+entropy = "pressure over density^gamma, constant along the path of the gas except in a shock, where it grows"
+flux_difference = "largest component of the difference of the fluxes on both sides, over the largest component on the left"
+fraction_of_limit = 0.5
+growth_limit = 100.0
+positions = [0.475, 0.535]
+positivity_limiter = true
+volume_form = "weak"
+
+    [settings.parameters.blending]
+    largest_share = 0.7
+
+    [settings.parameters.limiter]
+    tvb_constant = 2.0
+
+    [settings.parameters.viscosity]
+    half_width = 0.5
+    offset = -2.0
+    strength = 0.35

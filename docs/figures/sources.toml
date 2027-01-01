@@ -1,11 +1,15 @@
 ["burgers_convergence.png"]
 results = "burgers_convergence.toml"
-sha256 = "114a46e57c55ea42e16683119364e9637bb824013d184e855703c2e74cb3e99e"
+sha256 = "73cfbbd7b61a3625ee7550754983e17ef3bf7b8d3f6fa6df8dd48358ccbffa90"
 
 ["burgers_shock_capturing.png"]
 results = "burgers_shock_capturing_profiles.toml"
-sha256 = "515694683f2ee9fbb030e828150b96d9edfaac175f37bedfbc334fc5e9e84422"
+sha256 = "d5ecf242bb563112c7417d9dacdf5fa77b63e20e7cda4527cdbd029eaead1196"
 
 ["burgers_unstabilised.png"]
 results = "burgers_profiles.toml"
-sha256 = "8a2b5f5a28dfe98aac805f3e779a82c00ea9479cdbc9278651e16be46fb67cb0"
+sha256 = "0a486f8a253f1710bad13cc0ab38fd3628d35bfd6f72da4f0ee16fb5b5645776"
+
+["euler_shock_capturing.png"]
+results = "euler_profiles.toml"
+sha256 = "e8a6049d9b1623503550125a5ab4d884deaa661bcac4939a7e38f494b6a560cd"

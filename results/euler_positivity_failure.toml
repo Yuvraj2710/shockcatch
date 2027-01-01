@@ -1,0 +1,52 @@
+[environment]
+blas = ["libopenblas64_.0.3.30.dylib"]
+julia = "1.13.5"
+logical_cores = 8
+memory_GiB = 16
+processor = "Apple M3"
+system = "arm64-apple-darwin27.2.0"
+threads_used = 1
+
+    [environment.packages]
+    CairoMakie = "0.15.17"
+    Dates = "1.11.0"
+    LinearAlgebra = "1.13.0"
+    Pkg = "1.13.0"
+    Printf = "1.11.0"
+    SHA = "1.0.0"
+    ShockCatch = "0.1.0"
+    StaticArrays = "1.9.27"
+    TOML = "1.0.3"
+    Trixi = "0.18.16"
+
+[provenance]
+date = "2027-01-01"
+manifest_hash = "c7a420e9e9c0c4d8352bbb8a95f3999bc75eae56"
+random_seed = "none, the run uses no random numbers"
+script = "validation/euler_positivity_failure.jl"
+script_hash = "f1e65229e075e1771dcc500c6df354644a822a4f"
+src_hash = "dcc2afd164c24457632dd2e22a3072d75c87625a"
+uncommitted_changes = false
+
+[[series]]
+inadmissible_means = 0
+largest_speed = 89.10482819649675
+stage = 1
+step_over_allowed = 1.0
+[[series]]
+inadmissible_means = 1
+largest_speed = 101161.14021028463
+stage = 2
+step_over_allowed = 1135.3048118470183
+
+[settings]
+case = "Lax"
+elements = 200
+end_time = 0.09366498935261862
+flux = "rusanov"
+inadmissible_means = "elements whose mean has a negative density or pressure after the stage"
+largest_speed = "of the state at the start of the stage"
+method = "none"
+p = 5
+step_over_allowed = "time step over the largest one covered by the theorem for that speed"
+steps = 4040

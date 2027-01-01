@@ -1,0 +1,281 @@
+[environment]
+blas = ["libopenblas64_.0.3.30.dylib"]
+julia = "1.13.5"
+logical_cores = 8
+memory_GiB = 16
+processor = "Apple M3"
+system = "arm64-apple-darwin27.2.0"
+threads_used = 6
+
+    [environment.packages]
+    CairoMakie = "0.15.17"
+    Dates = "1.11.0"
+    LinearAlgebra = "1.13.0"
+    Pkg = "1.13.0"
+    Printf = "1.11.0"
+    SHA = "1.0.0"
+    ShockCatch = "0.1.0"
+    StaticArrays = "1.9.27"
+    TOML = "1.0.3"
+    Trixi = "0.18.16"
+
+[provenance]
+date = "2027-01-01"
+manifest_hash = "c7a420e9e9c0c4d8352bbb8a95f3999bc75eae56"
+random_seed = "none, the run uses no random numbers"
+script = "validation/euler_comparison.jl"
+script_hash = "331fbbea5709c4e0a966e84df9cefc5eb4626e0c"
+src_hash = "dcc2afd164c24457632dd2e22a3072d75c87625a"
+uncommitted_changes = false
+
+[[series]]
+corrections = 0
+density_jump = 0.007132667617689048
+excess_variation = 0.7057260029436058
+l1_error = 2.1400171731436334e-5
+method = "none"
+overshoot = 0.12191632363868271
+pressure_ratio = 1.01
+[[series]]
+corrections = 0
+density_jump = 0.007132667617689048
+excess_variation = 0.08221593938551539
+l1_error = 5.357579455498725e-5
+method = "limiter"
+overshoot = 0.018705079704231208
+pressure_ratio = 1.01
+[[series]]
+corrections = 0
+density_jump = 0.007132667617689048
+excess_variation = 0.7057260029436058
+l1_error = 2.1400171731436334e-5
+method = "viscosity"
+overshoot = 0.12191632363868271
+pressure_ratio = 1.01
+[[series]]
+corrections = 0
+density_jump = 0.007132667617689048
+excess_variation = 0.7057260029436058
+l1_error = 2.1400171731436334e-5
+method = "blending"
+overshoot = 0.12191632363868271
+pressure_ratio = 1.01
+[[series]]
+corrections = 0
+density_jump = 0.021337126600284417
+excess_variation = 1.061869089829605
+l1_error = 6.669434803595575e-5
+method = "none"
+overshoot = 0.16755854789683405
+pressure_ratio = 1.03
+[[series]]
+corrections = 0
+density_jump = 0.021337126600284417
+excess_variation = 0.10454170266516222
+l1_error = 0.00015871864858852853
+method = "limiter"
+overshoot = 0.0058302040952378795
+pressure_ratio = 1.03
+[[series]]
+corrections = 0
+density_jump = 0.021337126600284417
+excess_variation = 1.061869089829605
+l1_error = 6.669434803595575e-5
+method = "viscosity"
+overshoot = 0.16755854789683405
+pressure_ratio = 1.03
+[[series]]
+corrections = 0
+density_jump = 0.021337126600284417
+excess_variation = 1.061869089829605
+l1_error = 6.669434803595575e-5
+method = "blending"
+overshoot = 0.16755854789683405
+pressure_ratio = 1.03
+[[series]]
+corrections = 0
+density_jump = 0.07042253521126773
+excess_variation = 1.5636383892235275
+l1_error = 0.0002140464318018764
+method = "none"
+overshoot = 0.15597994654500857
+pressure_ratio = 1.1
+[[series]]
+corrections = 0
+density_jump = 0.07042253521126773
+excess_variation = 0.24086139073591864
+l1_error = 0.00048242022962591844
+method = "limiter"
+overshoot = 0.0009397900336993265
+pressure_ratio = 1.1
+[[series]]
+corrections = 0
+density_jump = 0.07042253521126773
+excess_variation = 1.563672339795629
+l1_error = 0.0002140560616899284
+method = "viscosity"
+overshoot = 0.15600450977999267
+pressure_ratio = 1.1
+[[series]]
+corrections = 0
+density_jump = 0.07042253521126773
+excess_variation = 1.5325298500910738
+l1_error = 0.00021170451952866098
+method = "blending"
+overshoot = 0.1542590159003171
+pressure_ratio = 1.1
+[[series]]
+corrections = 0
+density_jump = 0.20547945205479445
+excess_variation = 1.7304861517809653
+l1_error = 0.0005545383199388869
+method = "none"
+overshoot = 0.14610184192207779
+pressure_ratio = 1.3
+[[series]]
+corrections = 0
+density_jump = 0.20547945205479445
+excess_variation = 0.15906325232662596
+l1_error = 0.0012319016857489096
+method = "limiter"
+overshoot = 0.0010481824795782887
+pressure_ratio = 1.3
+[[series]]
+corrections = 0
+density_jump = 0.20547945205479445
+excess_variation = 0.9227942629821793
+l1_error = 0.0004345947275122857
+method = "viscosity"
+overshoot = 0.07512295920984463
+pressure_ratio = 1.3
+[[series]]
+corrections = 0
+density_jump = 0.20547945205479445
+excess_variation = 0.5143898612546008
+l1_error = 0.0004505188939801304
+method = "blending"
+overshoot = 0.06594206809080733
+pressure_ratio = 1.3
+[[series]]
+corrections = 0
+density_jump = 0.625
+excess_variation = 2.396300548301409
+l1_error = 0.002567556557244282
+method = "none"
+overshoot = 0.1396719788550005
+pressure_ratio = 2.0
+[[series]]
+corrections = 0
+density_jump = 0.625
+excess_variation = 0.09999810245499177
+l1_error = 0.0033816097489118464
+method = "limiter"
+overshoot = 0.00020194450483046467
+pressure_ratio = 2.0
+[[series]]
+corrections = 0
+density_jump = 0.625
+excess_variation = 0.5639643133666589
+l1_error = 0.0015979780837253482
+method = "viscosity"
+overshoot = 0.023155482687818463
+pressure_ratio = 2.0
+[[series]]
+corrections = 0
+density_jump = 0.625
+excess_variation = 0.708290474885884
+l1_error = 0.002751253099110612
+method = "blending"
+overshoot = 0.01834418292952833
+pressure_ratio = 2.0
+[[series]]
+corrections = 1551
+density_jump = 1.5000000000000004
+excess_variation = 42.41615714096059
+l1_error = 0.180653273229662
+method = "none"
+overshoot = 1.6201353981737403
+pressure_ratio = 4.0
+[[series]]
+corrections = 0
+density_jump = 1.5000000000000004
+excess_variation = 0.10389448157044238
+l1_error = 0.008501433278524321
+method = "limiter"
+overshoot = 4.727361529995495e-5
+pressure_ratio = 4.0
+[[series]]
+corrections = 0
+density_jump = 1.5000000000000004
+excess_variation = 0.4866908665285865
+l1_error = 0.004432199283014188
+method = "viscosity"
+overshoot = 0.018015846103970404
+pressure_ratio = 4.0
+[[series]]
+corrections = 0
+density_jump = 1.5000000000000004
+excess_variation = 0.538414870290885
+l1_error = 0.007127269857480519
+method = "blending"
+overshoot = 0.008913325304482926
+pressure_ratio = 4.0
+[[series]]
+corrections = 865
+density_jump = 2.8125000000000004
+excess_variation = 2.549965507816305
+l1_error = 0.011592363066426817
+method = "none"
+overshoot = 0.134592460666107
+pressure_ratio = 10.0
+[[series]]
+corrections = 0
+density_jump = 2.8125000000000004
+excess_variation = 0.11151160128081473
+l1_error = 0.01814566458816587
+method = "limiter"
+overshoot = 4.877230736176506e-6
+pressure_ratio = 10.0
+[[series]]
+corrections = 0
+density_jump = 2.8125000000000004
+excess_variation = 0.5117404329923915
+l1_error = 0.009724778808838219
+method = "viscosity"
+overshoot = 0.02474090876650348
+pressure_ratio = 10.0
+[[series]]
+corrections = 0
+density_jump = 2.8125000000000004
+excess_variation = 0.5159071173496561
+l1_error = 0.01564730277693554
+method = "blending"
+overshoot = 0.010691174388489185
+pressure_ratio = 10.0
+
+[settings]
+corrections = "elements changed by the positivity limiter, over all stages"
+elements = 100
+exact = "exact solution, except for Shu-Osher, where it is the fine run in shu_osher_reference.toml"
+excess_variation = "total variation of the density minus that of the exact solution, over the range of the exact solution"
+flux = "hllc"
+fraction_of_limit = 0.5
+growth_limit = 100.0
+inadmissible = "the run ended early because a node had a negative density or pressure"
+l1_error = "integral of |density - exact| at the end time"
+overshoot = "largest excess of the density over the range of the exact solution, as a fraction of that range, 50 points per element"
+p = 4
+positivity_limiter = true
+right_state = "density 1, velocity 0, pressure 1"
+volume_form = "weak"
+
+    [settings.parameters.blending]
+    largest_share = 0.7
+
+    [settings.parameters.limiter]
+    tvb_constant = 2.0
+
+    [settings.parameters.viscosity]
+    half_width = 0.5
+    offset = -2.0
+    strength = 0.35

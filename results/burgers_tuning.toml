@@ -5,7 +5,7 @@ logical_cores = 8
 memory_GiB = 16
 processor = "Apple M3"
 system = "arm64-apple-darwin27.2.0"
-threads_used = 8
+threads_used = 2
 
     [environment.packages]
     CairoMakie = "0.15.17"
@@ -15,15 +15,17 @@ threads_used = 8
     Printf = "1.11.0"
     SHA = "1.0.0"
     ShockCatch = "0.1.0"
+    StaticArrays = "1.9.27"
     TOML = "1.0.3"
+    Trixi = "0.18.16"
 
 [provenance]
 date = "2027-01-01"
-manifest_hash = "0553b276f26629dac7cd9533cc3ddfd9ed69cfc7"
+manifest_hash = "c7a420e9e9c0c4d8352bbb8a95f3999bc75eae56"
 random_seed = "none, the run uses no random numbers"
 script = "validation/burgers_tuning.jl"
 script_hash = "7eca1c4286953c7fbe235cc36cf849e7b7420479"
-src_hash = "b417463434f9cd72d7730aa8958a963b8888c8b2"
+src_hash = "dcc2afd164c24457632dd2e22a3072d75c87625a"
 uncommitted_changes = false
 
 [[series]]

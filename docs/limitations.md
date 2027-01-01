@@ -22,4 +22,17 @@ This page lists what the study does not show. It grows with the study.
 - The failures at a large mean and at other amplitudes are shown for p = 4 on 32 elements only.
 - Shock width and overshoot depend on their definitions. The width is the region with an error above 10% of the jump, so it can be smaller than one element.
 - Run times are those of this implementation on one processor type. The code avoids needless work but is not tuned for speed. The time to find the stable step once per run is not included.
-- A scalar equation has no positivity to preserve and only one wave. The ranking of the methods may be different for the Euler equations.
+- A scalar equation has no positivity to preserve and only one wave. The [Euler equations](euler.md) add both, and the ranking of the methods changes in part.
+
+## Shock capturing on the Euler equations
+
+- One space dimension, an ideal gas with γ = 1.4, uniform meshes, four cases. No case has a wall, strong rarefactions towards a vacuum, or interacting shocks.
+- Shu-Osher is compared with a fine run of this same code. An error shared by all runs of this code would not show in that comparison. A fine run of Trixi.jl with a different volume form limits this risk but uses the same type of scheme.
+- The cross-check with Trixi.jl does not cover the slope limiter and the sensor of the viscosity, which Trixi does not have.
+- The weak volume form is used, as for Burgers' equation. Entropy-stable split forms are the usual choice for the blending and were not compared.
+- The constant of the slope limiter is poorly determined by the tuning, and the result for Shu-Osher depends strongly on it.
+- The parameters were chosen with HLLC for p = 2 to 5. Results with Rusanov and for p = 1 use them outside that range.
+- All error measures are taken from the density. Velocity and pressure were not evaluated separately.
+- The overshoot misses oscillations inside the range of the solution. The excess variation sees them, but it also falls when waves are smeared, so the two effects can cancel.
+- The positivity limiter has no guarantee when the wave speed grows within a step, and for HLLC the step used is twice the one covered by the argument for the Rusanov flux. One run fails for the first reason, none for the second.
+- Run times are for a one-dimensional code on one processor type and do not carry over to several dimensions.
