@@ -82,6 +82,8 @@ function limit_slopes!(u, dg, limiter::SlopeLimiter)
     end
     @inbounds for e in 1:elements
         mean = means[e]
+        # Such an element has a node that is not admissible either, and the run is stopped for it.
+        is_admissible(dg.equation, mean) || continue
         to, back = characteristics(dg.equation, mean)
         backward = to * (mean - left_of(means, e, dg, outside_left))
         forward = to * (right_of(means, e, dg, outside_right) - mean)

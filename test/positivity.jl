@@ -77,6 +77,15 @@ end
     @test run.inadmissible && !run.blew_up && run.time == 0 && run.steps == 0
 end
 
+@testset "A mean without a positive pressure is reported and not limited" begin
+    # The slope limiter needs the speed of sound of the mean, which does not exist here.
+    dg = DGSEM(IDEAL, 3, 10; capturing = SlopeLimiter(0.0))
+    u = [conservative(IDEAL, 1.0, 0.0, 1.0) for _ in coordinates(dg)]
+    u[:, 4] .= (conservative(IDEAL, 1.0, 0.0, -0.1),)
+    run = advance_adaptively!(u, dg, 1.0; fraction = 0.5)
+    @test run.inadmissible && run.steps == 0
+end
+
 @testset "Half the step limit satisfies the theorem, p = $p" for p in 1:6
     for capturing in (NoCapturing(), SlopeLimiter(1.0), ModalViscosity(0.5, -2, 0.5), SubcellBlending(0.5))
         dg(positivity) = DGSEM(IDEAL, p, 20; capturing, positivity)
