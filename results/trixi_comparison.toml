@@ -1,0 +1,1028 @@
+[environment]
+blas = ["libopenblas64_.0.3.30.dylib"]
+julia = "1.13.5"
+logical_cores = 8
+memory_GiB = 16
+processor = "Apple M3"
+system = "arm64-apple-darwin27.2.0"
+threads_used = 4
+
+    [environment.packages]
+    CairoMakie = "0.15.17"
+    Dates = "1.11.0"
+    LinearAlgebra = "1.13.0"
+    Pkg = "1.13.0"
+    Printf = "1.11.0"
+    SHA = "1.0.0"
+    ShockCatch = "0.1.0"
+    StaticArrays = "1.9.27"
+    TOML = "1.0.3"
+    Trixi = "0.18.16"
+
+[provenance]
+date = "2027-01-01"
+manifest_hash = "c7a420e9e9c0c4d8352bbb8a95f3999bc75eae56"
+random_seed = "20270101"
+script = "validation/trixi_comparison.jl"
+script_hash = "6e02de5a31aac92dfad79b8dc0464b5ae1afd1fb"
+src_hash = "dcc2afd164c24457632dd2e22a3072d75c87625a"
+uncommitted_changes = false
+
+[[series]]
+case = "density wave"
+difference = 1.5387641910053733e-15
+elements = 16
+flux = "hllc"
+largest_share = 0.0
+p = 1
+study = "derivative"
+[[series]]
+case = "density wave"
+difference = 6.578638275219743e-15
+elements = 16
+flux = "hllc"
+largest_share = 0.0
+p = 2
+study = "derivative"
+[[series]]
+case = "density wave"
+difference = 4.474767353458543e-14
+elements = 16
+flux = "hllc"
+largest_share = 0.0
+p = 3
+study = "derivative"
+[[series]]
+case = "density wave"
+difference = 1.2718995056289874e-13
+elements = 16
+flux = "hllc"
+largest_share = 0.0
+p = 4
+study = "derivative"
+[[series]]
+case = "density wave"
+difference = 6.481348463116334e-14
+elements = 16
+flux = "hllc"
+largest_share = 0.0
+p = 5
+study = "derivative"
+[[series]]
+case = "density wave"
+difference = 9.052787157962571e-15
+elements = 16
+flux = "hllc"
+largest_share = 0.7
+p = 2
+study = "derivative"
+[[series]]
+case = "density wave"
+difference = 3.1697858332415056e-14
+elements = 16
+flux = "hllc"
+largest_share = 0.7
+p = 3
+study = "derivative"
+[[series]]
+case = "density wave"
+difference = 7.67699164309512e-14
+elements = 16
+flux = "hllc"
+largest_share = 0.7
+p = 4
+study = "derivative"
+[[series]]
+case = "density wave"
+difference = 1.4612739151542071e-13
+elements = 16
+flux = "hllc"
+largest_share = 0.7
+p = 5
+study = "derivative"
+[[series]]
+case = "density wave"
+difference = 2.096597646784953e-16
+elements = 16
+flux = "rusanov"
+largest_share = 0.0
+p = 1
+study = "derivative"
+[[series]]
+case = "density wave"
+difference = 6.8171640211436335e-15
+elements = 16
+flux = "rusanov"
+largest_share = 0.0
+p = 2
+study = "derivative"
+[[series]]
+case = "density wave"
+difference = 4.5044554419889516e-14
+elements = 16
+flux = "rusanov"
+largest_share = 0.0
+p = 3
+study = "derivative"
+[[series]]
+case = "density wave"
+difference = 1.171695342350938e-13
+elements = 16
+flux = "rusanov"
+largest_share = 0.0
+p = 4
+study = "derivative"
+[[series]]
+case = "density wave"
+difference = 6.481238357254888e-14
+elements = 16
+flux = "rusanov"
+largest_share = 0.0
+p = 5
+study = "derivative"
+[[series]]
+case = "density wave"
+difference = 5.260411994964148e-15
+elements = 16
+flux = "rusanov"
+largest_share = 0.7
+p = 2
+study = "derivative"
+[[series]]
+case = "density wave"
+difference = 2.93813322302468e-14
+elements = 16
+flux = "rusanov"
+largest_share = 0.7
+p = 3
+study = "derivative"
+[[series]]
+case = "density wave"
+difference = 7.172782473093003e-14
+elements = 16
+flux = "rusanov"
+largest_share = 0.7
+p = 4
+study = "derivative"
+[[series]]
+case = "density wave"
+difference = 1.4646522033650093e-13
+elements = 16
+flux = "rusanov"
+largest_share = 0.7
+p = 5
+study = "derivative"
+[[series]]
+case = "Sod"
+difference = 2.0221189718174412e-16
+elements = 16
+flux = "hllc"
+largest_share = 0.0
+p = 1
+study = "derivative"
+[[series]]
+case = "Sod"
+difference = 3.196352031424885e-16
+elements = 16
+flux = "hllc"
+largest_share = 0.0
+p = 2
+study = "derivative"
+[[series]]
+case = "Sod"
+difference = 3.483165909365515e-16
+elements = 16
+flux = "hllc"
+largest_share = 0.0
+p = 3
+study = "derivative"
+[[series]]
+case = "Sod"
+difference = 9.756363197671451e-16
+elements = 16
+flux = "hllc"
+largest_share = 0.0
+p = 4
+study = "derivative"
+[[series]]
+case = "Sod"
+difference = 3.59497610915344e-16
+elements = 16
+flux = "hllc"
+largest_share = 0.0
+p = 5
+study = "derivative"
+[[series]]
+case = "Sod"
+difference = 3.904580039483663e-16
+elements = 16
+flux = "hllc"
+largest_share = 0.7
+p = 2
+study = "derivative"
+[[series]]
+case = "Sod"
+difference = 3.699103711804502e-15
+elements = 16
+flux = "hllc"
+largest_share = 0.7
+p = 3
+study = "derivative"
+[[series]]
+case = "Sod"
+difference = 9.93179509028588e-15
+elements = 16
+flux = "hllc"
+largest_share = 0.7
+p = 4
+study = "derivative"
+[[series]]
+case = "Sod"
+difference = 1.1415250361077731e-14
+elements = 16
+flux = "hllc"
+largest_share = 0.7
+p = 5
+study = "derivative"
+[[series]]
+case = "Sod"
+difference = 1.5196387001432892e-16
+elements = 16
+flux = "rusanov"
+largest_share = 0.0
+p = 1
+study = "derivative"
+[[series]]
+case = "Sod"
+difference = 3.2533707395041057e-16
+elements = 16
+flux = "rusanov"
+largest_share = 0.0
+p = 2
+study = "derivative"
+[[series]]
+case = "Sod"
+difference = 3.071979891969138e-16
+elements = 16
+flux = "rusanov"
+largest_share = 0.0
+p = 3
+study = "derivative"
+[[series]]
+case = "Sod"
+difference = 1.018019350729836e-15
+elements = 16
+flux = "rusanov"
+largest_share = 0.0
+p = 4
+study = "derivative"
+[[series]]
+case = "Sod"
+difference = 3.3387335844067706e-16
+elements = 16
+flux = "rusanov"
+largest_share = 0.0
+p = 5
+study = "derivative"
+[[series]]
+case = "Sod"
+difference = 3.241182444814036e-16
+elements = 16
+flux = "rusanov"
+largest_share = 0.7
+p = 2
+study = "derivative"
+[[series]]
+case = "Sod"
+difference = 6.067297325201565e-15
+elements = 16
+flux = "rusanov"
+largest_share = 0.7
+p = 3
+study = "derivative"
+[[series]]
+case = "Sod"
+difference = 8.95406900853975e-15
+elements = 16
+flux = "rusanov"
+largest_share = 0.7
+p = 4
+study = "derivative"
+[[series]]
+case = "Sod"
+difference = 1.2658625968351127e-14
+elements = 16
+flux = "rusanov"
+largest_share = 0.7
+p = 5
+study = "derivative"
+[[series]]
+case = "Lax"
+difference = 2.1163768884637323e-16
+elements = 16
+flux = "hllc"
+largest_share = 0.0
+p = 1
+study = "derivative"
+[[series]]
+case = "Lax"
+difference = 4.245321432835679e-16
+elements = 16
+flux = "hllc"
+largest_share = 0.0
+p = 2
+study = "derivative"
+[[series]]
+case = "Lax"
+difference = 5.3197047023229435e-16
+elements = 16
+flux = "hllc"
+largest_share = 0.0
+p = 3
+study = "derivative"
+[[series]]
+case = "Lax"
+difference = 1.2556057603222044e-15
+elements = 16
+flux = "hllc"
+largest_share = 0.0
+p = 4
+study = "derivative"
+[[series]]
+case = "Lax"
+difference = 3.3252647836408495e-16
+elements = 16
+flux = "hllc"
+largest_share = 0.0
+p = 5
+study = "derivative"
+[[series]]
+case = "Lax"
+difference = 4.2475033162418295e-16
+elements = 16
+flux = "hllc"
+largest_share = 0.7
+p = 2
+study = "derivative"
+[[series]]
+case = "Lax"
+difference = 3.3278360815154964e-15
+elements = 16
+flux = "hllc"
+largest_share = 0.7
+p = 3
+study = "derivative"
+[[series]]
+case = "Lax"
+difference = 1.0172244709590593e-14
+elements = 16
+flux = "hllc"
+largest_share = 0.7
+p = 4
+study = "derivative"
+[[series]]
+case = "Lax"
+difference = 1.1031682813681442e-14
+elements = 16
+flux = "hllc"
+largest_share = 0.7
+p = 5
+study = "derivative"
+[[series]]
+case = "Lax"
+difference = 1.395174753610028e-16
+elements = 16
+flux = "rusanov"
+largest_share = 0.0
+p = 1
+study = "derivative"
+[[series]]
+case = "Lax"
+difference = 3.9748453490984003e-16
+elements = 16
+flux = "rusanov"
+largest_share = 0.0
+p = 2
+study = "derivative"
+[[series]]
+case = "Lax"
+difference = 3.637658349612935e-16
+elements = 16
+flux = "rusanov"
+largest_share = 0.0
+p = 3
+study = "derivative"
+[[series]]
+case = "Lax"
+difference = 8.809834118537311e-16
+elements = 16
+flux = "rusanov"
+largest_share = 0.0
+p = 4
+study = "derivative"
+[[series]]
+case = "Lax"
+difference = 2.0013111374636654e-16
+elements = 16
+flux = "rusanov"
+largest_share = 0.0
+p = 5
+study = "derivative"
+[[series]]
+case = "Lax"
+difference = 3.9758090647990925e-16
+elements = 16
+flux = "rusanov"
+largest_share = 0.7
+p = 2
+study = "derivative"
+[[series]]
+case = "Lax"
+difference = 5.110394662017942e-15
+elements = 16
+flux = "rusanov"
+largest_share = 0.7
+p = 3
+study = "derivative"
+[[series]]
+case = "Lax"
+difference = 9.078795865942743e-15
+elements = 16
+flux = "rusanov"
+largest_share = 0.7
+p = 4
+study = "derivative"
+[[series]]
+case = "Lax"
+difference = 1.0639701709154353e-14
+elements = 16
+flux = "rusanov"
+largest_share = 0.7
+p = 5
+study = "derivative"
+[[series]]
+case = "Shu-Osher"
+difference = 4.2625275804707447e-17
+elements = 16
+flux = "hllc"
+largest_share = 0.0
+p = 1
+study = "derivative"
+[[series]]
+case = "Shu-Osher"
+difference = 5.288916936134886e-16
+elements = 16
+flux = "hllc"
+largest_share = 0.0
+p = 2
+study = "derivative"
+[[series]]
+case = "Shu-Osher"
+difference = 8.660154525811265e-16
+elements = 16
+flux = "hllc"
+largest_share = 0.0
+p = 3
+study = "derivative"
+[[series]]
+case = "Shu-Osher"
+difference = 2.0865806332595436e-15
+elements = 16
+flux = "hllc"
+largest_share = 0.0
+p = 4
+study = "derivative"
+[[series]]
+case = "Shu-Osher"
+difference = 2.0116457776849207e-15
+elements = 16
+flux = "hllc"
+largest_share = 0.0
+p = 5
+study = "derivative"
+[[series]]
+case = "Shu-Osher"
+difference = 5.082106809056272e-16
+elements = 16
+flux = "hllc"
+largest_share = 0.7
+p = 2
+study = "derivative"
+[[series]]
+case = "Shu-Osher"
+difference = 1.291979495889932e-15
+elements = 16
+flux = "hllc"
+largest_share = 0.7
+p = 3
+study = "derivative"
+[[series]]
+case = "Shu-Osher"
+difference = 2.1379056592425654e-15
+elements = 16
+flux = "hllc"
+largest_share = 0.7
+p = 4
+study = "derivative"
+[[series]]
+case = "Shu-Osher"
+difference = 3.2242788930179765e-15
+elements = 16
+flux = "hllc"
+largest_share = 0.7
+p = 5
+study = "derivative"
+[[series]]
+case = "Shu-Osher"
+difference = 2.7201390625425642e-17
+elements = 16
+flux = "rusanov"
+largest_share = 0.0
+p = 1
+study = "derivative"
+[[series]]
+case = "Shu-Osher"
+difference = 4.802805210322808e-16
+elements = 16
+flux = "rusanov"
+largest_share = 0.0
+p = 2
+study = "derivative"
+[[series]]
+case = "Shu-Osher"
+difference = 8.660154525811271e-16
+elements = 16
+flux = "rusanov"
+largest_share = 0.0
+p = 3
+study = "derivative"
+[[series]]
+case = "Shu-Osher"
+difference = 2.086580633259546e-15
+elements = 16
+flux = "rusanov"
+largest_share = 0.0
+p = 4
+study = "derivative"
+[[series]]
+case = "Shu-Osher"
+difference = 2.0115875555237426e-15
+elements = 16
+flux = "rusanov"
+largest_share = 0.0
+p = 5
+study = "derivative"
+[[series]]
+case = "Shu-Osher"
+difference = 4.803794718102668e-16
+elements = 16
+flux = "rusanov"
+largest_share = 0.7
+p = 2
+study = "derivative"
+[[series]]
+case = "Shu-Osher"
+difference = 1.1963473924019656e-15
+elements = 16
+flux = "rusanov"
+largest_share = 0.7
+p = 3
+study = "derivative"
+[[series]]
+case = "Shu-Osher"
+difference = 1.7674007379236384e-15
+elements = 16
+flux = "rusanov"
+largest_share = 0.7
+p = 4
+study = "derivative"
+[[series]]
+case = "Shu-Osher"
+difference = 3.019137760402587e-15
+elements = 16
+flux = "rusanov"
+largest_share = 0.7
+p = 5
+study = "derivative"
+[[series]]
+difference = 3.005651871943055e-16
+elements = 16
+p = 1
+study = "viscous terms"
+viscosity = 0.3
+[[series]]
+difference = 6.176501443782114e-16
+elements = 16
+p = 2
+study = "viscous terms"
+viscosity = 0.3
+[[series]]
+difference = 7.41070942660646e-16
+elements = 16
+p = 3
+study = "viscous terms"
+viscosity = 0.3
+[[series]]
+difference = 6.611182803858568e-16
+elements = 16
+p = 4
+study = "viscous terms"
+viscosity = 0.3
+[[series]]
+difference = 7.315841944170039e-16
+elements = 16
+p = 5
+study = "viscous terms"
+viscosity = 0.3
+[[series]]
+case = "density wave"
+difference = 6.06801956433968e-16
+elements = 16
+flux = "hllc"
+largest_share = 0.0
+p = 1
+steps = 32
+study = "run"
+[[series]]
+case = "density wave"
+difference = 8.660655080838103e-16
+elements = 16
+flux = "hllc"
+largest_share = 0.0
+p = 2
+steps = 74
+study = "run"
+[[series]]
+case = "density wave"
+difference = 1.5043015918229583e-15
+elements = 16
+flux = "hllc"
+largest_share = 0.0
+p = 3
+steps = 130
+study = "run"
+[[series]]
+case = "density wave"
+difference = 2.4261587544328976e-15
+elements = 16
+flux = "hllc"
+largest_share = 0.0
+p = 4
+steps = 196
+study = "run"
+[[series]]
+case = "density wave"
+difference = 2.1925173954878044e-15
+elements = 16
+flux = "hllc"
+largest_share = 0.0
+p = 5
+steps = 273
+study = "run"
+[[series]]
+case = "density wave"
+difference = 3.6706628745659e-16
+elements = 16
+flux = "rusanov"
+largest_share = 0.0
+p = 1
+steps = 32
+study = "run"
+[[series]]
+case = "density wave"
+difference = 7.692793205895707e-16
+elements = 16
+flux = "rusanov"
+largest_share = 0.0
+p = 2
+steps = 74
+study = "run"
+[[series]]
+case = "density wave"
+difference = 1.4377202675596818e-15
+elements = 16
+flux = "rusanov"
+largest_share = 0.0
+p = 3
+steps = 130
+study = "run"
+[[series]]
+case = "density wave"
+difference = 2.0600157083555586e-15
+elements = 16
+flux = "rusanov"
+largest_share = 0.0
+p = 4
+steps = 196
+study = "run"
+[[series]]
+case = "density wave"
+difference = 2.4339227266574163e-15
+elements = 16
+flux = "rusanov"
+largest_share = 0.0
+p = 5
+steps = 273
+study = "run"
+[[series]]
+case = "density wave"
+difference = 3.0653099480942033e-15
+elements = 64
+flux = "hllc"
+largest_share = 0.7
+p = 2
+steps = 401
+study = "run"
+[[series]]
+case = "density wave"
+difference = 3.922629416319507e-15
+elements = 64
+flux = "hllc"
+largest_share = 0.7
+p = 3
+steps = 689
+study = "run"
+[[series]]
+case = "density wave"
+difference = 6.957653518847337e-15
+elements = 64
+flux = "hllc"
+largest_share = 0.7
+p = 4
+steps = 1062
+study = "run"
+[[series]]
+case = "density wave"
+difference = 1.7235704937099063e-14
+elements = 64
+flux = "hllc"
+largest_share = 0.7
+p = 5
+steps = 1526
+study = "run"
+[[series]]
+case = "density wave"
+difference = 3.2943295035784404e-15
+elements = 64
+flux = "rusanov"
+largest_share = 0.7
+p = 2
+steps = 401
+study = "run"
+[[series]]
+case = "density wave"
+difference = 4.0373892537658674e-15
+elements = 64
+flux = "rusanov"
+largest_share = 0.7
+p = 3
+steps = 689
+study = "run"
+[[series]]
+case = "density wave"
+difference = 6.444964646923806e-15
+elements = 64
+flux = "rusanov"
+largest_share = 0.7
+p = 4
+steps = 1062
+study = "run"
+[[series]]
+case = "density wave"
+difference = 1.7648387915071417e-14
+elements = 64
+flux = "rusanov"
+largest_share = 0.7
+p = 5
+steps = 1526
+study = "run"
+[[series]]
+case = "Sod"
+difference = 9.710308506487324e-16
+elements = 64
+flux = "hllc"
+largest_share = 0.7
+p = 2
+steps = 202
+study = "run"
+[[series]]
+case = "Sod"
+difference = 3.833162830049347e-15
+elements = 64
+flux = "hllc"
+largest_share = 0.7
+p = 3
+steps = 352
+study = "run"
+[[series]]
+case = "Sod"
+difference = 9.819381049971168e-15
+elements = 64
+flux = "hllc"
+largest_share = 0.7
+p = 4
+steps = 545
+study = "run"
+[[series]]
+case = "Sod"
+difference = 1.3675108799544393e-14
+elements = 64
+flux = "hllc"
+largest_share = 0.7
+p = 5
+steps = 785
+study = "run"
+[[series]]
+case = "Sod"
+difference = 9.87500342690434e-16
+elements = 64
+flux = "rusanov"
+largest_share = 0.7
+p = 2
+steps = 201
+study = "run"
+[[series]]
+case = "Sod"
+difference = 1.4400871706001895e-15
+elements = 64
+flux = "rusanov"
+largest_share = 0.7
+p = 3
+steps = 351
+study = "run"
+[[series]]
+case = "Sod"
+difference = 1.0375747446231168e-14
+elements = 64
+flux = "rusanov"
+largest_share = 0.7
+p = 4
+steps = 543
+study = "run"
+[[series]]
+case = "Sod"
+difference = 6.0171846313571055e-15
+elements = 64
+flux = "rusanov"
+largest_share = 0.7
+p = 5
+steps = 783
+study = "run"
+[[series]]
+case = "Lax"
+difference = 3.122994940361734e-15
+elements = 64
+flux = "hllc"
+largest_share = 0.7
+p = 2
+steps = 224
+study = "run"
+[[series]]
+case = "Lax"
+difference = 4.1909371891557144e-15
+elements = 64
+flux = "hllc"
+largest_share = 0.7
+p = 3
+steps = 384
+study = "run"
+[[series]]
+case = "Lax"
+difference = 1.6910644782179965e-14
+elements = 64
+flux = "hllc"
+largest_share = 0.7
+p = 4
+steps = 592
+study = "run"
+[[series]]
+case = "Lax"
+difference = 2.1360038345042988e-14
+elements = 64
+flux = "hllc"
+largest_share = 0.7
+p = 5
+steps = 850
+study = "run"
+[[series]]
+case = "Lax"
+difference = 4.819299704192684e-15
+elements = 64
+flux = "rusanov"
+largest_share = 0.7
+p = 2
+steps = 220
+study = "run"
+[[series]]
+case = "Lax"
+difference = 1.318336201884162e-14
+elements = 64
+flux = "rusanov"
+largest_share = 0.7
+p = 3
+steps = 381
+study = "run"
+[[series]]
+case = "Lax"
+difference = 1.8598818248853625e-14
+elements = 64
+flux = "rusanov"
+largest_share = 0.7
+p = 4
+steps = 588
+study = "run"
+[[series]]
+case = "Lax"
+difference = 8.889345911344463e-15
+elements = 64
+flux = "rusanov"
+largest_share = 0.7
+p = 5
+steps = 845
+study = "run"
+[[series]]
+case = "Shu-Osher"
+difference = 9.531055434999094e-15
+elements = 128
+flux = "hllc"
+largest_share = 0.7
+p = 2
+steps = 796
+study = "run"
+[[series]]
+case = "Shu-Osher"
+difference = 1.0612536940761602e-13
+elements = 128
+flux = "hllc"
+largest_share = 0.7
+p = 3
+steps = 1379
+study = "run"
+[[series]]
+case = "Shu-Osher"
+difference = 2.2813834860500597e-13
+elements = 128
+flux = "hllc"
+largest_share = 0.7
+p = 4
+steps = 2133
+study = "run"
+[[series]]
+case = "Shu-Osher"
+difference = 4.981306846475016e-13
+elements = 128
+flux = "hllc"
+largest_share = 0.7
+p = 5
+steps = 3077
+study = "run"
+[[series]]
+case = "Shu-Osher"
+difference = 4.21974234878582e-14
+elements = 128
+flux = "rusanov"
+largest_share = 0.7
+p = 2
+steps = 792
+study = "run"
+[[series]]
+case = "Shu-Osher"
+difference = 1.688474458005841e-13
+elements = 128
+flux = "rusanov"
+largest_share = 0.7
+p = 3
+steps = 1374
+study = "run"
+[[series]]
+case = "Shu-Osher"
+difference = 2.830953646737206e-13
+elements = 128
+flux = "rusanov"
+largest_share = 0.7
+p = 4
+steps = 2126
+study = "run"
+[[series]]
+case = "Shu-Osher"
+difference = 4.624686702417509e-13
+elements = 128
+flux = "rusanov"
+largest_share = 0.7
+p = 5
+steps = 3065
+study = "run"
+[[series]]
+case = "Shu-Osher"
+elements = 2048
+l1_distance_to_reference = 0.021157763511708932
+largest_share = 0.5
+p = 3
+steps = 22432
+study = "reference"
+volume_flux = "flux_ranocha"
+
+[settings]
+difference = "norm of the difference over the norm of the result of Trixi.jl, over all conservative variables. For derivatives the largest over the states"
+random_states = "density and pressure between 0.5 and 1.5, velocity normally distributed, 10 per entry"
+trixi_version = "0.18.16"

@@ -11,8 +11,8 @@ All tables, figures and measured numbers on this page are generated from the fil
 | --- | --- | --- | --- | --- | --- |
 | none | 27 of 105 | 54% | 0.81 to 0.92 | 1.00 | 1.0 |
 | slope limiter | 0 of 105 | 10% | 1.18 to 1.27 | 2.13 | 1.1 |
-| artificial viscosity | 2 of 105 | 36% | 0.87 to 0.89 | 1.62 | 3.5 |
-| subcell blending | 0 of 105 | 8% | 0.52 to 0.56 | 1.04 | 2.4 |
+| artificial viscosity | 2 of 105 | 36% | 0.87 to 0.89 | 1.62 | 3.4 |
+| subcell blending | 0 of 105 | 8% | 0.52 to 0.56 | 1.04 | 2.5 |
 <!-- end -->
 
 The first column counts all runs: three states, p = 1 to 7 and five meshes from 16 to 128 elements. The overshoot is the largest among the runs that finished with p ≥ 2 and at least 32 elements. Width, error and run time are for 2 + sin x with p = 4, and the last two are relative to the plain scheme.
@@ -175,16 +175,16 @@ Run time for 2 + sin x on 64 elements up to two shock times, relative to the pla
 <!-- generated: capturing cost -->
 | p | none, ns per step and unknown | slope limiter | artificial viscosity | subcell blending |
 | --- | --- | --- | --- | --- |
-| 1 | 29 | 1.3 × 1.98 = 2.6 | 3.1 × 1.34 = 4.2 | 2.2 × 1.31 = 2.8 |
-| 2 | 24 | 1.3 × 0.94 = 1.2 | 2.8 × 1.40 = 4.0 | 2.2 × 1.24 = 2.8 |
-| 3 | 20 | 1.3 × 0.95 = 1.2 | 2.9 × 1.53 = 4.5 | 2.3 × 1.24 = 2.8 |
-| 4 | 30 | 1.2 × 0.95 = 1.1 | 2.4 × 1.49 = 3.5 | 1.9 × 1.25 = 2.4 |
-| 5 | 26 | 1.2 × 0.95 = 1.1 | 2.4 × 1.52 = 3.7 | 2.0 × 1.29 = 2.6 |
-| 6 | 25 | 1.2 × 0.95 = 1.1 | 2.4 × 1.59 = 3.9 | 2.0 × 1.33 = 2.7 |
-| 7 | 16 | 1.2 × 0.95 = 1.2 | 2.9 × 1.70 = 5.0 | 2.4 × 1.36 = 3.3 |
+| 1 | 34 | 1.3 × 1.98 = 2.5 | 2.5 × 1.34 = 3.3 | 2.0 × 1.31 = 2.6 |
+| 2 | 28 | 1.2 × 0.94 = 1.1 | 2.3 × 1.40 = 3.3 | 2.1 × 1.24 = 2.6 |
+| 3 | 25 | 1.2 × 0.95 = 1.1 | 2.1 × 1.53 = 3.3 | 2.0 × 1.24 = 2.4 |
+| 4 | 23 | 1.2 × 0.95 = 1.1 | 2.3 × 1.49 = 3.4 | 2.0 × 1.25 = 2.5 |
+| 5 | 21 | 1.2 × 0.95 = 1.1 | 2.5 × 1.52 = 3.7 | 2.1 × 1.29 = 2.7 |
+| 6 | 21 | 1.2 × 0.95 = 1.1 | 2.5 × 1.60 = 4.0 | 2.2 × 1.33 = 2.9 |
+| 7 | 13 | 1.2 × 0.95 = 1.2 | 3.5 × 1.69 = 5.9 | 2.7 × 1.36 = 3.6 |
 <!-- end -->
 
-These are times of this implementation on one thread of an <!-- generated: timing processor -->AMD EPYC 7763 64-Core Processor<!-- end --> in a GitHub runner, as the fastest of 30 repetitions. The median is at most <!-- generated: timing noise -->2%<!-- end --> slower. The limiter takes fewer steps than the plain scheme for p ≥ 2, because the overshoot of the plain scheme raises the wave speed.
+These are times of this implementation on one thread of an <!-- generated: timing processor -->INTEL(R) XEON(R) PLATINUM 8573C<!-- end --> in a GitHub runner, as the fastest of 30 repetitions. The median is at most <!-- generated: timing noise -->8%<!-- end --> slower. The limiter takes fewer steps than the plain scheme for p ≥ 2, because the overshoot of the plain scheme raises the wave speed.
 
 ## Where the methods fail
 

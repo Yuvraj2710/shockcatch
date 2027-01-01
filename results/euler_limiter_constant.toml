@@ -1,0 +1,119 @@
+[environment]
+blas = ["libopenblas64_.0.3.30.dylib"]
+julia = "1.13.5"
+logical_cores = 8
+memory_GiB = 16
+processor = "Apple M3"
+system = "arm64-apple-darwin27.2.0"
+threads_used = 6
+
+    [environment.packages]
+    CairoMakie = "0.15.17"
+    Dates = "1.11.0"
+    LinearAlgebra = "1.13.0"
+    Pkg = "1.13.0"
+    Printf = "1.11.0"
+    SHA = "1.0.0"
+    ShockCatch = "0.1.0"
+    StaticArrays = "1.9.27"
+    TOML = "1.0.3"
+    Trixi = "0.18.16"
+
+[provenance]
+date = "2027-01-01"
+manifest_hash = "c7a420e9e9c0c4d8352bbb8a95f3999bc75eae56"
+random_seed = "none, the run uses no random numbers"
+script = "validation/euler_comparison.jl"
+script_hash = "331fbbea5709c4e0a966e84df9cefc5eb4626e0c"
+src_hash = "dcc2afd164c24457632dd2e22a3072d75c87625a"
+uncommitted_changes = false
+
+[[series]]
+corrections = [0, 0]
+elements = [200, 400]
+excess_variation = [-3.282414721323127, -1.755748333309049]
+l1_error = [0.7254807409729518, 0.3452338713620894]
+overshoot = [0.0, 0.0]
+tvb_constant = 0.0
+[[series]]
+corrections = [0, 0]
+elements = [200, 400]
+excess_variation = [-3.2163521998127544, -1.7102302979332813]
+l1_error = [0.7079237319792504, 0.3317751736777868]
+overshoot = [0.00014199719596283538, 3.978579624032151e-5]
+tvb_constant = 2.0
+[[series]]
+corrections = [0, 0]
+elements = [200, 400]
+excess_variation = [-3.13853474096087, -1.5792649412847053]
+l1_error = [0.6794179451486994, 0.30795008205795577]
+overshoot = [1.7154797574312827e-7, 7.945328710162906e-8]
+tvb_constant = 5.0
+[[series]]
+corrections = [0, 0]
+elements = [200, 400]
+excess_variation = [-2.976732770333471, -1.4508657329221857]
+l1_error = [0.637553157805661, 0.2723883560826901]
+overshoot = [1.7154797562865714e-7, 7.945328721610036e-8]
+tvb_constant = 10.0
+[[series]]
+corrections = [0, 0]
+elements = [200, 400]
+excess_variation = [-2.606856338567475, -1.2619372516642986]
+l1_error = [0.5657598134198125, 0.22778969270768953]
+overshoot = [1.7154797574312827e-7, 7.945328727333602e-8]
+tvb_constant = 20.0
+[[series]]
+corrections = [0, 0]
+elements = [200, 400]
+excess_variation = [-1.5267581075526064, -0.9436601003510304]
+l1_error = [0.3959548590595589, 0.17252395982599097]
+overshoot = [1.715479757145105e-7, 7.945328713024689e-8]
+tvb_constant = 50.0
+[[series]]
+corrections = [0, 0]
+elements = [200, 400]
+excess_variation = [-0.40882569932456164, -0.5567770974093861]
+l1_error = [0.2565815322309846, 0.13605069503243603]
+overshoot = [1.715479763727195e-7, 7.945328710162906e-8]
+tvb_constant = 100.0
+[[series]]
+corrections = [0, 0]
+elements = [200, 400]
+excess_variation = [0.19691639684298742, -0.3050936513068989]
+l1_error = [0.3328359804117025, 0.12071368196317918]
+overshoot = [1.7154797594345276e-7, 7.945328710162906e-8]
+tvb_constant = 200.0
+[[series]]
+corrections = [1940, 0]
+elements = [200, 400]
+excess_variation = [0.7354257070830694, 0.4320976379706954]
+l1_error = [0.2932247374387139, 0.1478680795718615]
+overshoot = [0.07786708105123506, 7.945328718748254e-8]
+tvb_constant = 500.0
+
+[settings]
+case = "Shu-Osher"
+corrections = "elements changed by the positivity limiter, over all stages"
+exact = "exact solution, except for Shu-Osher, where it is the fine run in shu_osher_reference.toml"
+excess_variation = "total variation of the density minus that of the exact solution, over the range of the exact solution"
+flux = "hllc"
+fraction_of_limit = 0.5
+growth_limit = 100.0
+inadmissible = "the run ended early because a node had a negative density or pressure"
+l1_error = "integral of |density - exact| at the end time"
+overshoot = "largest excess of the density over the range of the exact solution, as a fraction of that range, 50 points per element"
+p = 3
+positivity_limiter = true
+volume_form = "weak"
+
+    [settings.parameters.blending]
+    largest_share = 0.7
+
+    [settings.parameters.limiter]
+    tvb_constant = 2.0
+
+    [settings.parameters.viscosity]
+    half_width = 0.5
+    offset = -2.0
+    strength = 0.35
