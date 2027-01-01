@@ -1,7 +1,7 @@
 include("plane.jl")
 using ShockCatch: DGSEM2D, LobattoBasis, PositivityLimiter, Prescribed, SSPRK3, Wall, add_derivative!, advance!, advection_spectrum,
                   amplification, coordinates, density, hllc, is_admissible, legendre_pair, limit!, local_lax_friedrichs, max_speed,
-                  modal_energies, modal_matrix, rhs!, stable_step, stable_viscous_step, step!, step_limit
+                  max_speed_any_direction, modal_energies, modal_matrix, rhs!, speed_sum, stable_step, stable_viscous_step, step!, step_limit
 
 @testset "Energy of the modes, p = $p" for p in 1:5
     # A product of two Legendre polynomials has all its energy in one mode.
@@ -120,6 +120,17 @@ end
     end
     @test diffusion_growth(0.99) < 1.5
     @test diffusion_growth(1.02) > 100
+end
+
+@testset "Time step with viscosity in two dimensions" begin
+    # Everywhere the full viscosity of strength * speed * h / p, from a jump in every element.
+    p, h, strength = 3, 0.5, 0.7
+    dg = DGSEM2D(PLANE, p, (4, 4); size = h, capturing = ModalViscosity(strength, -2, 1))
+    u = [conservative(PLANE, x < 0 ? 1.0 : 2.0, 0.3, 0.4, 1.0) for x in dg.basis.nodes, _ in 1:p+1, _ in 1:4, _ in 1:4]
+    speed = maximum(w -> max_speed_any_direction(PLANE, w), u)
+    advective = maximum(w -> speed_sum(PLANE, w), u) / (stable_step(dg.basis) * h)
+    viscous = 2 * strength * speed * h / p / (stable_viscous_step(dg.basis) * h^2)
+    @test step_limit(dg)(u) ≈ 1 / (advective + viscous)
 end
 
 @testset "No allocations in two dimensions, $(nameof(typeof(method)))" for method in PLANE_METHODS
