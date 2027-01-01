@@ -12,7 +12,7 @@ git(args...) = readchomp(Cmd(`git $(collect(args))`; dir = ROOT))
 
 # Content hashes and not a commit, because rebasing a branch gives its commits new names while the
 # content keeps its hash. `git rev-parse <commit>:src` gives the hash of src/ at any commit.
-function provenance(script)
+function provenance(script, seed)
     name = relpath(script, ROOT)
     return Dict(
         "date" => string(today()),
@@ -21,7 +21,7 @@ function provenance(script)
         "src_hash" => git("rev-parse", "HEAD:src"),
         "manifest_hash" => git("rev-parse", "HEAD:validation/Manifest.toml"),
         "uncommitted_changes" => !isempty(git("status", "--porcelain", "--", "src", "validation")),
-        "random_seed" => "none, the run uses no random numbers",
+        "random_seed" => seed === nothing ? "none, the run uses no random numbers" : string(seed),
     )
 end
 
@@ -40,8 +40,8 @@ function environment()
     )
 end
 
-function write_result(script, name, settings, series)
-    data = Dict("provenance" => provenance(script), "environment" => environment(),
+function write_result(script, name, settings, series; seed = nothing)
+    data = Dict("provenance" => provenance(script, seed), "environment" => environment(),
                 "settings" => settings, "series" => series)
     data["provenance"]["uncommitted_changes"] && @warn "src/ or validation/ has uncommitted changes, so this result cannot be published"
     path = joinpath(ROOT, "results", name)
