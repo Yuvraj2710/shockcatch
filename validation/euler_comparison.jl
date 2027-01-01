@@ -76,3 +76,16 @@ end
 write_result(@__FILE__, "euler_profiles.toml",
              merge(COMMON, Dict("flux" => "hllc", "positivity_limiter" => true, "profile" => "density at the nodes, element by element, at the end time")),
              map_threads(profile, [(case, name, elements[end-1]) for (case, elements) in CASES[2:end] for name in METHODS]))
+
+# How much the result of the slope limiter depends on its constant. Run after the parameters were
+# fixed, and not used to change them.
+
+function constant_series(M)
+    case, p, elements = last(CASES)[1], 3, [200, 400]
+    runs = [run_case(case, SlopeLimiter(M), p, n, references[(case.name, p, n)]; positivity = PositivityLimiter()) for n in elements]
+    return Dict("tvb_constant" => M, "elements" => elements, "l1_error" => [r.error for r in runs], "overshoot" => [r.overshoot for r in runs],
+                "excess_variation" => [r.excess_variation for r in runs], "corrections" => [r.corrections for r in runs])
+end
+write_result(@__FILE__, "euler_limiter_constant.toml",
+             merge(COMMON, definitions, Dict("case" => SHU_OSHER.name, "p" => 3, "flux" => "hllc", "positivity_limiter" => true)),
+             map_threads(constant_series, [0.0, 2.0, 5.0, 10.0, 20.0, 50.0, 100.0, 200.0, 500.0]))

@@ -5,7 +5,8 @@ name: Timings
 on:
   push:
     paths:
-      - validation/burgers_cost.jl
+      - validation/*_cost.jl
+      - validation/timing.jl
       - .github/workflows/timings.yml
   workflow_dispatch:
 
@@ -17,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      # The environment also holds the plotting packages, which this script does not load.
+      # The environment also holds packages that these scripts do not load.
       JULIA_PKG_PRECOMPILE_AUTO: 0
     steps:
       - uses: actions/checkout@v7
@@ -27,7 +28,8 @@ jobs:
           version: '1.13.5'
       - run: julia --project=validation -e 'using Pkg; Pkg.instantiate()'
       - run: julia --project=validation validation/burgers_cost.jl
+      - run: julia --project=validation validation/euler_cost.jl
       - uses: actions/upload-artifact@v7
         with:
-          name: burgers_cost
-          path: results/burgers_cost.toml
+          name: timings
+          path: results/*_cost.toml
