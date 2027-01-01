@@ -13,5 +13,6 @@ include("analysis.jl")
 include("stability.jl")
 include("time_integration.jl")
 include("sine_wave.jl")
+include("sine_pair.jl")
 
 end
