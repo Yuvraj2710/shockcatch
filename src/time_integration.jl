@@ -70,6 +70,8 @@ function advance_adaptively!(u, dg::DGSEM, duration; fraction, growth_limit = 10
     accept(v) = all(state -> is_admissible(dg.equation, state), v)
     bound = growth_limit * magnitude(u)
     limiter!(u)
+    # The slope limiter itself can leave a state without a positive pressure.
+    accept(u) || return (; time = 0.0, steps = 0, blew_up = false, inadmissible = true)
     t, steps = 0.0, 0
     while t < duration
         remaining = duration - t
