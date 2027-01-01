@@ -9,7 +9,7 @@ using ShockCatch: Advection, DGSEM, LobattoBasis, SSPRK3, advance!, advection_sp
         u = [solution(0.0)]
         method = SSPRK3(u)
         for _ in 1:steps
-            step!(u, method, (du, v) -> (@. du = v * (1 - v)), 2 / steps)
+            step!(u, method, (du, v, t) -> (@. du = v * (1 - v)), 0.0, 2 / steps)
         end
         return abs(u[1] - solution(2.0))
     end
@@ -19,25 +19,33 @@ end
 @testset "Every stage is limited" begin
     # Without the limit the stages would reach 1, 0.5 and 1.
     seen = Float64[]
-    f!(du, u) = (append!(seen, u); du .= 1)
-    limit!(u) = u .= min.(u, 0.3)
+    f!(du, u, t) = (append!(seen, u); du .= 1)
+    limit!(u, t) = u .= min.(u, 0.3)
     u = [0.0]
-    @test step!(u, SSPRK3(u), f!, 1.0, limit!)
+    @test step!(u, SSPRK3(u), f!, 0.0, 1.0, limit!)
     @test seen == [0, 0.3, 0.3]
     @test u == [0.3]
 end
 
+@testset "Every stage knows its time" begin
+    # u' = 3 t^2 is integrated exactly only with the right times, as the quadrature is Simpson's rule.
+    u, limited_at = [0.125], Float64[]
+    step!(u, SSPRK3(u), (du, v, t) -> du .= 3t^2, 0.5, 1.0, (v, t) -> push!(limited_at, t))
+    @test u ≈ [1.5^3] rtol = 1e-15
+    @test limited_at == [1.5, 1.0, 1.5]
+end
+
 @testset "A rejected stage ends the step" begin
-    f!(du, u) = du .= 1
+    f!(du, u, t) = du .= 1
     calls = Ref(0)
     reject_at(n) = u -> (calls[] += 1; calls[] < n)
     for n in 1:3
         calls[] = 0
-        @test !step!([0.0], SSPRK3([0.0]), f!, 1.0, identity, reject_at(n))
+        @test !step!([0.0], SSPRK3([0.0]), f!, 0.0, 1.0, (u, t) -> u, reject_at(n))
         @test calls[] == n
     end
     calls[] = 0
-    @test step!([0.0], SSPRK3([0.0]), f!, 1.0, identity, reject_at(4))
+    @test step!([0.0], SSPRK3([0.0]), f!, 0.0, 1.0, (u, t) -> u, reject_at(4))
 end
 
 @testset "Stable step, p = $p" for p in 1:7

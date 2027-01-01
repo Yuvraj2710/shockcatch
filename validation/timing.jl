@@ -7,14 +7,14 @@ using ShockCatch: SSPRK3, limit!, rhs!, step!, step_limit
 # without the checks that end a failed run.
 function timed_run(u, dg, duration)
     method, limit = SSPRK3(u), step_limit(dg)
-    f!(du, v) = rhs!(du, v, dg)
-    limiter!(v) = limit!(v, dg)
+    f!(du, v, t) = rhs!(du, v, dg, t)
+    limiter!(v, t) = limit!(v, dg, t)
     t, steps = 0.0, 0
     start = time_ns()
-    limiter!(u)
+    limiter!(u, 0.0)
     while t < duration
         dt = min(FRACTION * limit(u), duration - t)
-        step!(u, method, f!, dt, limiter!)
+        step!(u, method, f!, t, dt, limiter!)
         t = dt < duration - t ? t + dt : duration
         steps += 1
     end

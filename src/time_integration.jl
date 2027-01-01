@@ -11,27 +11,27 @@ end
 SSPRK3(u) = SSPRK3(similar(u), similar(u))
 
 """
-    step!(u, method, f!, dt, limit! = identity, accept = Returns(true))
+    step!(u, method, f!, t, dt, limit! = (u, t) -> u, accept = Returns(true))
 
-Advance `u` by one step of size `dt` for u' = f(u), where `f!(du, u)` fills `du`. `limit!` is applied
-to the result of every stage. If `accept` rejects such a result, the step is abandoned and the
-return value is false.
+Advance `u` by one step of size `dt` from time `t` for u' = f(u, t), where `f!(du, u, t)` fills `du`.
+`limit!(u, t)` is applied to the result of every stage, with the time that the stage stands for. If
+`accept` rejects such a result, the step is abandoned and the return value is false.
 """
-function step!(u, method::SSPRK3, f!, dt, limit! = identity, accept = Returns(true))
+function step!(u, method::SSPRK3, f!, t, dt, limit! = (u, t) -> u, accept = Returns(true))
     (; stage, rate) = method
-    f!(rate, u)
+    f!(rate, u, t)
     @. stage = u + dt * rate
-    limit!(stage)
+    limit!(stage, t + dt)
     accept(stage) || return false
-    f!(rate, stage)
+    f!(rate, stage, t + dt)
     @. stage = u + (stage + dt * rate - u) / 4
-    limit!(stage)
+    limit!(stage, t + dt / 2)
     accept(stage) || return false
-    f!(rate, stage)
+    f!(rate, stage, t + dt / 2)
     # Written as an increment because the usual weights 1/3 and 2/3 do not add up to one in floating
     # point, which would shift the mean of u in the same direction at every step.
     @. u = u + 2 * (stage + dt * rate - u) / 3
-    limit!(u)
+    limit!(u, t + dt)
     return accept(u)
 end
 
@@ -40,13 +40,13 @@ end
 
 Advance the solution by `duration` in a given number of equal steps.
 """
-function advance!(u, dg::DGSEM, duration; steps)
-    method = SSPRK3(u)
-    f!(du, v) = rhs!(du, v, dg)
-    limiter!(v) = limit!(v, dg)
-    limiter!(u)
-    for _ in 1:steps
-        step!(u, method, f!, duration / steps, limiter!)
+function advance!(u, dg, duration; steps)
+    method, dt = SSPRK3(u), duration / steps
+    f!(du, v, t) = rhs!(du, v, dg, t)
+    limiter!(v, t) = limit!(v, dg, t)
+    limiter!(u, 0.0)
+    for k in 1:steps
+        step!(u, method, f!, (k - 1) * dt, dt, limiter!)
     end
     return u
 end
@@ -62,21 +62,21 @@ pressure. `observe(u, t)` is called after every step.
 Returns the time reached, the number of steps, whether the run blew up and whether it ended with a
 state that is not admissible.
 """
-function advance_adaptively!(u, dg::DGSEM, duration; fraction, growth_limit = 100, observe = Returns(nothing))
+function advance_adaptively!(u, dg, duration; fraction, growth_limit = 100, observe = Returns(nothing))
     method = SSPRK3(u)
-    f!(du, v) = rhs!(du, v, dg)
-    limiter!(v) = limit!(v, dg)
+    f!(du, v, t) = rhs!(du, v, dg, t)
+    limiter!(v, t) = limit!(v, dg, t)
     limit = step_limit(dg)
     accept(v) = all(state -> is_admissible(dg.equation, state), v)
     bound = growth_limit * magnitude(u)
-    limiter!(u)
+    limiter!(u, 0.0)
     # The slope limiter itself can leave a state without a positive pressure.
     accept(u) || return (; time = 0.0, steps = 0, blew_up = false, inadmissible = true)
     t, steps = 0.0, 0
     while t < duration
         remaining = duration - t
         dt = fraction * limit(u)
-        step!(u, method, f!, min(dt, remaining), limiter!, accept) ||
+        step!(u, method, f!, t, min(dt, remaining), limiter!, accept) ||
             return (; time = t, steps, blew_up = false, inadmissible = true)
         t = dt < remaining ? t + dt : float(duration)
         steps += 1

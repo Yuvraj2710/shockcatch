@@ -205,14 +205,14 @@ end
         function growth(fraction)
             dg = DGSEM(Burgers(), p, 24; capturing = ModalViscosity(1, 0, 1))
             buffer = zeros(p + 1, 24)
-            function heat!(du, u)
+            function heat!(du, u, t)
                 add_derivative!(fill!(buffer, 0), u, dg)
                 add_derivative!(fill!(du, 0), buffer, dg)
             end
             u = randn(Xoshiro(5), p + 1, 24)
             start = norm(u)
             method, dt = SSPRK3(u), fraction * stable_viscous_step(dg.basis) * element_size(dg)^2
-            foreach(_ -> step!(u, method, heat!, dt), 1:2000)
+            foreach(_ -> step!(u, method, heat!, 0.0, dt), 1:2000)
             return norm(u) / start
         end
         @test growth(0.99) < 1.5
@@ -267,12 +267,12 @@ end
     @testset "Largest stable step, p = $p, share $share" for p in 1:6, share in (0.25, 1)
         # A long run with the same share everywhere has to agree with the eigenvalues.
         dg = DGSEM(Advection(1.0), p, 24)
-        f!(du, u) = blend!(rhs!(du, u, dg), u, dg, fill(share, 24))
+        f!(du, u, t) = blend!(rhs!(du, u, dg), u, dg, fill(share, 24))
         function growth(fraction)
             u = randn(Xoshiro(9), p + 1, 24)
             start = norm(u)
             method, dt = SSPRK3(u), fraction * stable_step(dg.basis; low_order_share = share) * element_size(dg)
-            foreach(_ -> step!(u, method, f!, dt), 1:2000)
+            foreach(_ -> step!(u, method, f!, 0.0, dt), 1:2000)
             return norm(u) / start
         end
         @test growth(0.99) < 2
