@@ -5,7 +5,7 @@ logical_cores = 8
 memory_GiB = 16
 processor = "Apple M3"
 system = "arm64-apple-darwin27.2.0"
-threads_used = 6
+threads_used = 3
 
     [environment.packages]
     CairoMakie = "0.15.17"
@@ -25,7 +25,7 @@ manifest_hash = "c7a420e9e9c0c4d8352bbb8a95f3999bc75eae56"
 random_seed = "none, the run uses no random numbers"
 script = "validation/euler_comparison.jl"
 script_hash = "331fbbea5709c4e0a966e84df9cefc5eb4626e0c"
-src_hash = "dcc2afd164c24457632dd2e22a3072d75c87625a"
+src_hash = "5652015b4897d65d27030a7c316d8713e99a132f"
 uncommitted_changes = false
 
 [[series]]
