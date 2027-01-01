@@ -29,6 +29,7 @@ jobs:
       - run: julia --project=validation -e 'using Pkg; Pkg.instantiate()'
       - run: julia --project=validation validation/burgers_cost.jl
       - run: julia --project=validation validation/euler_cost.jl
+      - run: julia --project=validation validation/euler2d_cost.jl
       - uses: actions/upload-artifact@v7
         with:
           name: timings
