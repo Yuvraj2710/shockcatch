@@ -20,7 +20,7 @@ The first column counts all runs: three states, p = 1 to 7 and five meshes from 
 - No method is best in every column, and each one fails somewhere.
 - Subcell blending is the most robust here, and has the thinnest shock from p = 3 on. It costs more than twice the run time.
 - The slope limiter is the cheapest and never blows up. Its error near the shock does not improve with the degree.
-- Artificial viscosity keeps the overshoot to at most <!-- generated: viscosity overshoot -->NaN%<!-- end --> for p ≥ 2, except in three runs in which it does not see the shock at all. Two of them blow up like the plain scheme. It is the most expensive method.
+- Artificial viscosity keeps the overshoot to at most <!-- generated: viscosity overshoot -->3%<!-- end --> for p ≥ 2, except in three runs in which it does not see the shock at all. Two of them blow up like the plain scheme. It is the most expensive method.
 - Where the plain scheme survives, its L1 error is usually smaller than with the limiter or the viscosity. Only the blending matches it.
 
 ## Methods
