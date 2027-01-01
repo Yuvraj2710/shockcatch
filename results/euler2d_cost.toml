@@ -1,0 +1,293 @@
+[environment]
+blas = ["libopenblas64_.so"]
+julia = "1.13.5"
+logical_cores = 4
+memory_GiB = 15
+processor = "Intel(R) Xeon(R) 6975P-C"
+system = "x86_64-linux-gnu"
+threads_used = 1
+
+    [environment.packages]
+    CairoMakie = "0.15.17"
+    Dates = "1.11.0"
+    LinearAlgebra = "1.13.0"
+    Pkg = "1.13.0"
+    Printf = "1.11.0"
+    SHA = "1.0.0"
+    ShockCatch = "0.1.0"
+    StaticArrays = "1.9.27"
+    TOML = "1.0.3"
+    Trixi = "0.18.16"
+
+[provenance]
+date = "2027-01-01"
+manifest_hash = "c7a420e9e9c0c4d8352bbb8a95f3999bc75eae56"
+random_seed = "none, the run uses no random numbers"
+script = "validation/euler2d_cost.jl"
+script_hash = "b3f5950a32678a4a3438b98de22bd8ff853b3f1c"
+src_hash = "5652015b4897d65d27030a7c316d8713e99a132f"
+uncommitted_changes = false
+
+[[series]]
+case = "vortex"
+elements = 40
+fastest_seconds = 0.011142376
+flux = "hllc"
+median_seconds = 0.011159068
+method = "none"
+nanoseconds_per_step_and_dof = 39.56809659090909
+p = 1
+steps = 11
+[[series]]
+case = "vortex"
+elements = 40
+fastest_seconds = 0.035633761
+flux = "hllc"
+median_seconds = 0.035670794
+method = "limiter"
+nanoseconds_per_step_and_dof = 63.27017223011364
+p = 1
+steps = 22
+[[series]]
+case = "vortex"
+elements = 40
+fastest_seconds = 0.02422147
+flux = "hllc"
+median_seconds = 0.024311106
+method = "viscosity"
+nanoseconds_per_step_and_dof = 78.84593098958334
+p = 1
+steps = 12
+[[series]]
+case = "vortex"
+elements = 40
+fastest_seconds = 0.020790052
+flux = "hllc"
+median_seconds = 0.020920325
+method = "blending"
+nanoseconds_per_step_and_dof = 54.140760416666666
+p = 1
+steps = 15
+[[series]]
+case = "vortex"
+elements = 40
+fastest_seconds = 0.060567413
+flux = "hllc"
+median_seconds = 0.060640396
+method = "none"
+nanoseconds_per_step_and_dof = 31.864169297138048
+p = 2
+steps = 33
+[[series]]
+case = "vortex"
+elements = 40
+fastest_seconds = 0.081013453
+flux = "hllc"
+median_seconds = 0.08130514
+method = "limiter"
+nanoseconds_per_step_and_dof = 42.62071390993266
+p = 2
+steps = 33
+[[series]]
+case = "vortex"
+elements = 40
+fastest_seconds = 0.134840351
+flux = "hllc"
+median_seconds = 0.134896068
+method = "viscosity"
+nanoseconds_per_step_and_dof = 70.9387368476431
+p = 2
+steps = 33
+[[series]]
+case = "vortex"
+elements = 40
+fastest_seconds = 0.084329442
+flux = "hllc"
+median_seconds = 0.084428242
+method = "blending"
+nanoseconds_per_step_and_dof = 44.365236742424244
+p = 2
+steps = 33
+[[series]]
+case = "vortex"
+elements = 40
+fastest_seconds = 0.198105437
+flux = "hllc"
+median_seconds = 0.198842944
+method = "none"
+nanoseconds_per_step_and_dof = 29.763437049278846
+p = 3
+steps = 65
+[[series]]
+case = "vortex"
+elements = 40
+fastest_seconds = 0.24352476
+flux = "hllc"
+median_seconds = 0.244579442
+method = "limiter"
+nanoseconds_per_step_and_dof = 36.58725360576923
+p = 3
+steps = 65
+[[series]]
+case = "vortex"
+elements = 40
+fastest_seconds = 0.431768736
+flux = "hllc"
+median_seconds = 0.432038984
+method = "viscosity"
+nanoseconds_per_step_and_dof = 64.86910096153846
+p = 3
+steps = 65
+[[series]]
+case = "vortex"
+elements = 40
+fastest_seconds = 0.265812001
+flux = "hllc"
+median_seconds = 0.266114126
+method = "blending"
+nanoseconds_per_step_and_dof = 39.935697265625
+p = 3
+steps = 65
+[[series]]
+case = "vortex"
+elements = 40
+fastest_seconds = 0.501124973
+flux = "hllc"
+median_seconds = 0.5040057
+method = "none"
+nanoseconds_per_step_and_dof = 29.00028778935185
+p = 4
+steps = 108
+[[series]]
+case = "vortex"
+elements = 40
+fastest_seconds = 0.593694144
+flux = "hllc"
+median_seconds = 0.594658072
+method = "limiter"
+nanoseconds_per_step_and_dof = 34.3573
+p = 4
+steps = 108
+[[series]]
+case = "vortex"
+elements = 40
+fastest_seconds = 1.191945833
+flux = "hllc"
+median_seconds = 1.198942198
+method = "viscosity"
+nanoseconds_per_step_and_dof = 68.97834681712963
+p = 4
+steps = 108
+[[series]]
+case = "vortex"
+elements = 40
+fastest_seconds = 0.727287542
+flux = "hllc"
+median_seconds = 0.728955109
+method = "blending"
+nanoseconds_per_step_and_dof = 42.088399421296295
+p = 4
+steps = 108
+[[series]]
+case = "double Mach reflection"
+elements = 12
+fastest_seconds = 0.762785137
+flux = "hllc"
+median_seconds = 0.763522002
+method = "none"
+nanoseconds_per_step_and_dof = 30.25127356853324
+p = 3
+steps = 342
+[[series]]
+case = "double Mach reflection"
+elements = 12
+fastest_seconds = 0.863162696
+flux = "hllc"
+median_seconds = 0.87015106
+method = "limiter"
+nanoseconds_per_step_and_dof = 37.40381258042687
+p = 3
+steps = 313
+[[series]]
+case = "double Mach reflection"
+elements = 12
+fastest_seconds = 2.304697556
+flux = "hllc"
+median_seconds = 2.308379208
+method = "viscosity"
+nanoseconds_per_step_and_dof = 69.62018086585158
+p = 3
+steps = 449
+[[series]]
+case = "double Mach reflection"
+elements = 12
+fastest_seconds = 1.437396786
+flux = "hllc"
+median_seconds = 1.438304607
+method = "blending"
+nanoseconds_per_step_and_dof = 55.2292964600301
+p = 3
+steps = 353
+[[series]]
+case = "double Mach reflection"
+elements = 12
+fastest_seconds = 0.629739211
+flux = "rusanov"
+median_seconds = 0.630411927
+method = "none"
+nanoseconds_per_step_and_dof = 24.265297436955
+p = 3
+steps = 352
+[[series]]
+case = "double Mach reflection"
+elements = 12
+fastest_seconds = 0.716185521
+flux = "rusanov"
+median_seconds = 0.7184939
+method = "limiter"
+nanoseconds_per_step_and_dof = 31.538596809684456
+p = 3
+steps = 308
+[[series]]
+case = "double Mach reflection"
+elements = 12
+fastest_seconds = 2.145022839
+flux = "rusanov"
+median_seconds = 2.149870658
+method = "viscosity"
+nanoseconds_per_step_and_dof = 63.38504194538059
+p = 3
+steps = 459
+[[series]]
+case = "double Mach reflection"
+elements = 12
+fastest_seconds = 1.006884419
+flux = "rusanov"
+median_seconds = 1.009313872
+method = "blending"
+nanoseconds_per_step_and_dof = 44.48450802703979
+p = 3
+steps = 307
+
+[settings]
+elements = "per direction for the vortex, on a length of one for the double Mach reflection"
+fraction_of_limit = 0.5
+nanoseconds_per_step_and_dof = "degrees of freedom are the nodes times the four variables"
+positivity_limiter = true
+repetitions = 5
+seconds = "whole run without setup and compilation"
+
+    [settings.durations]
+    "double Mach reflection" = 0.1
+    vortex = 0.5
+
+    [settings.parameters.blending]
+    largest_share = 0.7
+
+    [settings.parameters.limiter]
+    tvb_constant = 2.0
+
+    [settings.parameters.viscosity]
+    half_width = 0.5
+    offset = -2.0
+    strength = 0.35
