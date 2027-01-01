@@ -1,4 +1,4 @@
-include("plane.jl")
+isdefined(@__MODULE__, :calm_field) || include("plane.jl")
 using ShockCatch: DGSEM, DGSEM2D, FixedStates, Joined, Periodic, PositivityLimiter, Prescribed, Wall, advance!, characteristics,
                   coordinates, density, flux, hllc, integral, is_admissible, limit!, local_lax_friedrichs, max_speed,
                   max_speed_any_direction, pressure, rhs!, sound_speed, speed_sum, step_limit, velocity
