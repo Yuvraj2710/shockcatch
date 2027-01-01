@@ -100,6 +100,16 @@ end
         @test !slope_kept(1.01)
     end
 
+    @testset "Oscillation between unchanged face values, p = $p" for p in 3:5
+        # The published criterion looks at the face values only, so it does not see this one.
+        dg = DGSEM(Burgers(), p, 10; capturing = SlopeLimiter(0))
+        bump = [x * (1 - x^2) for x in dg.basis.nodes]
+        u = repeat(Float64.(1:10)', p + 1) .+ 0.2 .* dg.basis.nodes .+ 5 .* bump
+        interior = limit!(copy(u), dg)[:, 2:9]
+        @test interior == u[:, 2:9]
+        @test maximum(interior[:, 4]) > 6
+    end
+
     @testset "Every stage is limited, p = $p" for p in 1:3
         dg = DGSEM(Burgers(), p, 20; capturing = SlopeLimiter(0))
         start = randn(Xoshiro(8), p + 1, 20)
