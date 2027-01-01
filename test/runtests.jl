@@ -12,6 +12,7 @@ using ShockCatch
     include("burgers.jl")
     include("shock_capturing.jl")
     include("euler.jl")
+    include("riemann.jl")
     include("positivity.jl")
     include("results.jl")
 end
