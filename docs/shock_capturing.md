@@ -175,16 +175,16 @@ Run time for 2 + sin x on 64 elements up to two shock times, relative to the pla
 <!-- generated: capturing cost -->
 | p | none, ns per step and unknown | slope limiter | artificial viscosity | subcell blending |
 | --- | --- | --- | --- | --- |
-| 1 | 34 | 1.3 × 1.98 = 2.5 | 2.5 × 1.34 = 3.3 | 2.0 × 1.31 = 2.6 |
-| 2 | 28 | 1.2 × 0.94 = 1.1 | 2.3 × 1.40 = 3.3 | 2.1 × 1.24 = 2.6 |
-| 3 | 25 | 1.2 × 0.95 = 1.1 | 2.1 × 1.53 = 3.3 | 2.0 × 1.24 = 2.4 |
-| 4 | 23 | 1.2 × 0.95 = 1.1 | 2.3 × 1.49 = 3.4 | 2.0 × 1.25 = 2.5 |
-| 5 | 21 | 1.2 × 0.95 = 1.1 | 2.5 × 1.52 = 3.7 | 2.1 × 1.29 = 2.7 |
-| 6 | 21 | 1.2 × 0.95 = 1.1 | 2.5 × 1.60 = 4.0 | 2.2 × 1.33 = 2.9 |
-| 7 | 13 | 1.2 × 0.95 = 1.2 | 3.5 × 1.69 = 5.9 | 2.7 × 1.36 = 3.6 |
+| 1 | 31 | 1.3 × 1.98 = 2.5 | 2.5 × 1.34 = 3.3 | 2.0 × 1.31 = 2.6 |
+| 2 | 25 | 1.2 × 0.94 = 1.2 | 2.3 × 1.40 = 3.3 | 2.1 × 1.24 = 2.6 |
+| 3 | 23 | 1.2 × 0.95 = 1.2 | 2.1 × 1.53 = 3.3 | 1.9 × 1.24 = 2.4 |
+| 4 | 21 | 1.2 × 0.95 = 1.1 | 2.3 × 1.49 = 3.4 | 2.0 × 1.25 = 2.5 |
+| 5 | 19 | 1.2 × 0.95 = 1.1 | 2.3 × 1.52 = 3.5 | 2.0 × 1.29 = 2.6 |
+| 6 | 19 | 1.2 × 0.95 = 1.1 | 2.5 × 1.60 = 4.0 | 2.2 × 1.33 = 2.9 |
+| 7 | 12 | 1.2 × 0.95 = 1.2 | 3.5 × 1.69 = 5.9 | 2.7 × 1.36 = 3.6 |
 <!-- end -->
 
-These are times of this implementation on one thread of an <!-- generated: timing processor -->INTEL(R) XEON(R) PLATINUM 8573C<!-- end --> in a GitHub runner, as the fastest of 30 repetitions. The median is at most <!-- generated: timing noise -->8%<!-- end --> slower. The limiter takes fewer steps than the plain scheme for p ≥ 2, because the overshoot of the plain scheme raises the wave speed.
+These are times of this implementation on one thread of an <!-- generated: timing processor -->Intel(R) Xeon(R) 6975P-C<!-- end --> in a GitHub runner, as the fastest of 30 repetitions. The median is at most <!-- generated: timing noise -->4%<!-- end --> slower. The limiter takes fewer steps than the plain scheme for p ≥ 2, because the overshoot of the plain scheme raises the wave speed.
 
 ## Where the methods fail
 

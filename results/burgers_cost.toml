@@ -2,8 +2,8 @@
 blas = ["libopenblas64_.so"]
 julia = "1.13.5"
 logical_cores = 4
-memory_GiB = 16
-processor = "INTEL(R) XEON(R) PLATINUM 8573C"
+memory_GiB = 15
+processor = "Intel(R) Xeon(R) 6975P-C"
 system = "x86_64-linux-gnu"
 threads_used = 1
 
@@ -25,203 +25,203 @@ manifest_hash = "c7a420e9e9c0c4d8352bbb8a95f3999bc75eae56"
 random_seed = "none, the run uses no random numbers"
 script = "validation/burgers_cost.jl"
 script_hash = "7330ef80774cefb96a4244f98b7624822d6438e2"
-src_hash = "dcc2afd164c24457632dd2e22a3072d75c87625a"
+src_hash = "5652015b4897d65d27030a7c316d8713e99a132f"
 uncommitted_changes = false
 
 [[series]]
-fastest_seconds = 0.00053509
-median_seconds = 0.000568222
+fastest_seconds = 0.000493085
+median_seconds = 0.000498613
 method = "none"
-nanoseconds_per_step_and_dof = 33.712827620967744
+nanoseconds_per_step_and_dof = 31.06634324596774
 p = 1
 steps = 124
 [[series]]
-fastest_seconds = 0.00133889
-median_seconds = 0.00140592
+fastest_seconds = 0.001238552
+median_seconds = 0.001264771
 method = "limiter"
-nanoseconds_per_step_and_dof = 42.69419642857143
+nanoseconds_per_step_and_dof = 39.49464285714286
 p = 1
 steps = 245
 [[series]]
-fastest_seconds = 0.001777275
-median_seconds = 0.001857051
+fastest_seconds = 0.001640848
+median_seconds = 0.001657329
 method = "viscosity"
-nanoseconds_per_step_and_dof = 83.64434299698796
+nanoseconds_per_step_and_dof = 77.22364457831326
 p = 1
 steps = 166
 [[series]]
-fastest_seconds = 0.001391923
-median_seconds = 0.0014674
+fastest_seconds = 0.00126515
+median_seconds = 0.00128283
 method = "blending"
-nanoseconds_per_step_and_dof = 66.71410084355828
+nanoseconds_per_step_and_dof = 60.637940950920246
 p = 1
 steps = 163
 [[series]]
-fastest_seconds = 0.001538495
-median_seconds = 0.001601871
+fastest_seconds = 0.001394961
+median_seconds = 0.001410156
 method = "none"
-nanoseconds_per_step_and_dof = 27.822898582175927
+nanoseconds_per_step_and_dof = 25.227159288194443
 p = 2
 steps = 288
 [[series]]
-fastest_seconds = 0.001763755
-median_seconds = 0.00184274
+fastest_seconds = 0.0016351
+median_seconds = 0.001648749
 method = "limiter"
-nanoseconds_per_step_and_dof = 33.7728821997549
+nanoseconds_per_step_and_dof = 31.30935968137255
 p = 2
 steps = 272
 [[series]]
-fastest_seconds = 0.00501863
-median_seconds = 0.005200273
+fastest_seconds = 0.004567161
+median_seconds = 0.004586353
 method = "viscosity"
-nanoseconds_per_step_and_dof = 64.69974731848185
+nanoseconds_per_step_and_dof = 58.879447710396036
 p = 2
 steps = 404
 [[series]]
-fastest_seconds = 0.003993573
-median_seconds = 0.004250821
+fastest_seconds = 0.003614385
+median_seconds = 0.003649482
 method = "blending"
-nanoseconds_per_step_and_dof = 58.10016585195532
+nanoseconds_per_step_and_dof = 52.58358065642458
 p = 2
 steps = 358
 [[series]]
-fastest_seconds = 0.00325104
-median_seconds = 0.003448486
+fastest_seconds = 0.003009157
+median_seconds = 0.003030035
 method = "none"
-nanoseconds_per_step_and_dof = 25.19717261904762
+nanoseconds_per_step_and_dof = 23.322459387400794
 p = 3
 steps = 504
 [[series]]
-fastest_seconds = 0.003723177
-median_seconds = 0.003928998
+fastest_seconds = 0.003467726
+median_seconds = 0.0034864
 method = "limiter"
-nanoseconds_per_step_and_dof = 30.362547299060545
+nanoseconds_per_step_and_dof = 28.279341727557412
 p = 3
 steps = 479
 [[series]]
-fastest_seconds = 0.010586269
-median_seconds = 0.011326839
+fastest_seconds = 0.009833783
+median_seconds = 0.009858232
 method = "viscosity"
-nanoseconds_per_step_and_dof = 53.56556124514249
+nanoseconds_per_step_and_dof = 49.758050315738345
 p = 3
 steps = 772
 [[series]]
-fastest_seconds = 0.007911186
-median_seconds = 0.00833276
+fastest_seconds = 0.007200461
+median_seconds = 0.007231443
 method = "blending"
-nanoseconds_per_step_and_dof = 49.60364416131622
+nanoseconds_per_step_and_dof = 45.147352778892454
 p = 3
 steps = 623
 [[series]]
-fastest_seconds = 0.005566922
-median_seconds = 0.005871233
+fastest_seconds = 0.005045533
+median_seconds = 0.00507357
 method = "none"
-nanoseconds_per_step_and_dof = 22.7110068537859
+nanoseconds_per_step_and_dof = 20.583930319843343
 p = 4
 steps = 766
 [[series]]
-fastest_seconds = 0.00638046
-median_seconds = 0.00659794
+fastest_seconds = 0.005755625
+median_seconds = 0.005804889
 method = "limiter"
-nanoseconds_per_step_and_dof = 27.42632393397524
+nanoseconds_per_step_and_dof = 24.74047885144429
 p = 4
 steps = 727
 [[series]]
-fastest_seconds = 0.019122822
-median_seconds = 0.01982202
+fastest_seconds = 0.017001979
+median_seconds = 0.01729815
 method = "viscosity"
-nanoseconds_per_step_and_dof = 52.236729676573425
+nanoseconds_per_step_and_dof = 46.44334298513986
 p = 4
 steps = 1144
 [[series]]
-fastest_seconds = 0.013944108
-median_seconds = 0.014927296
+fastest_seconds = 0.01265837
+median_seconds = 0.012785245
 method = "blending"
-nanoseconds_per_step_and_dof = 45.3909765625
+nanoseconds_per_step_and_dof = 41.205631510416666
 p = 4
 steps = 960
 [[series]]
-fastest_seconds = 0.008400131
-median_seconds = 0.008828049
+fastest_seconds = 0.007924572
+median_seconds = 0.00797103
 method = "none"
-nanoseconds_per_step_and_dof = 20.501725534989067
+nanoseconds_per_step_and_dof = 19.341055529522023
 p = 5
 steps = 1067
 [[series]]
-fastest_seconds = 0.009658986
-median_seconds = 0.010109196
+fastest_seconds = 0.008893794
+median_seconds = 0.008936988
 method = "limiter"
-nanoseconds_per_step_and_dof = 24.83080885982231
+nanoseconds_per_step_and_dof = 22.863693854886474
 p = 5
 steps = 1013
 [[series]]
-fastest_seconds = 0.03132331
-median_seconds = 0.032393476
+fastest_seconds = 0.027809348
+median_seconds = 0.02799559
 method = "viscosity"
-nanoseconds_per_step_and_dof = 50.35254308127572
+nanoseconds_per_step_and_dof = 44.703813014403295
 p = 5
 steps = 1620
 [[series]]
-fastest_seconds = 0.022676908
-median_seconds = 0.023459631
+fastest_seconds = 0.020654999
+median_seconds = 0.020755736
 method = "blending"
-nanoseconds_per_step_and_dof = 42.91747668362403
+nanoseconds_per_step_and_dof = 39.09088655220446
 p = 5
 steps = 1376
 [[series]]
-fastest_seconds = 0.012975959
-median_seconds = 0.013451776
+fastest_seconds = 0.011740393
+median_seconds = 0.011816422
 method = "none"
-nanoseconds_per_step_and_dof = 20.60042261481406
+nanoseconds_per_step_and_dof = 18.638858019203415
 p = 6
 steps = 1406
 [[series]]
-fastest_seconds = 0.014250985
-median_seconds = 0.014733082
+fastest_seconds = 0.013124678
+median_seconds = 0.013240413
 method = "limiter"
-nanoseconds_per_step_and_dof = 23.827890917602996
+nanoseconds_per_step_and_dof = 21.944686329588016
 p = 6
 steps = 1335
 [[series]]
-fastest_seconds = 0.051753116
-median_seconds = 0.05406361
+fastest_seconds = 0.046976024
+median_seconds = 0.047270377
 method = "viscosity"
-nanoseconds_per_step_and_dof = 51.43381487724208
+nanoseconds_per_step_and_dof = 46.686196094644444
 p = 6
 steps = 2246
 [[series]]
-fastest_seconds = 0.037725889
-median_seconds = 0.03883731
+fastest_seconds = 0.033558612
+median_seconds = 0.033849761
 method = "blending"
-nanoseconds_per_step_and_dof = 45.104217279439894
+nanoseconds_per_step_and_dof = 40.12191541051343
 p = 6
 steps = 1867
 [[series]]
-fastest_seconds = 0.012018182
-median_seconds = 0.012353026
+fastest_seconds = 0.01081693
+median_seconds = 0.010860859
 method = "none"
-nanoseconds_per_step_and_dof = 13.157517779568385
+nanoseconds_per_step_and_dof = 11.842385877942824
 p = 7
 steps = 1784
 [[series]]
-fastest_seconds = 0.013981042
-median_seconds = 0.014401125
+fastest_seconds = 0.012784829
+median_seconds = 0.012837593
 method = "limiter"
-nanoseconds_per_step_and_dof = 16.14826886827321
+nanoseconds_per_step_and_dof = 14.766628705277942
 p = 7
 steps = 1691
 [[series]]
-fastest_seconds = 0.070558342
-median_seconds = 0.072680275
+fastest_seconds = 0.064284944
+median_seconds = 0.066407882
 method = "viscosity"
-nanoseconds_per_step_and_dof = 45.6927260340683
+nanoseconds_per_step_and_dof = 41.630149618700266
 p = 7
 steps = 3016
 [[series]]
-fastest_seconds = 0.043647969
-median_seconds = 0.045456369
+fastest_seconds = 0.03912441
+median_seconds = 0.040510603
 method = "blending"
-nanoseconds_per_step_and_dof = 35.05342905144943
+nanoseconds_per_step_and_dof = 31.42058523077714
 p = 7
 steps = 2432
 
