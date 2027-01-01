@@ -1,7 +1,7 @@
 # Runs with shock capturing and the measures taken from them, shared by the tuning and the comparison.
 
 using ShockCatch: Burgers, DGSEM, ModalViscosity, NoCapturing, Samples, SlopeLimiter, SubcellBlending,
-                  advance_adaptively!, coordinates, exact_solution, shock_time
+                  advance_adaptively!, coordinates, element_size, exact_solution, shock_time
 
 const FRACTION = 0.5        # of the largest stable step
 const GROWTH_LIMIT = 100.0  # a run counts as blown up once max|u| exceeds this many times its start
