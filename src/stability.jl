@@ -66,7 +66,15 @@ end
 
 Function that returns an estimate of the largest stable step for a solution `u` of `dg`.
 """
-step_limit(dg::DGSEM) = step_limit(dg, dg.capturing)
+step_limit(dg::DGSEM) = positive_step_limit(dg, step_limit(dg, dg.capturing), dg.positivity)
+
+positive_step_limit(dg, limit, ::NoPositivity) = limit
+
+# Half the returned step satisfies the condition under which the element means stay admissible.
+function positive_step_limit(dg, limit, ::PositivityLimiter)
+    bound = dg.basis.weights[1] * element_size(dg)
+    return u -> min(limit(u), bound / largest_speed(u, dg))
+end
 
 largest_speed(u, dg) = maximum(v -> max_speed(dg.equation, v), u)
 

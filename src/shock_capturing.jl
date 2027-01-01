@@ -41,15 +41,22 @@ end
 
 SubcellBlending() = SubcellBlending(0.5)
 
-workspace(::NoCapturing, basis, elements) = nothing
-workspace(::SlopeLimiter, basis, elements) = (; means = zeros(elements))
-workspace(::ModalViscosity, basis, elements) =
-    (; to_modes = modal_matrix(basis), viscosity = zeros(elements), faces = zeros(elements),
-       gradient = zeros(length(basis.nodes), elements))
-workspace(::SubcellBlending, basis, elements) =
-    (; to_modes = modal_matrix(basis), share = zeros(elements), smoothed = zeros(elements))
+# Variable of a system that the sensor examines, as proposed for the Euler equations in both papers.
+sensor_variable(::ModalViscosity, equation, u) = u
+sensor_variable(::SubcellBlending, equation, u) = u
+sensor_variable(::ModalViscosity, ::Euler, u) = density(u)
+sensor_variable(::SubcellBlending, equation::Euler, u) = density(u) * pressure(equation, u)
 
-limit!(u, dg) = limit!(u, dg, dg.capturing)
+workspace(::NoCapturing, equation, basis, elements) = nothing
+workspace(::SlopeLimiter, equation, basis, elements) = (; means = zeros(state_type(equation), elements))
+workspace(::ModalViscosity, equation, basis, elements) =
+    (; to_modes = modal_matrix(basis), sensed = zeros(length(basis.nodes)), viscosity = zeros(elements),
+       faces = zeros(state_type(equation), elements + 1), gradient = zeros(state_type(equation), length(basis.nodes), elements))
+workspace(::SubcellBlending, equation, basis, elements) =
+    (; to_modes = modal_matrix(basis), sensed = zeros(length(basis.nodes)), share = zeros(elements), smoothed = zeros(elements))
+
+"Apply the slope limiter and the positivity limiter of `dg`, if there are any, to the solution."
+limit!(u, dg) = keep_positive!(limit!(u, dg, dg.capturing), dg, dg.positivity)
 limit!(u, dg, capturing) = u
 capture!(du, u, dg, capturing) = du
 
@@ -57,26 +64,33 @@ capture!(du, u, dg, capturing) = du
 
 minmod(a, b, c) = sign(a) == sign(b) == sign(c) ? sign(a) * min(abs(a), abs(b), abs(c)) : zero(a)
 
+outer_states(boundary) = (nothing, nothing)
+outer_states(boundary::FixedStates) = (boundary.left, boundary.right)
+
+# For a system each characteristic variable of the element mean is limited like a scalar.
 function limit!(u, dg, limiter::SlopeLimiter)
     (; nodes, weights) = dg.basis
     (; means) = dg.work
     threshold = limiter.tvb_constant * element_size(dg)^2
     elements, last_node = dg.elements, length(nodes)
     limited(a, b, c) = abs(a) <= threshold ? a : minmod(a, b, c)
+    outside_left, outside_right = outer_states(dg.boundary)
     slope_norm = sum(w * x^2 for (w, x) in zip(weights, nodes))
     @inbounds for e in 1:elements
         means[e] = sum(weights[i] * u[i, e] for i in eachindex(weights)) / 2
     end
     @inbounds for e in 1:elements
         mean = means[e]
-        backward = mean - means[e == 1 ? elements : e - 1]
-        forward = means[e == elements ? 1 : e + 1] - mean
-        right, left = u[last_node, e] - mean, mean - u[1, e]
-        limited(right, backward, forward) == right && limited(left, backward, forward) == left && continue
-        slope = sum(weights[i] * nodes[i] * u[i, e] for i in eachindex(weights)) / slope_norm
-        slope = limited(slope, backward, forward)
+        to, back = characteristics(dg.equation, mean)
+        backward = to * (mean - left_of(means, e, dg, outside_left))
+        forward = to * (right_of(means, e, dg, outside_right) - mean)
+        right, left = to * (u[last_node, e] - mean), to * (mean - u[1, e])
+        kept = map((r, l, b, f) -> limited(r, b, f) == r && limited(l, b, f) == l, right, left, backward, forward)
+        all(kept) && continue
+        slope = to * (sum(weights[i] * nodes[i] * u[i, e] for i in eachindex(weights)) / slope_norm)
+        slope = map(limited, slope, backward, forward)
         for i in eachindex(nodes)
-            u[i, e] = mean + slope * nodes[i]
+            u[i, e] = mean + back * map(ifelse, kept, to * (u[i, e] - mean), slope * nodes[i])
         end
     end
     return u
@@ -91,11 +105,11 @@ function modal_matrix(basis)
     return inv(values)
 end
 
-# Squared modal coefficient number k (from 1) of element e.
-@inline function modal_energy(to_modes, u, k, e)
+# Squared modal coefficient number k (from 1) of the nodal values v.
+@inline function modal_energy(to_modes, v, k)
     coefficient = 0.0
-    @inbounds for i in axes(u, 1)
-        coefficient += to_modes[k, i] * u[i, e]
+    @inbounds for i in eachindex(v)
+        coefficient += to_modes[k, i] * v[i]
     end
     return coefficient^2
 end
@@ -103,16 +117,19 @@ end
 # Artificial viscosity
 
 function element_viscosity!(viscosity, u, dg, method::ModalViscosity)
-    (; to_modes) = dg.work
+    (; to_modes, sensed) = dg.work
     modes = size(u, 1)
     p = modes - 1
     centre = -4 * log10(p) + method.offset
     for e in axes(u, 2)
         total, highest, speed = 0.0, 0.0, 0.0
+        for i in 1:modes
+            sensed[i] = sensor_variable(method, dg.equation, u[i, e])
+            speed = max(speed, max_speed(dg.equation, u[i, e]))
+        end
         for k in 1:modes
-            highest = modal_energy(to_modes, u, k, e)
+            highest = modal_energy(to_modes, sensed, k)
             total += highest
-            speed = max(speed, max_speed(dg.equation, u[k, e]))
         end
         full = method.strength * speed * element_size(dg) / p
         # A solution that vanishes, or has no highest mode, gives log10(0) = -Inf or 0 / 0.
@@ -132,35 +149,37 @@ function capture!(du, u, dg, method::ModalViscosity)
     (; viscosity, gradient) = dg.work
     element_viscosity!(viscosity, u, dg, method)
     all(iszero, viscosity) && return du
-    elements = dg.elements
     viscous(e) = viscosity[e] > 0
     # The viscous flux of an element also acts on both neighbours. All others can be skipped.
-    affected(e) = viscous(e) || viscous(e == 1 ? elements : e - 1) || viscous(e == elements ? 1 : e + 1)
-    fill!(gradient, 0)
+    affected(e) = viscous(e) || left_of(viscosity, e, dg, 0.0) > 0 || right_of(viscosity, e, dg, 0.0) > 0
+    fill!(gradient, zero(eltype(gradient)))
     add_derivative!(gradient, u, dg, viscous)
     for e in axes(u, 2), i in axes(u, 1)
         gradient[i, e] *= viscosity[e]
     end
-    return add_derivative!(du, gradient, dg, affected)
+    # Nothing diffuses through a fixed end, so that only the numerical flux changes the integral there.
+    return add_derivative!(du, gradient, dg, affected, zero)
 end
 
 # Adds the derivative of v in the selected elements, with the mean of both sides as the value at a
 # face. Applied twice this is the first method of Bassi and Rebay. It treats left and right alike and
-# never adds energy.
-function add_derivative!(dv, v, dg, selected = Returns(true))
+# never adds energy. At a fixed end the face value is that of `at_end` for the value inside.
+function add_derivative!(dv, v, dg, selected = Returns(true), at_end = identity)
     D, weights, faces = dg.basis.derivative, dg.basis.weights, dg.work.faces
     elements, last_node = size(v, 2), size(v, 1)
     scale = 2 / element_size(dg)
     @inbounds for e in 1:elements
-        faces[e] = (v[last_node, e == 1 ? elements : e - 1] + v[1, e]) / 2
+        faces[e] = e == 1 && !(dg.boundary isa Periodic) ? at_end(v[1, 1]) :
+                   (v[last_node, e == 1 ? elements : e - 1] + v[1, e]) / 2
     end
+    faces[end] = dg.boundary isa Periodic ? faces[1] : at_end(v[last_node, elements])
     @inbounds for e in 1:elements
         selected(e) || continue
         for j in axes(v, 1), i in axes(v, 1)
             dv[i, e] += scale * D[i, j] * v[j, e]
         end
         dv[1, e] -= scale * (faces[e] - v[1, e]) / weights[1]
-        dv[last_node, e] += scale * (faces[e == elements ? 1 : e + 1] - v[last_node, e]) / weights[end]
+        dv[last_node, e] += scale * (faces[e+1] - v[last_node, e]) / weights[end]
     end
     return dv
 end
@@ -170,17 +189,20 @@ end
 const SMALLEST_SHARE = 0.001
 
 function blending_shares!(dg, u, method::SubcellBlending)
-    (; to_modes, share, smoothed) = dg.work
+    (; to_modes, sensed, share, smoothed) = dg.work
     modes, elements = size(u)
     threshold = 0.5 * 10^(-1.8 * modes^(1 / 4))
     sharpness = log((1 - 0.0001) / 0.0001)
     ratio(part, total) = total > 0 ? part / total : 0.0
     for e in 1:elements
+        for i in 1:modes
+            sensed[i] = sensor_variable(method, dg.equation, u[i, e])
+        end
         below = 0.0
         for k in 1:modes-2
-            below += modal_energy(to_modes, u, k, e)
+            below += modal_energy(to_modes, sensed, k)
         end
-        second, highest = modal_energy(to_modes, u, modes - 1, e), modal_energy(to_modes, u, modes, e)
+        second, highest = modal_energy(to_modes, sensed, modes - 1), modal_energy(to_modes, sensed, modes)
         sensor = ratio(highest, below + second + highest)
         # The second highest mode is included because modes of one parity can vanish by symmetry. For
         # p = 1 it is the mean, whose share is always one and says nothing about smoothness.
@@ -190,7 +212,7 @@ function blending_shares!(dg, u, method::SubcellBlending)
         share[e] = min(value, method.largest)
     end
     for e in 1:elements
-        smoothed[e] = max(share[e], share[e == 1 ? elements : e - 1] / 2, share[e == elements ? 1 : e + 1] / 2)
+        smoothed[e] = max(share[e], left_of(share, e, dg, 0.0) / 2, right_of(share, e, dg, 0.0) / 2)
     end
     return smoothed
 end
@@ -212,7 +234,7 @@ function blend!(du, u, dg, share)
         share[e] == 0 && continue
         left = face_flux[e]
         for i in 1:last_node
-            right = i == last_node ? face_flux[e == elements ? 1 : e + 1] : numerical_flux(equation, u[i, e], u[i+1, e])
+            right = i == last_node ? face_flux[e+1] : numerical_flux(equation, u[i, e], u[i+1, e])
             low_order = -scale * (right - left) / weights[i]
             du[i, e] = (1 - share[e]) * du[i, e] + share[e] * low_order
             left = right

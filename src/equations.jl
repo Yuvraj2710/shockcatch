@@ -1,3 +1,8 @@
+# What the scheme needs to know about an equation. These are the answers for a scalar one.
+state_type(equation) = Float64
+is_admissible(equation, u) = true
+characteristics(equation, u) = (1.0, 1.0)
+
 "Burgers' equation, u_t + (u^2 / 2)_x = 0."
 struct Burgers end
 
