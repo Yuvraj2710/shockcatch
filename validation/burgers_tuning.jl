@@ -14,7 +14,7 @@ const LARGEST_OVERSHOOT = 0.05
 candidates = [
     [("limiter", Dict("tvb_constant" => M)) for M in (0.0, 0.5, 1.0, 2.0, 3.0, 4.0, 5.0, 7.0, 10.0, 20.0, 50.0, 100.0)];
     vec([("viscosity", Dict("strength" => c, "offset" => o, "half_width" => k))
-         for c in (0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0), o in (-3.0, -2.5, -2.0, -1.5, -1.0, -0.5, 0.0), k in (0.5, 1.0, 2.0)]);
+         for c in (0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0), o in -5.0:0.5:0.0, k in (0.25, 0.5, 1.0, 2.0)]);
     [("blending", Dict("largest_share" => a)) for a in 0.2:0.1:1.0]
 ]
 
