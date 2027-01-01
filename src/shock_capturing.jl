@@ -56,8 +56,9 @@ workspace(::SubcellBlending, equation, basis, elements) =
     (; to_modes = modal_matrix(basis), sensed = zeros(length(basis.nodes)), share = zeros(elements), smoothed = zeros(elements))
 
 "Apply the slope limiter and the positivity limiter of `dg`, if there are any, to the solution."
-limit!(u, dg) = keep_positive!(limit!(u, dg, dg.capturing), dg, dg.positivity)
-limit!(u, dg, capturing) = u
+limit!(u, dg) = keep_positive!(limit_slopes!(u, dg, dg.capturing), dg, dg.positivity)
+limit!(u, dg, t) = limit!(u, dg)
+limit_slopes!(u, dg, capturing) = u
 capture!(du, u, dg, capturing) = du
 
 # Slope limiter
@@ -68,7 +69,7 @@ outer_states(boundary) = (nothing, nothing)
 outer_states(boundary::FixedStates) = (boundary.left, boundary.right)
 
 # For a system each characteristic variable of the element mean is limited like a scalar.
-function limit!(u, dg, limiter::SlopeLimiter)
+function limit_slopes!(u, dg, limiter::SlopeLimiter)
     (; nodes, weights) = dg.basis
     (; means) = dg.work
     threshold = limiter.tvb_constant * element_size(dg)^2
@@ -120,7 +121,6 @@ function element_viscosity!(viscosity, u, dg, method::ModalViscosity)
     (; to_modes, sensed) = dg.work
     modes = size(u, 1)
     p = modes - 1
-    centre = -4 * log10(p) + method.offset
     for e in axes(u, 2)
         total, highest, speed = 0.0, 0.0, 0.0
         for i in 1:modes
@@ -131,18 +131,20 @@ function element_viscosity!(viscosity, u, dg, method::ModalViscosity)
             highest = modal_energy(to_modes, sensed, k)
             total += highest
         end
-        full = method.strength * speed * element_size(dg) / p
-        # A solution that vanishes, or has no highest mode, gives log10(0) = -Inf or 0 / 0.
-        sensor = highest > 0 ? log10(highest / total) : -Inf
-        viscosity[e] = if sensor < centre - method.half_width
-            0.0
-        elseif sensor > centre + method.half_width
-            full
-        else
-            full / 2 * (1 + sinpi((sensor - centre) / (2 * method.half_width)))
-        end
+        viscosity[e] = viscosity_from_energy(method, p, highest, total, speed, element_size(dg))
     end
     return viscosity
+end
+
+# Viscosity for the energy of the highest modes, the total energy, the wave speed and the element size.
+function viscosity_from_energy(method::ModalViscosity, p, highest, total, speed, h)
+    centre = -4 * log10(p) + method.offset
+    full = method.strength * speed * h / p
+    # A solution that vanishes, or has no highest mode, gives log10(0) = -Inf or 0 / 0.
+    sensor = highest > 0 ? log10(highest / total) : -Inf
+    sensor < centre - method.half_width && return 0.0
+    sensor > centre + method.half_width && return full
+    return full / 2 * (1 + sinpi((sensor - centre) / (2 * method.half_width)))
 end
 
 function capture!(du, u, dg, method::ModalViscosity)
@@ -191,9 +193,6 @@ const SMALLEST_SHARE = 0.001
 function blending_shares!(dg, u, method::SubcellBlending)
     (; to_modes, sensed, share, smoothed) = dg.work
     modes, elements = size(u)
-    threshold = 0.5 * 10^(-1.8 * modes^(1 / 4))
-    sharpness = log((1 - 0.0001) / 0.0001)
-    ratio(part, total) = total > 0 ? part / total : 0.0
     for e in 1:elements
         for i in 1:modes
             sensed[i] = sensor_variable(method, dg.equation, u[i, e])
@@ -203,18 +202,26 @@ function blending_shares!(dg, u, method::SubcellBlending)
             below += modal_energy(to_modes, sensed, k)
         end
         second, highest = modal_energy(to_modes, sensed, modes - 1), modal_energy(to_modes, sensed, modes)
-        sensor = ratio(highest, below + second + highest)
-        # The second highest mode is included because modes of one parity can vanish by symmetry. For
-        # p = 1 it is the mean, whose share is always one and says nothing about smoothness.
-        modes > 2 && (sensor = max(sensor, ratio(second, below + second)))
-        value = 1 / (1 + exp(-sharpness / threshold * (sensor - threshold)))
-        value = value < SMALLEST_SHARE ? 0.0 : value > 1 - SMALLEST_SHARE ? 1.0 : value
-        share[e] = min(value, method.largest)
+        share[e] = share_from_energy(method, modes, below, second, highest)
     end
     for e in 1:elements
         smoothed[e] = max(share[e], left_of(share, e, dg, 0.0) / 2, right_of(share, e, dg, 0.0) / 2)
     end
     return smoothed
+end
+
+# Share of the low-order scheme for the energy of the highest modes, the second highest and the rest.
+function share_from_energy(method::SubcellBlending, modes, below, second, highest)
+    threshold = 0.5 * 10^(-1.8 * modes^(1 / 4))
+    sharpness = log((1 - 0.0001) / 0.0001)
+    ratio(part, total) = total > 0 ? part / total : 0.0
+    sensor = ratio(highest, below + second + highest)
+    # The second highest mode is included because modes of one parity can vanish by symmetry. For
+    # p = 1 it is the mean, whose share is always one and says nothing about smoothness.
+    modes > 2 && (sensor = max(sensor, ratio(second, below + second)))
+    value = 1 / (1 + exp(-sharpness / threshold * (sensor - threshold)))
+    value = value < SMALLEST_SHARE ? 0.0 : value > 1 - SMALLEST_SHARE ? 1.0 : value
+    return min(value, method.largest)
 end
 
 function capture!(du, u, dg, method::SubcellBlending)

@@ -31,11 +31,15 @@ end
 function DGSEM(equation, p, elements; domain = (0.0, 2pi), boundary = Periodic(), volume_form = WeakForm(),
                numerical_flux = local_lax_friedrichs, capturing = NoCapturing(), positivity = NoPositivity())
     basis = LobattoBasis(p)
-    w, D = basis.weights, basis.derivative
-    weak_derivative = [w[j] * D[j, i] / w[i] for i in eachindex(w), j in eachindex(w)]
     return DGSEM(equation, basis, elements, Float64.(domain), boundary, volume_form, numerical_flux,
-                 weak_derivative, zeros(state_type(equation), elements + 1), capturing,
+                 weak_derivative(basis), zeros(state_type(equation), elements + 1), capturing,
                  workspace(capturing, equation, basis, elements), positivity)
+end
+
+# Maps the nodal values of the flux to the volume terms of the weak form.
+function weak_derivative(basis)
+    w, D = basis.weights, basis.derivative
+    return [w[j] * D[j, i] / w[i] for i in eachindex(w), j in eachindex(w)]
 end
 
 element_size(dg::DGSEM) = (dg.domain[2] - dg.domain[1]) / dg.elements
@@ -55,6 +59,9 @@ function rhs!(du, u, dg::DGSEM)
     plain_rhs!(du, u, dg)
     return capture!(du, u, dg, dg.capturing)
 end
+
+# The time only matters where the boundaries depend on it, which they do not in one dimension.
+rhs!(du, u, dg::DGSEM, t) = rhs!(du, u, dg)
 
 function plain_rhs!(du, u, dg::DGSEM)
     (; equation, elements, face_flux, numerical_flux) = dg
