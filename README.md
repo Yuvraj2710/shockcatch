@@ -32,7 +32,7 @@ The double Mach reflection runs with a positivity limiter, and so do the runs be
 
 What follows from it:
 
-- **No method is best throughout.** The one with the smallest errors at shocks is also the one that can fail.
+- **No method is best throughout.** The one with the smallest errors for the Euler equations is also the one that fails most often.
 - **Artificial viscosity** has the smallest error of the three methods in the Euler cases of the table, though not for Burgers' equation. In one dimension it needs the positivity limiter to get through the start of some runs. For the much stronger shock of the double Mach reflection it can fail in the first two steps even with it, and the cause is [explained](docs/euler2d.md#why-the-viscosity-fails-at-the-start).
 - **Subcell blending** finishes every run, and its error at shocks is mostly the smallest or the second smallest of the three. On coarse meshes it takes smooth waves for shocks. With the HLLC flux it bends the Mach stem of the double Mach reflection forward, which is a numerical defect and does not go away on finer meshes.
 - **The slope limiter** finishes every run, is the cheapest, and is the only method that sees weak shocks. But it loses fine waves behind a shock, and its error at shocks does not improve beyond p = 2.
